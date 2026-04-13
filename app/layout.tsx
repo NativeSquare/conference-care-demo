@@ -1,9 +1,9 @@
 import { Geist_Mono, Inter } from "next/font/google"
 
 import "./globals.css"
+import { Footer15 } from "@/components/footer15"
+import { Navbar33 } from "@/components/navbar33"
 import { ThemeProvider } from "@/components/theme-provider"
-import { SiteFooter } from "@/components/site-footer"
-import { SiteHeader } from "@/components/site-header"
 import { cn } from "@/lib/utils"
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" })
@@ -31,10 +31,12 @@ export default function RootLayout({
     >
       <body>
         <ThemeProvider>
-          <SiteHeader />
-          <div className="h-16" />
-          {children}
-          <SiteFooter />
+          <Navbar33 />
+          <div className="h-20" />
+          <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+            {children}
+          </div>
+          <Footer15 />
         </ThemeProvider>
       </body>
     </html>
