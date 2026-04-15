@@ -152,7 +152,7 @@ export function Hero195() {
   });
 
   /* Video beam visibility: fade out on scroll, fade back in on return */
-  const beamVisible = phase === "idle";
+  const beamVisible = true; // was: phase === "idle" — keep beam light always on
 
   /* bar height: triggers at same threshold as cards, but with delay */
   const barExpanded = phase !== "idle";
@@ -411,7 +411,8 @@ export function Hero195() {
         </div>
       </div>
 
-      {/* ── Verbrio AI bar — sticky, stays visible while scrolling ─ */}
+      {/* ── Verbrio AI bar — COMMENTED OUT (cards + bar) ─ */}
+      {false && (<>
       <div className="sticky top-[35vh] z-30 mt-10 flex justify-center px-6">
         <motion.div
           ref={barRef}
@@ -698,11 +699,12 @@ export function Hero195() {
           </div>
         </motion.div>
       </div>
+      </>)}
 
-      {/* Scroll room — gives the bar time to stay sticky while animation plays */}
-      <div className="h-[120vh]" aria-hidden="true" />
+      {/* Scroll room — COMMENTED OUT */}
+      {false && (<div className="h-[120vh]" aria-hidden="true" />)}
     </section>
   );
 }
 
-export { Hero195 };
+// export { Hero195 }; // already exported above
