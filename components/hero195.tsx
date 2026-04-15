@@ -210,13 +210,13 @@ export function Hero195() {
     <section
       ref={sectionRef}
       id="hero"
-      className="relative z-20 w-full bg-[#DDE2EE] pb-24"
+      className="relative z-20 w-full bg-[#D0E8FA] pb-24"
     >
       {/* ── Background - exact Prismo replica ─────────── */}
       <div
         className="pointer-events-none absolute -left-[120px] -right-[120px] top-0 h-[1024px] overflow-visible"
         style={{
-          backgroundColor: "#DDE2EE",
+          backgroundColor: "#D0E8FA",
           WebkitMask:
             "linear-gradient(0deg, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 37%)",
           mask: "linear-gradient(0deg, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 37%)",
@@ -244,20 +244,20 @@ export function Hero195() {
         <div
           className="absolute inset-x-0 top-0 h-[550px]"
           style={{
-            background: "linear-gradient(180deg, #DDE2EE 30%, #DDE2EE00)",
+            background: "linear-gradient(180deg, #D0E8FA 30%, #D0E8FA00)",
           }}
         />
         <div
           className="absolute inset-x-0 bottom-0 h-[700px]"
           style={{
-            background: "linear-gradient(0deg, #DDE2EE 40%, #DDE2EE00)",
+            background: "linear-gradient(0deg, #D0E8FA 40%, #D0E8FA00)",
           }}
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse 50% 60% at 50% 45%, #DDE2EE 0%, #DDE2EE00 100%)",
+              "radial-gradient(ellipse 50% 60% at 50% 45%, #EEF6FF 0%, #EEF6FF00 100%)",
           }}
         />
 
