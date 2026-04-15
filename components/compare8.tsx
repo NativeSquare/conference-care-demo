@@ -41,16 +41,16 @@ interface Compare8Props {
 
 const Compare8 = ({ className }: Compare8Props) => {
   return (
-    <section className={cn("py-32", className)}>
+    <section className={cn("bg-[#F8FBFF] py-24", className)}>
       <div className="container">
-        <h2 className="mb-4 text-center text-4xl font-semibold">
+        <h2 className="mb-4 text-center text-4xl font-semibold tracking-tight text-[#131722]">
           Logistics: Solved. Medicare compliance: Guaranteed.
         </h2>
-        <p className="mb-8 text-center text-muted-foreground">
+        <p className="mb-8 text-center text-[#4A5168]">
           See how Conference.care compares to standard care coordination.
         </p>
-        <div className="mx-auto max-w-4xl divide-y divide-border overflow-x-auto rounded-lg border-border bg-background shadow">
-          <div className="hidden rounded-t-lg bg-muted text-left text-base font-semibold text-foreground sm:flex">
+        <div className="mx-auto max-w-4xl divide-y divide-[#D0E8FA]/60 overflow-x-auto rounded-2xl border border-[#D0E8FA]/60 bg-white shadow-sm">
+          <div className="hidden rounded-t-2xl bg-[#EFF6FF] text-left text-base font-semibold text-[#131722] sm:flex">
             <div className="w-10 px-4 py-4"></div>
             <div className="flex-1 px-6 py-4">Standard Practice</div>
             <div className="w-10 px-4 py-4"></div>

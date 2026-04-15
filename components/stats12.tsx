@@ -25,14 +25,14 @@ const Stats12 = ({ className, stats: statsProp = DEFAULT_STATS }: Stats12Props) 
   const stats = isInView ? statsProp : ZERO_STATS
 
   return (
-    <section className={cn("py-32", className)}>
+    <section className={cn("py-24", className)}>
       <div className="container flex justify-center">
         <div className="flex w-full flex-col justify-between gap-4 lg:flex-row">
           <div className="w-full lg:w-1/3">
-            <h1 className="font-calSans w-full text-6xl font-medium">
+            <h1 className="w-full text-6xl font-semibold tracking-tight text-[#131722]">
               Real Impact. Real Numbers.
             </h1>
-            <p className="my-4 text-lg tracking-tight text-muted-foreground">
+            <p className="my-4 text-lg tracking-tight text-[#4A5168]">
               Conference.care is helping Australian healthcare teams collaborate
               better every day. Here are the numbers that prove it.
             </p>

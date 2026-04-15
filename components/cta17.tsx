@@ -21,7 +21,7 @@ const CirclesPattern = () => (
       width="1983"
       height="1983"
       rx="991.5"
-      className="fill-muted/30 stroke-border"
+      className="fill-[#D0E8FA]/20 stroke-[#D0E8FA]/40"
     />
     <rect
       x="100.5"
@@ -29,7 +29,7 @@ const CirclesPattern = () => (
       width="1783"
       height="1783"
       rx="891.5"
-      className="fill-muted/30 stroke-border"
+      className="fill-[#D0E8FA]/20 stroke-[#D0E8FA]/40"
     />
     <rect
       x="200.5"
@@ -37,7 +37,7 @@ const CirclesPattern = () => (
       width="1583"
       height="1583"
       rx="791.5"
-      className="fill-muted/30 stroke-border"
+      className="fill-[#D0E8FA]/20 stroke-[#D0E8FA]/40"
     />
     <rect
       x="300.5"
@@ -45,7 +45,7 @@ const CirclesPattern = () => (
       width="1383"
       height="1383"
       rx="691.5"
-      className="fill-muted/30 stroke-border"
+      className="fill-[#D0E8FA]/20 stroke-[#D0E8FA]/40"
     />
     <rect
       x="400.25"
@@ -54,7 +54,7 @@ const CirclesPattern = () => (
       height="1183.5"
       rx="591.75"
       strokeWidth="0.5"
-      className="fill-muted/30 stroke-border"
+      className="fill-[#D0E8FA]/20 stroke-[#D0E8FA]/40"
     />
     <rect
       x="500.25"
@@ -63,7 +63,7 @@ const CirclesPattern = () => (
       height="983.5"
       rx="491.75"
       strokeWidth="0.5"
-      className="fill-muted/30 stroke-border"
+      className="fill-[#D0E8FA]/20 stroke-[#D0E8FA]/40"
     />
     <rect
       x="600.25"
@@ -72,7 +72,7 @@ const CirclesPattern = () => (
       height="783.5"
       rx="391.75"
       strokeWidth="0.5"
-      className="fill-muted/50 stroke-border"
+      className="fill-[#D0E8FA]/30 stroke-[#D0E8FA]/40"
     />
     <rect
       x="700.25"
@@ -81,19 +81,19 @@ const CirclesPattern = () => (
       height="583.5"
       rx="291.75"
       strokeWidth="0.5"
-      className="fill-muted/30 stroke-border"
+      className="fill-[#D0E8FA]/20 stroke-[#D0E8FA]/40"
     />
   </svg>
 )
 
 const Cta17 = ({ className }: Cta17Props) => {
   return (
-    <section className={cn("py-32", className)}>
-      <div className="relative flex items-center justify-center overflow-hidden border py-20 text-center md:p-20">
+    <section className={cn("py-24", className)}>
+      <div className="relative flex items-center justify-center overflow-hidden rounded-2xl border border-[#D0E8FA]/60 bg-[#F8FBFF] py-20 text-center md:p-20">
         <CirclesPattern />
         <div className="relative container">
           <div className="mx-auto max-w-3xl">
-            <h1 className="mb-4 text-3xl font-semibold text-balance md:text-5xl">
+            <h1 className="mb-4 text-3xl font-semibold tracking-tight text-[#131722] text-balance md:text-5xl">
               Transform the Way You Deliver Care
             </h1>
             <p className="md:text-lg">

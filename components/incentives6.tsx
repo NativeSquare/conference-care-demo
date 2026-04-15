@@ -74,61 +74,31 @@ const Incentives6 = ({
   className,
 }: Incentives6Props) => {
   return (
-    <section className={cn("py-32", className)}>
+    <section className={cn("bg-white py-24", className)}>
       <div className="container mb-10">
-        <h2 className="text-center text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+        <h2 className="text-center text-3xl font-semibold tracking-tight text-[#131722] md:text-4xl">
           I am a...
         </h2>
       </div>
-      <div className="max-sm:border-y">
-        <div className="container">
-          <Carousel
-            opts={{
-              breakpoints: {
-                "(min-width: 640px)": {
-                  active: false,
-                },
-              },
-            }}
-          >
-            <CarouselContent className="ml-0 py-px sm:grid sm:grid-cols-2 lg:grid-cols-5 sm:[&>div]:overflow-auto">
-              {incentives.map(({ title, text, icon: Icon, href }, index) => (
-                <CarouselItem
-                  className="pl-0 not-last:-mr-px sm:-mb-px sm:max-lg:odd:-mr-px"
-                  key={index}
-                >
-                  <Link href={href} className="block h-full">
-                    <Item
-                      className="h-full rounded-none py-16 transition-colors hover:bg-accent/50 max-sm:border-transparent"
-                      variant="outline"
-                    >
-                      <ItemContent className="items-center">
-                        <ItemMedia className="mx-auto mb-3">
-                          <Icon className="stroke-1.5 size-7 stroke-muted-foreground" />
-                        </ItemMedia>
-                        <ItemTitle className="text-center font-serif text-xl text-foreground">
-                          {title}
-                        </ItemTitle>
-                        <ItemDescription className="line-clamp-none max-w-80 text-center">
-                          {text}
-                        </ItemDescription>
-                      </ItemContent>
-                    </Item>
-                  </Link>
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-            <div className="flex items-center justify-center sm:hidden">
-              <CarouselPrevious
-                variant="ghost"
-                className="static size-12 translate-0"
-              />
-              <CarouselNext
-                variant="ghost"
-                className="static size-12 translate-0"
-              />
-            </div>
-          </Carousel>
+      <div className="container">
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
+          {incentives.map(({ title, text, icon: Icon, href }, index) => (
+            <Link
+              href={href}
+              key={index}
+              className="group flex flex-col items-center gap-3 rounded-2xl border border-[#D0E8FA]/60 bg-[#F8FBFF] p-8 transition-all duration-200 hover:border-[#4B7CF6]/30 hover:shadow-lg hover:shadow-[#4B7CF6]/5"
+            >
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#EFF6FF]">
+                <Icon className="h-6 w-6 text-[#4B7CF6]" strokeWidth={1.6} />
+              </div>
+              <h3 className="text-center text-lg font-semibold tracking-tight text-[#131722]">
+                {title}
+              </h3>
+              <p className="max-w-[200px] text-center text-sm leading-snug text-[#4A5168]">
+                {text}
+              </p>
+            </Link>
+          ))}
         </div>
       </div>
     </section>
