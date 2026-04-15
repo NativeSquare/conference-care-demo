@@ -347,7 +347,6 @@ export function Hero195() {
               }}
             >
               Get Started
-              <ArrowRight className="h-4 w-4" />
             </a>
             <a
               href="#"
@@ -357,7 +356,7 @@ export function Hero195() {
                 boxShadow: "5px 8px 18px rgba(19,23,34,0.35), 2px 3px 5px rgba(0,0,0,0.15)",
               }}
             >
-              View Dashboard Demo
+              Request a Demo
               <ArrowRight className="h-4 w-4" />
             </a>
           </motion.div>
