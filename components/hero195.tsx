@@ -583,6 +583,61 @@ export function Hero195() {
         </div>
       </motion.div>
 
+      {/* ── Sub-hero text + feature grid — COMMENTED OUT (design not validated yet) ─ */}
+      {false && (
+      <div className="relative z-10 mx-auto mt-16 w-full max-w-[864px] px-5 md:px-8 lg:mt-20">
+        <p className="max-w-2xl text-xl font-medium leading-snug tracking-tight text-[#2E3038] md:text-lg">
+          Coordinating care across disciplines shouldn&apos;t mean hours of admin. Conference.care brings your entire care team into one room — virtually — so you can focus on what matters: the patient.
+        </p>
+        <ul className="mt-10 grid grid-cols-3 gap-12 md:gap-8 sm:grid-cols-1 sm:gap-y-7">
+          <li>
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EFF6FF]">
+              <svg className="h-5 w-5 text-[#4B7CF6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+            <h3 className="mt-4 text-lg font-semibold leading-none tracking-tight text-[#131722]">
+              Multidisciplinary teams
+            </h3>
+            <p className="mt-2.5 max-w-[220px] text-[15px] font-normal leading-snug tracking-tight text-[#4A5168]">
+              Connect GPs, specialists, and allied health in real-time video conferences.
+            </p>
+          </li>
+          <li>
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EFF6FF]">
+              <svg className="h-5 w-5 text-[#4B7CF6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M9 12l2 2 4-4" />
+                <path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" />
+              </svg>
+            </div>
+            <h3 className="mt-4 text-lg font-semibold leading-none tracking-tight text-[#131722]">
+              Medicare compliant
+            </h3>
+            <p className="mt-2.5 max-w-[220px] text-[15px] font-normal leading-snug tracking-tight text-[#4A5168]">
+              Billing codes auto-applied. Documentation generated. Fully rebatable.
+            </p>
+          </li>
+          <li>
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EFF6FF]">
+              <svg className="h-5 w-5 text-[#4B7CF6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2" />
+                <path d="M8 21h8M12 17v4" />
+              </svg>
+            </div>
+            <h3 className="mt-4 text-lg font-semibold leading-none tracking-tight text-[#131722]">
+              Zero friction
+            </h3>
+            <p className="mt-2.5 max-w-[220px] text-[15px] font-normal leading-snug tracking-tight text-[#4A5168]">
+              One click to join. No downloads, no accounts for participants. Just care.
+            </p>
+          </li>
+        </ul>
+      </div>
+      )}
+
       {/* ── Verbrio AI bar — COMMENTED OUT (cards + bar) ─ */}
       {false && (<>
       <div className="sticky top-[35vh] z-30 mt-10 flex justify-center px-6">
