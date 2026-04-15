@@ -415,9 +415,19 @@ export function Hero195() {
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, delay: 0.45 }}
-        className="relative z-10 mx-auto mt-14 w-full max-w-[864px] px-5 md:px-8 lg:mt-16 xl:mt-20"
+        className="relative z-[5] mx-auto mt-14 w-full max-w-[864px] px-5 md:px-8 lg:mt-16 xl:mt-20"
       >
-        <div className="relative aspect-video w-full overflow-hidden rounded-[10px] bg-[#1a1a1c]">
+        {/* Device frame — tablet/monitor bezel */}
+        <div
+          className="relative z-[1] rounded-2xl p-3"
+          style={{
+            background: "linear-gradient(180deg, rgba(255,255,255,0.9) 0%, rgba(230,235,245,0.7) 100%)",
+            boxShadow:
+              "0 2px 4px rgba(0,0,0,0.02), 0 8px 24px rgba(0,0,0,0.06), 0 24px 48px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.9), inset 0 -1px 0 rgba(0,0,0,0.04)",
+          }}
+        >
+          {/* Inner screen */}
+          <div className="relative aspect-video w-full overflow-hidden rounded-[10px] bg-[#1a1a1c]">
           {/* Main participant — GP leading the conference */}
           <div className="absolute inset-0" style={{ right: "22.5%" }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -569,6 +579,7 @@ export function Hero195() {
               </div>
             </div>
           </div>
+        </div>
         </div>
       </motion.div>
 
