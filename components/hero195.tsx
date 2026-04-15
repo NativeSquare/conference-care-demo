@@ -417,6 +417,28 @@ export function Hero195() {
         transition={{ duration: 0.8, delay: 0.45 }}
         className="relative z-[5] mx-auto mt-14 w-full max-w-[864px] px-5 md:px-8 lg:mt-16 xl:mt-20"
       >
+        {/* Wave video — Huly waves behind device */}
+        <div
+          className="pointer-events-none absolute left-[-69.792%] top-[-69.136%] z-0 aspect-[1.62025] w-[222.222%] max-w-none"
+          style={{
+            mask: "radial-gradient(ellipse 50% 50% at 50% 50%, black 30%, transparent 70%)",
+            WebkitMask: "radial-gradient(ellipse 50% 50% at 50% 50%, black 30%, transparent 70%)",
+          }}
+        >
+          <video
+            className="absolute inset-0 h-full w-full"
+            width={1920}
+            height={1185}
+            autoPlay
+            loop
+            muted
+            playsInline
+          >
+            <source src="/videos/waves.mp4" type="video/mp4" />
+            <source src="/videos/waves.webm" type="video/webm" />
+          </video>
+        </div>
+
         {/* Device frame — tablet/monitor bezel */}
         <div
           className="relative z-[1] rounded-2xl p-3"
