@@ -51,7 +51,6 @@ export default function RootLayout({
       <body>
         <ThemeProvider>
           <Navbar33 />
-          <div className="h-20" />
           {children}
           <Footer15 />
         </ThemeProvider>

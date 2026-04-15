@@ -1,286 +1,155 @@
-"use client"
+"use client";
 
-import { ChevronRight } from "lucide-react"
-import Link from "next/link"
-import { useState } from "react"
+import { useState, useEffect } from "react";
 
-import { Button } from "@/components/ui/button"
-import {
-  NavigationMenu,
-  NavigationMenuContent,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  NavigationMenuTrigger,
-} from "@/components/ui/navigation-menu"
-import { cn } from "@/lib/utils"
+export function Navbar33() {
+  const [scrolled, setScrolled] = useState(false);
 
-interface DropdownItem {
-  title: string
-  href: string
-  description: string
-}
-
-interface NavItem {
-  label: string
-  href: string
-  dropdownItems?: DropdownItem[]
-}
-
-interface Navbar33Props {
-  className?: string
-}
-
-const NAV_ITEMS: NavItem[] = [
-  { label: "Who We Are", href: "/who-we-are" },
-  {
-    label: "Why Case Conferencing",
-    href: "#",
-    dropdownItems: [
-      {
-        title: "For Providers",
-        href: "/why-case-conferencing/providers",
-        description:
-          "Learn how case conferencing improves outcomes, billings, and collaboration for health practitioners.",
-      },
-      {
-        title: "For Patients",
-        href: "/why-case-conferencing/patients",
-        description:
-          "Understand how case conferencing brings your care team together for better, coordinated treatment.",
-      },
-    ],
-  },
-  {
-    label: "Our Platform",
-    href: "#",
-    dropdownItems: [
-      {
-        title: "For GPs",
-        href: "/platform/gps",
-        description:
-          "Get specialist input easily. 100% free. Free iPad provided.",
-      },
-      {
-        title: "For Specialists",
-        href: "/platform/specialists",
-        description:
-          "Coordinate or participate in case conferences. 100% free.",
-      },
-      {
-        title: "For Allied Health",
-        href: "/platform/allied-health",
-        description:
-          "Get invited to conferences, grow your referrals, and get paid.",
-      },
-      {
-        title: "For Practice Owners",
-        href: "/platform/practice-owners",
-        description:
-          "Increase clinic revenue, reduce admin time, and improve satisfaction.",
-      },
-    ],
-  },
-  { label: "Our Clinicians", href: "/clinicians" },
-  { label: "Contact", href: "/contact" },
-]
-
-const Navbar33 = ({ className }: Navbar33Props) => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const [openDropdown, setOpenDropdown] = useState<string | null>(null)
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <header
-      className={cn(
-        "fixed left-1/2 z-50 w-[min(95%,1100px)] -translate-x-1/2 rounded-4xl border bg-background/70 backdrop-blur-md transition-all duration-300",
-        "top-5 lg:top-6",
-        className
-      )}
-    >
-      <div className="flex items-center justify-between px-8 py-4">
-        <Link href="/" className="flex shrink-0 items-center gap-2">
-          <span className="text-lg font-bold text-primary">
+    <header className="fixed top-0 right-0 left-0 z-50 flex items-center py-3 lg:py-[9px]">
+      <div className="relative z-20 mx-auto flex w-full max-w-7xl items-center justify-between px-5 md:px-8 lg:justify-start">
+        {/* Logo */}
+        <a
+          className="mr-5 inline-flex shrink-0 items-center gap-2 rounded lg:mr-7"
+          href="/"
+        >
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 100 100"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            className="shrink-0"
+            style={{ filter: "url(#star-inset-shadow)" }}
+          >
+            <defs>
+              <filter id="star-inset-shadow">
+                <feOffset dx="1.5" dy="1.5" />
+                <feGaussianBlur stdDeviation="1.5" result="offset-blur" />
+                <feComposite
+                  operator="out"
+                  in="SourceGraphic"
+                  in2="offset-blur"
+                  result="inverse"
+                />
+                <feFlood floodColor="black" floodOpacity=".4" result="color" />
+                <feComposite
+                  operator="in"
+                  in="color"
+                  in2="inverse"
+                  result="shadow"
+                />
+                <feComposite
+                  operator="over"
+                  in="shadow"
+                  in2="SourceGraphic"
+                />
+              </filter>
+            </defs>
+            <path
+              d="M50 0 C56 28, 72 44, 100 50 C72 56, 56 72, 50 100 C44 72, 28 56, 0 50 C28 44, 44 28, 50 0Z"
+              fill="#131722"
+            />
+          </svg>
+          <span className="text-[17px] leading-none font-bold tracking-[-0.3px] text-[#131722]">
             conference.care
           </span>
-        </Link>
+        </a>
 
-        {/* Desktop Navigation */}
-        <NavigationMenu className="max-lg:hidden whitespace-nowrap">
-          <NavigationMenuList>
-            {NAV_ITEMS.map((link) =>
-              link.dropdownItems ? (
-                <NavigationMenuItem key={link.label}>
-                  <NavigationMenuTrigger className="bg-transparent px-3 data-[state=open]:bg-accent/50">
-                    {link.label}
-                  </NavigationMenuTrigger>
-                  <NavigationMenuContent>
-                    <ul className="w-[400px] space-y-2 p-4">
-                      {link.dropdownItems.map((item) => (
-                        <li key={item.title}>
-                          <NavigationMenuLink asChild>
-                            <Link
-                              href={item.href}
-                              className="group flex items-center gap-4 rounded-md p-3 leading-none no-underline outline-hidden transition-colors select-none hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
-                            >
-                              <div className="space-y-1.5 transition-transform duration-300 group-hover:translate-x-1">
-                                <div className="text-sm font-medium leading-none">
-                                  {item.title}
-                                </div>
-                                <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
-                                  {item.description}
-                                </p>
-                              </div>
-                            </Link>
-                          </NavigationMenuLink>
-                        </li>
-                      ))}
-                    </ul>
-                  </NavigationMenuContent>
-                </NavigationMenuItem>
-              ) : (
-                <NavigationMenuItem key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="relative bg-transparent px-3 text-sm font-medium transition-opacity hover:opacity-75"
-                  >
-                    {link.label}
-                  </Link>
-                </NavigationMenuItem>
-              )
-            )}
-          </NavigationMenuList>
-        </NavigationMenu>
-
-        {/* Auth Buttons */}
-        <div className="flex items-center gap-2.5">
-          <Link href="/login" className="max-lg:hidden">
-            <Button variant="outline" size="sm">
-              Log In
-            </Button>
-          </Link>
-          <Link href="/signup" className="max-lg:hidden">
-            <Button size="sm">Sign Up</Button>
-          </Link>
-
-          {/* Hamburger Menu Button (Mobile Only) */}
-          <button
-            className="relative flex size-8 text-muted-foreground lg:hidden"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-          >
-            <span className="sr-only">Open main menu</span>
-            <div className="absolute top-1/2 left-1/2 block w-[18px] -translate-x-1/2 -translate-y-1/2">
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "absolute block h-0.5 w-full rounded-full bg-current transition duration-500 ease-in-out",
-                  isMenuOpen ? "rotate-45" : "-translate-y-1.5"
-                )}
-              />
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "absolute block h-0.5 w-full rounded-full bg-current transition duration-500 ease-in-out",
-                  isMenuOpen && "opacity-0"
-                )}
-              />
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "absolute block h-0.5 w-full rounded-full bg-current transition duration-500 ease-in-out",
-                  isMenuOpen ? "-rotate-45" : "translate-y-1.5"
-                )}
-              />
-            </div>
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Menu Navigation */}
-      <div
-        className={cn(
-          "fixed inset-x-0 top-[calc(100%+1rem)] flex flex-col rounded-2xl border bg-background p-6 transition-all duration-300 ease-in-out lg:hidden",
-          isMenuOpen
-            ? "visible translate-y-0 opacity-100"
-            : "invisible -translate-y-4 opacity-0"
-        )}
-      >
-        <nav className="flex flex-1 flex-col divide-y divide-border">
-          {NAV_ITEMS.map((link) =>
-            link.dropdownItems ? (
-              <div key={link.label} className="py-4 first:pt-0 last:pb-0">
-                <button
-                  onClick={() =>
-                    setOpenDropdown(
-                      openDropdown === link.label ? null : link.label
-                    )
-                  }
-                  className="flex w-full items-center justify-between text-base font-medium text-primary"
-                >
-                  {link.label}
-                  <ChevronRight
-                    className={cn(
-                      "size-4 transition-transform duration-200",
-                      openDropdown === link.label && "rotate-90"
-                    )}
-                  />
-                </button>
-                <div
-                  className={cn(
-                    "overflow-hidden transition-all duration-300",
-                    openDropdown === link.label
-                      ? "mt-4 max-h-[1000px] opacity-100"
-                      : "max-h-0 opacity-0"
-                  )}
-                >
-                  <div className="space-y-3 rounded-lg bg-muted/50 p-4">
-                    {link.dropdownItems.map((item) => (
-                      <Link
-                        key={item.title}
-                        href={item.href}
-                        className="group block rounded-md p-2 transition-colors hover:bg-accent"
-                        onClick={() => {
-                          setIsMenuOpen(false)
-                          setOpenDropdown(null)
-                        }}
-                      >
-                        <div className="transition-transform duration-200 group-hover:translate-x-1">
-                          <div className="font-medium text-primary">
-                            {item.title}
-                          </div>
-                          <p className="mt-1 text-sm text-muted-foreground">
-                            {item.description}
-                          </p>
-                        </div>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            ) : (
-              <Link
-                key={link.label}
-                href={link.href}
-                className="py-4 text-base font-medium text-primary transition-colors first:pt-0 last:pb-0 hover:text-primary/80"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                {link.label}
-              </Link>
-            )
-          )}
+        {/* Nav links */}
+        <nav className="relative hidden lg:flex">
+          {[
+            { label: "Who We Are", href: "/who-we-are" },
+            { label: "Our Platform", href: "#platform" },
+            { label: "Our Clinicians", href: "/clinicians" },
+            { label: "Contact", href: "/contact" },
+          ].map((link) => (
+            <a
+              key={link.label}
+              className="relative z-10 inline-flex items-center gap-x-1.5 rounded-md px-3.5 py-4 text-sm leading-none font-medium tracking-tight text-[#131722] transition-colors duration-300 hover:text-[#4B7CF6]"
+              href={link.href}
+            >
+              <span className="relative z-10">{link.label}</span>
+            </a>
+          ))}
         </nav>
-        <div className="mt-6 flex flex-col gap-2">
-          <Link href="/login">
-            <Button variant="outline" className="w-full">
-              Log In
-            </Button>
-          </Link>
-          <Link href="/signup">
-            <Button className="w-full">Sign Up Free</Button>
-          </Link>
-        </div>
-      </div>
-    </header>
-  )
-}
 
-export { Navbar33 }
+        {/* Right side buttons */}
+        <div className="hidden grow items-center justify-end gap-x-3.5 lg:flex">
+          <a
+            className="relative inline-flex h-8 w-fit items-center justify-center whitespace-nowrap rounded-[6px] px-4.5 text-[0.8125rem] font-medium tracking-tight text-white transition-colors"
+            style={{
+              background:
+                "radial-gradient(84.32% 100% at 49.77% 0%, #2E3038 46.14%, #1C1D22 100%)",
+            }}
+            href="/login"
+          >
+            <span className="relative z-10">Log in</span>
+          </a>
+          <a
+            className="relative inline-flex h-8 w-fit items-center justify-center whitespace-nowrap rounded-[6px] px-4.5 text-[0.8125rem] font-medium tracking-tight text-white transition-colors"
+            style={{
+              background:
+                "radial-gradient(84.32% 100% at 49.77% 0%, #5B8AF7 46.14%, #3A62E0 100%)",
+            }}
+            href="/signup"
+          >
+            <span className="relative z-10">Get started</span>
+          </a>
+        </div>
+
+        {/* Mobile hamburger */}
+        <button
+          type="button"
+          className="relative ml-4 flex size-6 text-[#131722] outline-hidden lg:hidden"
+        >
+          <span className="absolute -inset-3 lg:hidden" />
+          <svg
+            className="-mr-1.5 shrink-0"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+          >
+            <path
+              d="M4 7.71436H20"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M4 16.2856H20"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <span className="sr-only">Open menu</span>
+        </button>
+      </div>
+
+      {/* Blur overlay — appears on scroll */}
+      <div
+        className="pointer-events-none absolute top-0 z-10 h-20 w-full backdrop-blur-2xl transition-opacity duration-300"
+        style={{
+          opacity: scrolled ? 1 : 0,
+          background:
+            "linear-gradient(180deg, rgba(208,232,250,0.40) 0%, rgba(208,232,250,0.00) 100%)",
+          mask: "linear-gradient(to bottom, black 65%, rgba(0,0,0,0.88) 75%, transparent 100%)",
+          WebkitMask:
+            "linear-gradient(to bottom, black 65%, rgba(0,0,0,0.88) 75%, transparent 100%)",
+        }}
+        aria-hidden="true"
+      />
+    </header>
+  );
+}
