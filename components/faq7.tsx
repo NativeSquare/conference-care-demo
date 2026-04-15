@@ -48,11 +48,11 @@ interface Faq7Props {
 
 const Faq7 = ({ className }: Faq7Props) => {
   return (
-    <section className={cn("bg-[#F8FBFF] py-24", className)}>
+    <section className={cn("bg-white py-24", className)}>
       <div className="container">
         <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-2">
           <div className="flex flex-col gap-6">
-            <h2 className="text-4xl font-semibold tracking-tight text-[#131722]">
+            <h2 className="text-4xl font-medium tracking-tight text-[#131722]">
               Frequently Asked
               <br />
               <span className="text-[#4A5168]/70">

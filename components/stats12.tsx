@@ -29,7 +29,7 @@ const Stats12 = ({ className, stats: statsProp = DEFAULT_STATS }: Stats12Props) 
       <div className="container flex justify-center">
         <div className="flex w-full flex-col justify-between gap-4 lg:flex-row">
           <div className="w-full lg:w-1/3">
-            <h1 className="w-full text-6xl font-semibold tracking-tight text-[#131722]">
+            <h1 className="w-full text-6xl font-medium tracking-tight text-[#131722]">
               Real Impact. Real Numbers.
             </h1>
             <p className="my-4 text-lg tracking-tight text-[#4A5168]">

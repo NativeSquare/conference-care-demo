@@ -13,7 +13,7 @@ const Cta32 = ({ className }: Cta32Props) => {
       <div className="relative z-10 container grid border-2 border-dashed border-muted p-0 md:grid-cols-2">
         <div className="relative m-2 flex flex-col justify-center gap-6 overflow-hidden rounded-lg border border-primary bg-background/70 p-8 backdrop-blur-sm lg:m-8">
           <div className="relative z-10">
-            <h2 className="text-3xl font-bold tracking-tight">
+            <h2 className="text-3xl font-medium tracking-tight">
               Bridging Gaps{" "}
               <span className="text-primary">in Care</span>
             </h2>
@@ -35,7 +35,7 @@ const Cta32 = ({ className }: Cta32Props) => {
 
         <div className="grid border-t-2 border-dashed border-muted md:border-t-0 md:border-l-2">
           <div className="border-b-2 border-dashed border-muted p-6">
-            <p className="text-2xl font-bold text-primary">
+            <p className="text-2xl font-medium text-primary">
               Supporting Indigenous Communities
             </p>
             <p className="mt-2 text-sm text-muted-foreground">
@@ -46,7 +46,7 @@ const Cta32 = ({ className }: Cta32Props) => {
             </p>
           </div>
           <div className="p-6">
-            <p className="text-2xl font-bold text-primary">
+            <p className="text-2xl font-medium text-primary">
               Supporting Rural GPs
             </p>
             <p className="mt-2 text-sm text-muted-foreground">

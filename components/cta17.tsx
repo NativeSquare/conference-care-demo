@@ -89,11 +89,11 @@ const CirclesPattern = () => (
 const Cta17 = ({ className }: Cta17Props) => {
   return (
     <section className={cn("py-24", className)}>
-      <div className="relative flex items-center justify-center overflow-hidden rounded-2xl border border-[#D0E8FA]/60 bg-[#F8FBFF] py-20 text-center md:p-20">
+      <div className="relative flex items-center justify-center overflow-hidden rounded-2xl border border-border bg-white py-20 text-center md:p-20">
         <CirclesPattern />
         <div className="relative container">
           <div className="mx-auto max-w-3xl">
-            <h1 className="mb-4 text-3xl font-semibold tracking-tight text-[#131722] text-balance md:text-5xl">
+            <h1 className="mb-4 text-3xl font-medium tracking-tight text-[#131722] text-balance md:text-5xl">
               Transform the Way You Deliver Care
             </h1>
             <p className="md:text-lg">

@@ -89,7 +89,7 @@ const About28 = ({
   className,
 }: About28Props) => {
   return (
-    <section className={cn("bg-[#F8FBFF] py-24", className)}>
+    <section className={cn("bg-white py-24", className)}>
       <div className="container flex max-w-5xl flex-col-reverse gap-8 md:gap-14 lg:flex-row lg:items-end">
         {/* Images Left - Text Right */}
         <div className="flex flex-col gap-8 lg:gap-16 xl:gap-20">
@@ -163,7 +163,7 @@ const TextSection = ({
 }: TextSectionProps) => {
   return (
     <div className="flex-1 space-y-4 text-lg md:space-y-6">
-      {title && <h2 className="text-4xl font-semibold tracking-tight text-[#131722]">{title}</h2>}
+      {title && <h2 className="text-4xl font-medium tracking-tight text-[#131722]">{title}</h2>}
       <div className="max-w-xl space-y-6 text-[#4A5168]">
         {paragraphs.map((paragraph, index) => (
           <p key={index}>{paragraph}</p>
