@@ -364,7 +364,7 @@ export function Hero195() {
       </div>
 
       {/* ── Projector beam video — behind text (z-8), above bg ─ */}
-      <div className="pointer-events-none sticky top-[35vh] z-[8] mt-10 h-0 flex justify-center px-6" aria-hidden="true">
+      <div className="pointer-events-none sticky top-[35vh] z-[4] mt-10 h-0 flex justify-center px-6" aria-hidden="true">
         <div className="relative w-full max-w-[576px] lg:max-w-[640px] xl:max-w-[720px]">
           {/* SVG mask: blurred trapezoid — narrow at bottom (bar), wide at top */}
           <svg className="absolute" width="0" height="0" aria-hidden="true">
@@ -430,7 +430,6 @@ export function Hero195() {
             width={1920}
             height={1185}
             autoPlay
-            loop
             muted
             playsInline
           >
