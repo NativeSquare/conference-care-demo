@@ -1,7 +1,119 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import {
+  Users,
+  Heart,
+  Stethoscope,
+  Activity,
+  UserCheck,
+  Building2,
+  ChevronDown,
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
+/* ── Dropdown item type ─────────────────────────────────── */
+interface DropdownItem {
+  icon: LucideIcon;
+  label: string;
+  description: string;
+  href: string;
+}
+
+/* ── Nav config ─────────────────────────────────────────── */
+const WHY_CASE_CONFERENCING: DropdownItem[] = [
+  {
+    icon: Stethoscope,
+    label: "For Providers",
+    description: "How case conferencing improves outcomes and collaboration",
+    href: "/why-case-conferencing/providers",
+  },
+  {
+    icon: Heart,
+    label: "For Patients",
+    description: "How your care team works together for better treatment",
+    href: "/why-case-conferencing/patients",
+  },
+];
+
+const OUR_PLATFORM: DropdownItem[] = [
+  {
+    icon: UserCheck,
+    label: "For GPs",
+    description: "Get specialist input easily. 100% free",
+    href: "/platform/gps",
+  },
+  {
+    icon: Activity,
+    label: "For Specialists",
+    description: "Coordinate or participate in case conferences",
+    href: "/platform/specialists",
+  },
+  {
+    icon: Users,
+    label: "For Allied Health",
+    description: "Get invited, grow referrals, and get paid",
+    href: "/platform/allied-health",
+  },
+  {
+    icon: Building2,
+    label: "For Practice Owners",
+    description: "Increase revenue, reduce admin time",
+    href: "/platform/practice-owners",
+  },
+];
+
+/* ── Dropdown component (Bindplane-style hover) ─────────── */
+function NavDropdown({
+  label,
+  items,
+}: {
+  label: string;
+  items: DropdownItem[];
+}) {
+  return (
+    <li className="group relative">
+      <button className="relative flex items-center gap-1 px-3.5 py-4 text-sm leading-none font-medium tracking-tight text-[#131722] transition-colors duration-200 hover:text-[#4B7CF6]">
+        {label}
+        <ChevronDown className="relative top-px h-3 w-3 shrink-0 text-[#8A919E] transition-transform duration-200 group-hover:rotate-180" />
+      </button>
+      <div className="invisible absolute bottom-0 left-0 z-20 translate-y-full pt-1.5 opacity-0 transition-all duration-150 group-hover:visible group-hover:opacity-100">
+        <ul
+          className="flex min-w-[320px] flex-col gap-0.5 rounded-2xl border border-[#D0E8FA]/60 p-2.5 shadow-lg backdrop-blur-[18px]"
+          style={{
+            background: "rgba(249, 250, 252, 0.85)",
+          }}
+        >
+          {items.map((item) => {
+            const Icon = item.icon;
+            return (
+              <li key={item.label}>
+                <a
+                  className="group/item flex items-center gap-2.5 rounded-xl p-2 transition-colors duration-100 hover:bg-[#D0E8FA]/30"
+                  href={item.href}
+                >
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#D0E8FA]/60 bg-white transition-shadow duration-100 group-hover/item:shadow-sm">
+                    <Icon className="h-[18px] w-[18px] text-[#4B7CF6]" strokeWidth={1.8} />
+                  </span>
+                  <span className="flex flex-col gap-y-1 leading-none">
+                    <span className="text-[13px] font-medium tracking-tight text-[#131722]">
+                      {item.label}
+                    </span>
+                    <span className="text-[11.5px] font-normal tracking-tight text-[#8A919E]">
+                      {item.description}
+                    </span>
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </li>
+  );
+}
+
+/* ── Main Navbar ────────────────────────────────────────── */
 export function Navbar33() {
   const [scrolled, setScrolled] = useState(false);
 
@@ -65,20 +177,34 @@ export function Navbar33() {
 
         {/* Nav links */}
         <nav className="relative hidden lg:flex">
-          {[
-            { label: "Who We Are", href: "/who-we-are" },
-            { label: "Our Platform", href: "#platform" },
-            { label: "Our Clinicians", href: "/clinicians" },
-            { label: "Contact", href: "/contact" },
-          ].map((link) => (
-            <a
-              key={link.label}
-              className="relative z-10 inline-flex items-center gap-x-1.5 rounded-md px-3.5 py-4 text-sm leading-none font-medium tracking-tight text-[#131722] transition-colors duration-300 hover:text-[#4B7CF6]"
-              href={link.href}
-            >
-              <span className="relative z-10">{link.label}</span>
-            </a>
-          ))}
+          <ul className="flex items-center">
+            <li>
+              <a
+                className="relative inline-flex items-center px-3.5 py-4 text-sm leading-none font-medium tracking-tight text-[#131722] transition-colors duration-200 hover:text-[#4B7CF6]"
+                href="/who-we-are"
+              >
+                Who We Are
+              </a>
+            </li>
+            <NavDropdown label="Why Case Conferencing" items={WHY_CASE_CONFERENCING} />
+            <NavDropdown label="Our Platform" items={OUR_PLATFORM} />
+            <li>
+              <a
+                className="relative inline-flex items-center px-3.5 py-4 text-sm leading-none font-medium tracking-tight text-[#131722] transition-colors duration-200 hover:text-[#4B7CF6]"
+                href="/clinicians"
+              >
+                Our Clinicians
+              </a>
+            </li>
+            <li>
+              <a
+                className="relative inline-flex items-center px-3.5 py-4 text-sm leading-none font-medium tracking-tight text-[#131722] transition-colors duration-200 hover:text-[#4B7CF6]"
+                href="/contact"
+              >
+                Contact
+              </a>
+            </li>
+          </ul>
         </nav>
 
         {/* Right side buttons */}
