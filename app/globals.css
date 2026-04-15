@@ -137,6 +137,16 @@
     }
 }
 
+/* ── Design system: button variants ── */
+.btn-primary {
+  background: radial-gradient(84.32% 100% at 49.77% 0%, #5B8AF7 46.14%, #3A62E0 100%);
+  box-shadow: 5px 8px 18px rgba(75, 124, 246, 0.45), 2px 3px 5px rgba(0, 0, 0, 0.15);
+}
+.btn-secondary {
+  background: radial-gradient(84.32% 100% at 49.77% 0%, #2E3038 46.14%, #1C1D22 100%);
+  box-shadow: 5px 8px 18px rgba(19, 23, 34, 0.35), 2px 3px 5px rgba(0, 0, 0, 0.15);
+}
+
 /* ── Hero: blink cursor ── */
 @keyframes blink-cursor {
   0%, 100% { opacity: 1; }
