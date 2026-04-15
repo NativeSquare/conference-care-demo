@@ -147,6 +147,12 @@
   box-shadow: 5px 8px 18px rgba(19, 23, 34, 0.35), 2px 3px 5px rgba(0, 0, 0, 0.15);
 }
 
+/* ── Hero: wave pulse rings ── */
+@keyframes wave-pulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  50% { transform: translate(-50%, -50%) scale(1.06); opacity: 0.5; }
+}
+
 /* ── Hero: blink cursor ── */
 @keyframes blink-cursor {
   0%, 100% { opacity: 1; }
