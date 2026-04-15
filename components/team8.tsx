@@ -97,7 +97,7 @@ const Team8 = ({ className }: Team8Props) => {
           </div>
           <div className="rounded-xl border border-border p-8">
             <h3 className="mb-4 text-2xl font-semibold text-foreground">
-              Our Commitment
+              Our Commitments
             </h3>
             <p className="text-muted-foreground">
               To make multidisciplinary collaboration effortless for clinicians,

@@ -23,8 +23,8 @@ export const TESTIMONIALS: Testimonial[] = [
       "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/avatar-2.webp",
   },
   {
-    name: "Practice Owner",
-    role: "Australian Healthcare Practice",
+    name: "Dr X FRACP",
+    role: "Geriatrician",
     content:
       "As a practice owner, I've seen a significant increase in clinic revenue and clinician satisfaction since we started using Conference.care.",
     avatar:

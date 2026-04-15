@@ -23,7 +23,7 @@ const comparisons: ComparisonRow[] = [
   },
   {
     challenge: "Difficulty involving patient in process",
-    solution: "Automatic consent process and meeting summaries",
+    solution: "Automatic consent process, patient recall SMS, and meeting summaries. No attendance required.",
   },
   {
     challenge: "Meeting in person, commuting",

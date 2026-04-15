@@ -50,7 +50,7 @@ const About28 = ({
   leftText = {
     title: "The Problem",
     paragraphs: [
-      "1 in 5 Australians see three or more health professionals for the same condition. 1 in 6 of these experience issues due to poor communication between their care providers.",
+      "1 in 5 Australians see three or more health professionals for the same condition. 1 in 6 of these experience issues due to poor communication and collaboration between their care providers.",
       "Today, Australian GPs are managing increasingly complex patients, with a growing number of clinicians involved in their care. Despite this, communication across disciplines remains poor.",
       "As a result, GPs are left to manage complex patients without real input from specialists or allied health clinicians, resulting in poorer patient outcomes.",
     ],

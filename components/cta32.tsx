@@ -15,7 +15,7 @@ const Cta32 = ({ className }: Cta32Props) => {
           <div className="relative z-10">
             <h2 className="text-3xl font-bold tracking-tight">
               Bridging Gaps{" "}
-              <span className="text-primary">in Healthcare</span>
+              <span className="text-primary">in Care</span>
             </h2>
             <p className="mt-2 text-muted-foreground">
               We&apos;re committed to making healthcare collaboration accessible

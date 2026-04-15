@@ -1,4 +1,5 @@
-import { Geist_Mono, Inter } from "next/font/google"
+import type { Metadata } from "next"
+import { Geist_Mono, Inter, Playfair_Display } from "next/font/google"
 
 import "./globals.css"
 import { Footer15 } from "@/components/footer15"
@@ -6,11 +7,28 @@ import { Navbar33 } from "@/components/navbar33"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
 
+export const metadata: Metadata = {
+  title: {
+    default: "Conference.care — Connected Care. Better Care.",
+    template: "%s | Conference.care",
+  },
+  description:
+    "Conference.care connects GPs, specialists, and allied health professionals through Medicare-funded case conferences. Completely free for GPs and specialists.",
+  metadataBase: new URL("https://conference.care"),
+}
+
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" })
 
 const fontMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
+})
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  variable: "--font-serif",
+  style: ["normal", "italic"],
+  weight: ["400", "500", "600", "700"],
 })
 
 export default function RootLayout({
@@ -25,6 +43,7 @@ export default function RootLayout({
       className={cn(
         "antialiased",
         fontMono.variable,
+        playfair.variable,
         "font-sans",
         inter.variable
       )}
@@ -33,9 +52,7 @@ export default function RootLayout({
         <ThemeProvider>
           <Navbar33 />
           <div className="h-20" />
-          <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-            {children}
-          </div>
+          {children}
           <Footer15 />
         </ThemeProvider>
       </body>

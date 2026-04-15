@@ -136,3 +136,38 @@
     @apply font-sans;
     }
 }
+
+/* ── Hero: blink cursor ── */
+@keyframes blink-cursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+@utility animate-blink {
+  animation: blink-cursor 1s ease-in-out infinite;
+}
+
+/* ── Hero: border shimmer ── */
+@keyframes border-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.widget-border-shimmer {
+  background: linear-gradient(
+    90deg,
+    #3A62E0 0%,
+    #4B7CF6 20%,
+    #7AAEF8 40%,
+    #A8CEFF 50%,
+    #7AAEF8 60%,
+    #4B7CF6 80%,
+    #3A62E0 100%
+  );
+  background-size: 200% 100%;
+  animation: border-shimmer 2.2s ease-in-out infinite;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
