@@ -140,7 +140,7 @@ export function Navbar33() {
             style={{ filter: "brightness(0)" }}
           />
           <span className="text-[17px] leading-none font-bold tracking-[-0.3px] text-[#131722]">
-            conference.care
+            conference<span className="bg-[radial-gradient(84.32%_100%_at_49.77%_0%,#5B8AF7_46.14%,#3A62E0_100%)] bg-clip-text text-transparent">.care</span>
           </span>
         </a>
 
