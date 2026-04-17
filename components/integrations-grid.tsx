@@ -1,7 +1,9 @@
 "use client"
 
+import { useRef } from "react"
 import { cn } from "@/lib/utils"
 import { Ripple } from "@/components/ui/ripple"
+import { AnimatedBeam } from "@/components/ui/animated-beam"
 
 export interface IntegrationsGridProps {
   heading: string
@@ -18,41 +20,70 @@ const PMS_LABELS = [
   "Pracsoft",
 ]
 
-/* ── Layout constants ── */
-const SVG_W = 800
-const SVG_H = 520
-
-// PMS nodes: evenly distributed arc at top (circular)
-const PMS_R = 45 // radius of PMS circles
-const PMS_Y = 70
-
-// Center node (circular)
-const CENTER_X = SVG_W / 2
-const CENTER_Y = 400
-const CENTER_R = 55
-
-function pmsX(i: number, total: number) {
-  const spacing = (SVG_W - 100) / (total - 1)
-  return 50 + i * spacing
+/* ── Neumorphic PMS circle ── */
+function PmsNode({
+  label,
+  nodeRef,
+}: {
+  label: string
+  nodeRef: React.RefObject<HTMLDivElement | null>
+}) {
+  return (
+    <div ref={nodeRef} className="flex flex-col items-center gap-2">
+      <div
+        className="relative flex h-[90px] w-[90px] items-center justify-center rounded-full"
+        style={{
+          background: "radial-gradient(circle at 50% 40%, #ffffff 0%, #f0f2f5 100%)",
+          boxShadow:
+            "0 2px 8px rgba(148,163,184,0.15), 0 8px 32px rgba(148,163,184,0.1), 0 20px 60px rgba(148,163,184,0.08), inset 0 1px 0 rgba(255,255,255,0.9)",
+          border: "1px solid #d8dbe0",
+        }}
+      >
+        {/* Outer thin ring */}
+        <div
+          className="absolute inset-[-7px] rounded-full"
+          style={{ border: "0.8px solid #e0e0e0" }}
+        />
+        {/* Inner highlight */}
+        <div
+          className="absolute inset-[1px] rounded-full"
+          style={{ border: "0.5px solid rgba(255,255,255,0.4)" }}
+        />
+        {/* Top highlight arc — simulated with a pseudo-gradient */}
+        <div
+          className="absolute top-[3px] left-1/2 -translate-x-1/2 h-[20px] w-[50px] rounded-full"
+          style={{
+            background: "radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.7) 0%, transparent 70%)",
+          }}
+        />
+        <span className="relative z-10 text-[13px] font-medium tracking-tight text-[#131722]">
+          {label}
+        </span>
+      </div>
+    </div>
+  )
 }
 
 export function IntegrationsGrid({
   heading,
   subtext,
-  logos,
   className,
 }: IntegrationsGridProps) {
-  const nodes = PMS_LABELS.map((label, i) => ({
-    label,
-    cx: pmsX(i, PMS_LABELS.length),
-    cy: PMS_Y,
-  }))
+  const containerRef = useRef<HTMLDivElement>(null)
+  const centerRef = useRef<HTMLDivElement>(null)
+  const pmsRefs = [
+    useRef<HTMLDivElement>(null),
+    useRef<HTMLDivElement>(null),
+    useRef<HTMLDivElement>(null),
+    useRef<HTMLDivElement>(null),
+    useRef<HTMLDivElement>(null),
+  ]
 
   return (
     <section
       role="region"
       aria-label={heading}
-      className={cn("bg-[#f7f7f7] py-16 md:py-24", className)}
+      className={cn("bg-[#f7f7f7] py-16 pb-8 md:py-24 md:pb-12", className)}
     >
       <div className="mx-auto max-w-7xl px-4 md:px-6">
         {/* ── Header ── */}
@@ -68,332 +99,32 @@ export function IntegrationsGrid({
           </p>
         </div>
 
-        {/* ── SVG Network ── */}
-        <div className="relative flex justify-center">
-          <svg
-            viewBox={`0 0 ${SVG_W} ${SVG_H}`}
-            className="w-full max-w-[800px]"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            xmlnsXlink="http://www.w3.org/1999/xlink"
+        {/* ── Network visualization ── */}
+        <div
+          ref={containerRef}
+          className="relative mx-auto flex max-w-[800px] flex-col items-center gap-0"
+          style={{ minHeight: "420px" }}
+        >
+          {/* PMS nodes row */}
+          <div className="relative z-10 flex w-full items-start justify-between px-4">
+            {PMS_LABELS.map((label, i) => (
+              <PmsNode key={label} label={label} nodeRef={pmsRefs[i]} />
+            ))}
+          </div>
+
+          {/* Center node with ripple */}
+          <div className="relative z-10 mt-16 flex items-center justify-center overflow-visible md:mt-24"
+            style={{ width: "400px", height: "280px" }}
           >
-            <defs>
-              {/* ── Glass node shadow (neutral) ── */}
-              <filter
-                id="glass-shadow"
-                x="-30%"
-                y="-30%"
-                width="160%"
-                height="160%"
-              >
-                <feDropShadow
-                  dx="0"
-                  dy="2"
-                  stdDeviation="4"
-                  floodColor="#94a3b8"
-                  floodOpacity="0.15"
-                />
-                <feDropShadow
-                  dx="0"
-                  dy="8"
-                  stdDeviation="16"
-                  floodColor="#94a3b8"
-                  floodOpacity="0.1"
-                />
-                <feDropShadow
-                  dx="0"
-                  dy="20"
-                  stdDeviation="40"
-                  floodColor="#94a3b8"
-                  floodOpacity="0.08"
-                />
-              </filter>
-
-              {/* ── Center node shadow (blue glow) ── */}
-              <filter
-                id="center-shadow"
-                x="-50%"
-                y="-50%"
-                width="200%"
-                height="200%"
-              >
-                <feDropShadow
-                  dx="0"
-                  dy="2"
-                  stdDeviation="6"
-                  floodColor="#4B7CF6"
-                  floodOpacity="0.2"
-                />
-                <feDropShadow
-                  dx="0"
-                  dy="8"
-                  stdDeviation="20"
-                  floodColor="#4B7CF6"
-                  floodOpacity="0.15"
-                />
-                <feDropShadow
-                  dx="0"
-                  dy="16"
-                  stdDeviation="48"
-                  floodColor="#4B7CF6"
-                  floodOpacity="0.12"
-                />
-              </filter>
-
-              {/* ── Glass fill gradient ── */}
-              <linearGradient
-                id="glass-fill"
-                x1="0"
-                y1="0"
-                x2="0"
-                y2="1"
-              >
-                <stop offset="0%" stopColor="#ffffff" />
-                <stop offset="100%" stopColor="#f8fafc" />
-              </linearGradient>
-
-              {/* ── Center fill gradient ── */}
-              <linearGradient
-                id="center-fill"
-                x1="0"
-                y1="0"
-                x2="0"
-                y2="1"
-              >
-                <stop offset="0%" stopColor="#ffffff" />
-                <stop offset="100%" stopColor="#EFF6FF" />
-              </linearGradient>
-
-              {/* ── Beam glow filter ── */}
-              <filter id="beam-glow" x="-20%" y="-20%" width="140%" height="140%">
-                <feGaussianBlur stdDeviation="3" result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-
-              {/* ── Dot glow filter ── */}
-              <filter id="dot-glow" x="-200%" y="-200%" width="500%" height="500%">
-                <feGaussianBlur stdDeviation="4" result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-
-              {/* ── Beam gradients (one per line) ── */}
-              {nodes.map((node, i) => (
-                <linearGradient
-                  key={`beam-grad-${i}`}
-                  id={`beam-grad-${i}`}
-                  x1={node.cx}
-                  y1={node.cy + PMS_R}
-                  x2={CENTER_X}
-                  y2={CENTER_Y - CENTER_R}
-                  gradientUnits="userSpaceOnUse"
-                >
-                  <stop offset="0%" stopColor="#4B7CF6" stopOpacity="0.08" />
-                  <stop offset="40%" stopColor="#4B7CF6" stopOpacity="0.25" />
-                  <stop offset="100%" stopColor="#4B7CF6" stopOpacity="0.5" />
-                </linearGradient>
-              ))}
-
-              {/* ── Center glow radial ── */}
-              <radialGradient
-                id="center-glow"
-                cx="50%"
-                cy="50%"
-                r="50%"
-              >
-                <stop offset="0%" stopColor="#4B7CF6" stopOpacity="0.12" />
-                <stop offset="60%" stopColor="#4B7CF6" stopOpacity="0.04" />
-                <stop offset="100%" stopColor="#4B7CF6" stopOpacity="0" />
-              </radialGradient>
-
-              {/* ── Badge radial gradient (PMS nodes) ── */}
-              <radialGradient id="badge-fill" cx="50%" cy="40%" r="60%">
-                <stop offset="0%" stopColor="#ffffff" />
-                <stop offset="100%" stopColor="#f0f2f5" />
-              </radialGradient>
-
-              {/* ── Badge radial gradient (center node, blue-tinted) ── */}
-              <radialGradient id="badge-fill-blue" cx="50%" cy="40%" r="60%">
-                <stop offset="0%" stopColor="#ffffff" />
-                <stop offset="100%" stopColor="#EFF6FF" />
-              </radialGradient>
-
-              {/* ── Inner shadow filter (PMS nodes) ── */}
-              <filter id="inner-shadow" x="-20%" y="-20%" width="140%" height="140%">
-                <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur" />
-                <feOffset dx="0" dy="1" result="offsetBlur" />
-                <feComposite in="offsetBlur" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="innerShadow" />
-                <feFlood floodColor="#94a3b8" floodOpacity="0.2" result="color" />
-                <feComposite in="color" in2="innerShadow" operator="in" result="shadow" />
-                <feMerge>
-                  <feMergeNode in="SourceGraphic" />
-                  <feMergeNode in="shadow" />
-                </feMerge>
-              </filter>
-
-              {/* ── Inner shadow filter (center node, blue) ── */}
-              <filter id="inner-shadow-blue" x="-20%" y="-20%" width="140%" height="140%">
-                <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur" />
-                <feOffset dx="0" dy="1" result="offsetBlur" />
-                <feComposite in="offsetBlur" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="innerShadow" />
-                <feFlood floodColor="#4B7CF6" floodOpacity="0.15" result="color" />
-                <feComposite in="color" in2="innerShadow" operator="in" result="shadow" />
-                <feMerge>
-                  <feMergeNode in="SourceGraphic" />
-                  <feMergeNode in="shadow" />
-                </feMerge>
-              </filter>
-            </defs>
-
-            {/* ── Beam lines ── */}
-            {nodes.map((node, i) => {
-              const x1 = node.cx
-              const y1 = node.cy + PMS_R + 4
-              const x2 = CENTER_X
-              const y2 = CENTER_Y - CENTER_R - 4
-
-              // Cubic bezier control points for a nice curve
-              const cpY = (y1 + y2) / 2
-              const pathD = `M ${x1} ${y1} C ${x1} ${cpY}, ${x2} ${cpY}, ${x2} ${y2}`
-
-              const duration = 2.5 + i * 0.15
-              const begin = i * 0.5
-
-              return (
-                <g key={`beam-${i}`}>
-                  {/* The beam line */}
-                  <path
-                    d={pathD}
-                    stroke={`url(#beam-grad-${i})`}
-                    strokeWidth="1.5"
-                    fill="none"
-                    filter="url(#beam-glow)"
-                    strokeDasharray="6 4"
-                    opacity="0.7"
-                  />
-
-                  {/* Animated dot traveling along beam */}
-                  <circle r="3.5" fill="#4B7CF6" filter="url(#dot-glow)">
-                    <animateMotion
-                      dur={`${duration}s`}
-                      begin={`${begin}s`}
-                      repeatCount="indefinite"
-                      calcMode="spline"
-                      keyPoints="0;1"
-                      keyTimes="0;1"
-                      keySplines="0.33 1 0.68 1"
-                      path={pathD}
-                    />
-                  </circle>
-
-                  {/* Second dot, offset */}
-                  <circle r="2" fill="#4B7CF6" opacity="0.6" filter="url(#dot-glow)">
-                    <animateMotion
-                      dur={`${duration + 0.8}s`}
-                      begin={`${begin + 1.2}s`}
-                      repeatCount="indefinite"
-                      calcMode="spline"
-                      keyPoints="0;1"
-                      keyTimes="0;1"
-                      keySplines="0.33 1 0.68 1"
-                      path={pathD}
-                    />
-                  </circle>
-                </g>
-              )
-            })}
-
-            {/* ── PMS Logo Nodes (badge / medal style) ── */}
-            {nodes.map((node, i) => {
-              const topArcR = PMS_R - 4
-              const arcStartX = node.cx - topArcR * Math.sin(Math.PI / 5)
-              const arcStartY = node.cy - topArcR * Math.cos(Math.PI / 5)
-              const arcEndX = node.cx + topArcR * Math.sin(Math.PI / 5)
-              const arcEndY = arcStartY
-              return (
-                <g key={`node-${i}`} filter="url(#glass-shadow)">
-                  {/* Outer thin ring */}
-                  <circle
-                    cx={node.cx}
-                    cy={node.cy}
-                    r={PMS_R + 6}
-                    fill="none"
-                    stroke="#e0e0e0"
-                    strokeWidth="0.8"
-                  />
-                  {/* Main circle with inner shadow */}
-                  <circle
-                    cx={node.cx}
-                    cy={node.cy}
-                    r={PMS_R}
-                    fill="url(#badge-fill)"
-                    filter="url(#inner-shadow)"
-                  />
-                  {/* Border */}
-                  <circle
-                    cx={node.cx}
-                    cy={node.cy}
-                    r={PMS_R}
-                    fill="none"
-                    stroke="#d8dbe0"
-                    strokeWidth="1"
-                  />
-                  {/* Inner highlight ring (glass edge) */}
-                  <circle
-                    cx={node.cx}
-                    cy={node.cy}
-                    r={PMS_R - 1}
-                    fill="none"
-                    stroke="white"
-                    strokeOpacity="0.4"
-                    strokeWidth="0.5"
-                  />
-                  {/* Top highlight arc (3D reflection) */}
-                  <path
-                    d={`M ${arcStartX} ${arcStartY} A ${topArcR} ${topArcR} 0 0 1 ${arcEndX} ${arcEndY}`}
-                    fill="none"
-                    stroke="white"
-                    strokeOpacity="0.6"
-                    strokeWidth="1"
-                    strokeLinecap="round"
-                  />
-                  {/* Label */}
-                  <text
-                    x={node.cx}
-                    y={node.cy + 1}
-                    textAnchor="middle"
-                    dominantBaseline="central"
-                    fill="#131722"
-                    fontSize="10"
-                    fontWeight="500"
-                    fontFamily="var(--font-sans), system-ui, sans-serif"
-                  >
-                    {node.label}
-                  </text>
-                </g>
-              )
-            })}
-
-          </svg>
-
-          {/* Center conference.care node with ripple */}
-          <div
-            className="absolute bottom-[10%] left-1/2 -translate-x-1/2 flex items-center justify-center"
-            style={{ width: "160px", height: "160px" }}
-          >
-            <Ripple mainCircleSize={80} mainCircleOpacity={0.15} numCircles={5} />
+            <Ripple mainCircleSize={84} mainCircleOpacity={0.3} numCircles={5} sync />
             {/* Glowing logo */}
             <div
+              ref={centerRef}
               className="relative z-10 flex h-20 w-20 items-center justify-center rounded-full"
               style={{
-                background: "radial-gradient(circle, #4B7CF6 0%, #3A62E0 100%)",
+                background: "radial-gradient(circle, #5B8AF7 0%, #3A62E0 100%)",
                 boxShadow:
-                  "0 0 30px rgba(75,124,246,0.4), 0 0 60px rgba(75,124,246,0.2), 0 0 90px rgba(75,124,246,0.1)",
+                  "0 0 50px rgba(75,124,246,0.6), 0 0 100px rgba(75,124,246,0.35), 0 0 150px rgba(75,124,246,0.2), 0 0 200px rgba(75,124,246,0.1)",
               }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -403,11 +134,49 @@ export function IntegrationsGrid({
                 className="h-10 w-10"
                 style={{
                   filter:
-                    "brightness(0) invert(1) drop-shadow(0 0 12px rgba(75,124,246,0.6))",
+                    "brightness(0) invert(1) drop-shadow(0 0 16px rgba(255,255,255,0.8)) drop-shadow(0 0 30px rgba(75,124,246,0.7))",
                 }}
               />
             </div>
           </div>
+
+          {/* AnimatedBeams — cubic bezier, all synced (5s cycle = 3s travel + 2s pause) */}
+          {pmsRefs.map((ref, i) => (
+            <AnimatedBeam
+              key={`beam-${i}`}
+              containerRef={containerRef}
+              fromRef={ref}
+              toRef={centerRef}
+              cubicBezier
+              duration={3}
+              delay={0}
+              repeatDelay={2}
+              pathColor="rgba(75, 124, 246, 0.25)"
+              pathWidth={2.5}
+              pathOpacity={0.4}
+              gradientStartColor="#4B7CF6"
+              gradientStopColor="#93B8FF"
+            />
+          ))}
+          {/* Glow layer — same timing, thicker + blurred */}
+          {pmsRefs.map((ref, i) => (
+            <AnimatedBeam
+              key={`beam-glow-${i}`}
+              containerRef={containerRef}
+              fromRef={ref}
+              toRef={centerRef}
+              cubicBezier
+              duration={3}
+              delay={0}
+              repeatDelay={2}
+              pathColor="rgba(75, 124, 246, 0.08)"
+              pathWidth={8}
+              pathOpacity={0.15}
+              gradientStartColor="#4B7CF6"
+              gradientStopColor="#93B8FF"
+              className="blur-[3px]"
+            />
+          ))}
         </div>
       </div>
     </section>
