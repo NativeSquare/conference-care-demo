@@ -59,9 +59,9 @@ export default function Page() {
   return (
     <main>
       <Hero195 />
+      <Logos11 />
       <Incentives6 />
       <About28 />
-      <Logos11 />
       <Stats12 />
       <Compare8 />
       <IpadSection audienceLabel="GPs" />
