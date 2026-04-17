@@ -348,17 +348,19 @@ const Compare8 = ({ className }: Compare8Props) => {
           </div>
           {/* ── iPad CTA card — full width bento bottom ─── */}
           <div
-            className="relative isolate overflow-hidden rounded-2xl md:rounded-xl"
+            className="relative isolate overflow-hidden rounded-3xl md:rounded-[20px]"
             style={{
               gridColumn: "1 / -1",
-              background: "#ffffff",
-              backgroundImage: "url('/images/ipad-asset.png')",
-              backgroundSize: "cover",
-              backgroundPosition: "right center",
+              backgroundImage: "linear-gradient(281.44deg, rgba(227,229,232,0.7) 24.04%, rgba(249,250,250,0.7) 80.08%, rgba(252,252,253,0.7)), linear-gradient(180deg, #FFFFFF 43.56%, #F9FAFA)",
               boxShadow:
-                "0px 0px 0px 1px rgba(75,124,246,0.04), 0px 1px 3px rgba(75,124,246,0.06), 0px 6px 16px -2px rgba(75,124,246,0.08), 0px 16px 36px -4px rgba(75,124,246,0.1), 0px 40px 80px -8px rgba(75,124,246,0.1)",
+                "0 20px 40px 0 rgba(8,81,154,0.10), 0 40px 80px 0 rgba(9,93,177,0.30)",
             }}
           >
+            {/* iPad image — absolute right, like Bindplane */}
+            <div className="absolute inset-y-0 -right-[30px] aspect-[721/399] h-full sm:max-md:hidden">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/ipad-asset.png" alt="" className="h-full w-full object-cover object-right" />
+            </div>
             {/* Text left */}
             <div className="relative z-10 flex min-h-[280px] flex-col justify-center py-10 pl-12 pr-8 text-left md:min-h-[240px] md:py-8 md:pl-8 md:pr-6" style={{ maxWidth: "50%" }}>
               <h3 className="text-left text-[28px] font-medium leading-tight tracking-tighter text-[#131722] md:text-[24px]">
