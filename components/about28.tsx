@@ -1,4 +1,9 @@
-import { ChevronDown } from "lucide-react"
+import {
+  ChevronDown,
+  Clock,
+  FileCheck,
+  Users,
+} from "lucide-react"
 import Link from "next/link"
 
 import { Button } from "@/components/ui/button"
@@ -10,190 +15,147 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { cn } from "@/lib/utils"
 
-interface Image {
-  src: string
-  alt: string
-}
-
-interface TextContent {
-  title?: string
-  paragraphs: string[]
-  ctaButton?: {
-    href: string
-    text: string
-  }
-  ctaDropdown?: {
-    text: string
-    items: { label: string; href: string }[]
-  }
-}
-
 interface About28Props {
-  leftImages?: Image[]
-  leftText?: TextContent
-  rightText?: TextContent
-  rightImages?: Image[]
   className?: string
 }
 
-const About28 = ({
-  leftImages = [
-    {
-      src: "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/placeholder-1.svg",
-      alt: "Healthcare collaboration",
-    },
-    {
-      src: "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/placeholder-2.svg",
-      alt: "Patient care coordination",
-    },
-  ],
-  leftText = {
-    title: "The Problem",
-    paragraphs: [
-      "1 in 5 Australians see three or more health professionals for the same condition. 1 in 6 of these experience issues due to poor communication and collaboration between their care providers.",
-      "Today, Australian GPs are managing increasingly complex patients, with a growing number of clinicians involved in their care. Despite this, communication across disciplines remains poor.",
-      "As a result, GPs are left to manage complex patients without real input from specialists or allied health clinicians, resulting in poorer patient outcomes.",
-    ],
-  },
-  rightText = {
-    title: "Our Solution",
-    paragraphs: [
-      "Care works best when health providers collaborate. At Conference.care, we connect GPs, specialists, and allied health clinicians through case conferences.",
-      "We allow care teams to easily share information, discuss treatment options, and make decisions together in real time, with the patient at the center.",
-      "We make scheduling case conferences easy, streamline compliance, and remove the friction from care coordination.",
-    ],
-    ctaButton: {
-      href: "/why-case-conferencing/providers",
-      text: "Why Case Conferencing?",
-    },
-    ctaDropdown: {
-      text: "Explore our platform",
-      items: [
-        { label: "For GPs", href: "/platform/gps" },
-        { label: "For Specialists", href: "/platform/specialists" },
-        { label: "For Allied Health", href: "/platform/allied-health" },
-        { label: "For Practice Owners", href: "/platform/practice-owners" },
-      ],
-    },
-  },
-  rightImages = [
-    {
-      src: "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/placeholder-3.svg",
-      alt: "Connected care platform",
-    },
-    {
-      src: "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/placeholder-4.svg",
-      alt: "Team-based care",
-    },
-  ],
-  className,
-}: About28Props) => {
+const About28 = ({ className }: About28Props) => {
   return (
-    <section className={cn("bg-white py-24", className)}>
-      <div className="container flex max-w-5xl flex-col-reverse gap-8 md:gap-14 lg:flex-row lg:items-end">
-        {/* Images Left - Text Right */}
-        <div className="flex flex-col gap-8 lg:gap-16 xl:gap-20">
-          <ImageSection images={leftImages} />
-          <TextSection
-            title={leftText.title}
-            paragraphs={leftText.paragraphs}
-          />
-        </div>
+    <section className={cn("bg-white py-28 md:py-20 sm:py-14", className)}>
+      <div className="container max-w-6xl">
+        <div className="grid gap-24 lg:grid-cols-2 lg:gap-20 md:gap-16">
+          {/* ── The Problem ──────────────────────────── */}
+          <div className="flex flex-col gap-8">
+            <div className="flex flex-col gap-4">
+              <span className="text-base font-medium leading-none tracking-tighter text-[#4B7CF6] sm:text-sm">
+                The challenge
+              </span>
+              <h2 className="text-[36px] font-medium leading-[1.1] tracking-tighter text-[#131722] md:text-[28px] sm:text-[24px]">
+                Healthcare is fragmented
+              </h2>
+              <p className="max-w-lg text-base leading-relaxed tracking-tighter text-[#5C6370]">
+                GPs manage increasingly complex patients across multiple
+                clinicians — yet communication remains poor, with limited
+                real-time collaboration.
+              </p>
+            </div>
 
-        {/* Text Left - Images Right */}
-        <div className="flex flex-col gap-8 lg:gap-16 xl:gap-20">
-          <TextSection
-            title={rightText.title}
-            paragraphs={rightText.paragraphs}
-            ctaButton={rightText.ctaButton}
-            ctaDropdown={rightText.ctaDropdown}
-          />
-          <ImageSection
-            images={rightImages}
-            className="hidden lg:flex"
-          />
+            {/* Visual stat blocks */}
+            <div className="grid grid-cols-2 gap-5 sm:gap-4">
+              <div className="flex flex-col gap-3 rounded-xl border border-[#e5e7eb] bg-[#fafafa] p-6 sm:p-4">
+                <span className="text-[48px] font-medium leading-none tracking-tighter text-[#131722] sm:text-[36px]">
+                  1 in 5
+                </span>
+                <p className="text-sm leading-snug tracking-tighter text-[#5C6370]">
+                  Australians see 3+ health professionals for the same condition
+                </p>
+              </div>
+              <div className="flex flex-col gap-3 rounded-xl border border-[#e5e7eb] bg-[#fafafa] p-6 sm:p-4">
+                <span className="text-[48px] font-medium leading-none tracking-tighter text-[#131722] sm:text-[36px]">
+                  1 in 6
+                </span>
+                <p className="text-sm leading-snug tracking-tighter text-[#5C6370]">
+                  experience issues from poor provider communication
+                </p>
+              </div>
+            </div>
+
+            <p className="max-w-lg text-sm leading-relaxed tracking-tighter text-[#8A919E]">
+              The result: patients fall through the cracks, GPs are
+              overwhelmed, and specialists are left out of the loop.
+            </p>
+          </div>
+
+          {/* ── Our Solution ─────────────────────────── */}
+          <div className="flex flex-col gap-8">
+            <div className="flex flex-col gap-4">
+              <span className="text-base font-medium leading-none tracking-tighter text-[#4B7CF6] sm:text-sm">
+                Our solution
+              </span>
+              <h2 className="text-[36px] font-medium leading-[1.1] tracking-tighter text-[#131722] md:text-[28px] sm:text-[24px]">
+                Care works best when providers collaborate
+              </h2>
+              <p className="max-w-lg text-base leading-relaxed tracking-tighter text-[#5C6370]">
+                Conference.care connects GPs, specialists, and allied health
+                clinicians through Medicare-funded case conferences.
+              </p>
+            </div>
+
+            {/* Feature list with icons */}
+            <ul className="flex flex-col gap-5">
+              {[
+                {
+                  icon: Users,
+                  title: "Real-time collaboration",
+                  text: "Share information and make decisions together with the patient at the center.",
+                },
+                {
+                  icon: Clock,
+                  title: "Effortless scheduling",
+                  text: "One-click invites with real-time availability across all providers.",
+                },
+                {
+                  icon: FileCheck,
+                  title: "Built-in compliance",
+                  text: "Medicare billing codes auto-applied, documentation handled automatically.",
+                },
+              ].map((item) => (
+                <li key={item.title} className="flex gap-4">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#D0E8FA]/60 bg-white shadow-sm">
+                    <item.icon
+                      className="h-[18px] w-[18px] text-[#4B7CF6]"
+                      strokeWidth={1.8}
+                    />
+                  </span>
+                  <div className="flex flex-col gap-1">
+                    <span className="text-base font-medium leading-snug tracking-tighter text-[#131722]">
+                      {item.title}
+                    </span>
+                    <p className="text-sm leading-snug tracking-tighter text-[#5C6370]">
+                      {item.text}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-2 flex flex-wrap gap-3">
+              <Button size="lg" asChild>
+                <Link href="/why-case-conferencing/providers">
+                  Why Case Conferencing?
+                </Link>
+              </Button>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button size="lg" variant="outline">
+                    Explore our platform
+                    <ChevronDown className="ml-2 size-4" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="start">
+                  <DropdownMenuItem asChild>
+                    <Link href="/platform/gps">For GPs</Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <Link href="/platform/specialists">For Specialists</Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <Link href="/platform/allied-health">
+                      For Allied Health
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <Link href="/platform/practice-owners">
+                      For Practice Owners
+                    </Link>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </div>
+          </div>
         </div>
       </div>
     </section>
-  )
-}
-
-interface ImageSectionProps {
-  images: Image[]
-  className?: string
-}
-
-const ImageSection = ({ images, className }: ImageSectionProps) => {
-  return (
-    <div className={cn("flex flex-col gap-6", className)}>
-      {images.map((image, index) => (
-        <div
-          key={index}
-          className="relative aspect-[2/1.5] overflow-hidden rounded-2xl"
-        >
-          <img
-            src={image.src}
-            alt={image.alt}
-            className="absolute inset-0 size-full object-cover"
-          />
-        </div>
-      ))}
-    </div>
-  )
-}
-
-interface TextSectionProps {
-  title?: string
-  paragraphs: string[]
-  ctaButton?: {
-    href: string
-    text: string
-  }
-  ctaDropdown?: {
-    text: string
-    items: { label: string; href: string }[]
-  }
-}
-
-const TextSection = ({
-  title,
-  paragraphs,
-  ctaButton,
-  ctaDropdown,
-}: TextSectionProps) => {
-  return (
-    <div className="flex-1 space-y-4 text-lg md:space-y-6">
-      {title && <h2 className="text-4xl font-medium tracking-tighter text-[#131722]">{title}</h2>}
-      <div className="max-w-xl space-y-6 font-light tracking-tighter text-[#303236]">
-        {paragraphs.map((paragraph, index) => (
-          <p key={index}>{paragraph}</p>
-        ))}
-      </div>
-      <div className="mt-8 flex flex-wrap gap-3">
-        {ctaButton && (
-          <Button size="lg" asChild>
-            <Link href={ctaButton.href}>{ctaButton.text}</Link>
-          </Button>
-        )}
-        {ctaDropdown && (
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button size="lg" variant="outline">
-                {ctaDropdown.text}
-                <ChevronDown className="ml-2 size-4" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="start">
-              {ctaDropdown.items.map((item) => (
-                <DropdownMenuItem key={item.href} asChild>
-                  <Link href={item.href}>{item.label}</Link>
-                </DropdownMenuItem>
-              ))}
-            </DropdownMenuContent>
-          </DropdownMenu>
-        )}
-      </div>
-    </div>
   )
 }
 

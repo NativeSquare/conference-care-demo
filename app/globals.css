@@ -135,6 +135,9 @@
   html {
     @apply font-sans;
     }
+  .container {
+    @apply px-5 md:px-8;
+    }
 }
 
 /* ── Design system: button variants ── */
