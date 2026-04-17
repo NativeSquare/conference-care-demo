@@ -8,20 +8,6 @@ import {
 } from "lucide-react"
 import Link from "next/link"
 
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel"
-import {
-  Item,
-  ItemContent,
-  ItemDescription,
-  ItemMedia,
-  ItemTitle,
-} from "@/components/ui/item"
 import { cn } from "@/lib/utils"
 
 type Incentive = {
@@ -74,32 +60,49 @@ const Incentives6 = ({
   className,
 }: Incentives6Props) => {
   return (
-    <section className={cn("bg-white py-24", className)}>
-      <div className="container mb-10">
-        <h2 className="text-center text-3xl font-medium tracking-tighter text-[#131722] md:text-4xl">
-          I am a...
-        </h2>
-      </div>
-      <div className="container">
-        <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
-          {incentives.map(({ title, text, icon: Icon, href }, index) => (
-            <Link
-              href={href}
-              key={index}
-              className="group flex flex-col items-center gap-3 rounded-2xl border border-[#e5e7eb] bg-white p-8 shadow-sm transition-all duration-200 hover:border-[#4B7CF6]/30 hover:shadow-lg hover:shadow-[#4B7CF6]/5"
-            >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#EFF6FF]">
-                <Icon className="h-6 w-6 text-[#4B7CF6]" strokeWidth={1.6} />
-              </div>
-              <h3 className="text-center text-lg font-medium tracking-tighter text-[#131722]">
-                {title}
-              </h3>
-              <p className="max-w-[200px] text-center text-sm font-light leading-snug tracking-tighter text-[#303236]">
-                {text}
-              </p>
-            </Link>
-          ))}
+    <section className={cn("bg-white py-24 md:py-16 sm:py-12", className)}>
+      <div className="container flex flex-col items-center gap-14 md:gap-10 sm:gap-8">
+        {/* Header */}
+        <div className="flex max-w-[600px] flex-col items-center gap-4 text-center">
+          <span className="text-base font-medium leading-none tracking-tighter text-[#4B7CF6] sm:text-sm">
+            Built for every role
+          </span>
+          <h2 className="text-[40px] font-medium leading-[1.1] tracking-tighter text-[#131722] md:text-[32px] sm:text-[28px]">
+            I am a...
+          </h2>
+          <p className="max-w-[460px] text-base leading-snug tracking-tighter text-[#5C6370] sm:text-sm">
+            Conference.care adapts to your role — whether you lead, participate, or benefit from case conferences.
+          </p>
         </div>
+
+        {/* Grid — 3 cols desktop, 2 cols tablet (last centered), 1 col mobile */}
+        <ul className="grid w-full max-w-5xl grid-cols-3 gap-x-16 gap-y-10 md:grid-cols-2 md:gap-x-8 md:gap-y-8 sm:grid-cols-1 sm:gap-y-8">
+          {incentives.map(({ title, text, icon: Icon, href }, index) => (
+            <li
+              key={index}
+              className={cn(
+                /* 5 items: last one alone → center it at every breakpoint */
+                index === incentives.length - 1 && "col-start-2 md:col-span-2 md:col-start-auto md:mx-auto md:max-w-[50%] sm:col-span-1 sm:col-start-auto sm:max-w-none",
+              )}
+            >
+              <Link
+                href={href}
+                className="group flex flex-col items-center gap-4 text-center sm:gap-3"
+              >
+                {/* Icon — navbar style */}
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#D0E8FA]/60 bg-white shadow-sm">
+                  <Icon className="h-[18px] w-[18px] text-[#4B7CF6]" strokeWidth={1.8} />
+                </span>
+                <span className="text-xl font-medium leading-[1.1] tracking-tighter text-[#131722] transition-colors duration-200 group-hover:text-[#4B7CF6] md:text-lg">
+                  {title}
+                </span>
+                <p className="max-w-[280px] text-base leading-snug tracking-tighter text-[#5C6370] sm:text-sm">
+                  {text}
+                </p>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )
