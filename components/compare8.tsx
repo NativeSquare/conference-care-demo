@@ -352,38 +352,36 @@ const Compare8 = ({ className }: Compare8Props) => {
             style={{
               gridColumn: "1 / -1",
               background: "#ffffff",
+              backgroundImage: "url('/images/ipad-asset.png')",
+              backgroundSize: "cover",
+              backgroundPosition: "right center",
               boxShadow:
                 "0px 0px 0px 1px rgba(75,124,246,0.04), 0px 1px 3px rgba(75,124,246,0.06), 0px 6px 16px -2px rgba(75,124,246,0.08), 0px 16px 36px -4px rgba(75,124,246,0.1), 0px 40px 80px -8px rgba(75,124,246,0.1)",
             }}
           >
             {/* Text left */}
-            <div className="relative z-10 py-12 pl-12 pr-8 text-left md:py-8 md:pl-8 md:pr-6" style={{ maxWidth: "50%" }}>
-              <h3 className="text-[28px] font-medium leading-tight tracking-tighter text-[#131722] md:text-[24px] sm:text-[20px]">
+            <div className="relative z-10 flex min-h-[280px] flex-col justify-center py-10 pl-12 pr-8 text-left md:min-h-[240px] md:py-8 md:pl-8 md:pr-6" style={{ maxWidth: "50%" }}>
+              <h3 className="text-left text-[28px] font-medium leading-tight tracking-tighter text-[#131722] md:text-[24px]">
                 All GPs receive a free iPad
               </h3>
-              <p className="mt-3 max-w-[400px] leading-snug tracking-tighter text-[#5C6370] sm:mx-auto">
+              <p className="mt-3 max-w-[400px] text-left leading-snug tracking-tighter text-[#5C6370]">
                 Every GP who joins our platform receives a free latest generation iPad to conduct their case conferences.
               </p>
-              <ul className="mt-5 flex flex-col gap-2 sm:items-center">
+              <ul className="mt-5 flex flex-col items-start gap-2">
                 {["Fully configured and ready to use", "Preloaded with cellular data", "Crisp HD audio and video", "Fully encrypted"].map((f) => (
-                  <li key={f} className="flex items-center gap-2">
+                  <li key={f} className="flex items-center gap-2 text-left">
                     <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#EFF6FF]">
                       <Check className="size-3 text-[#4B7CF6]" strokeWidth={2.5} />
                     </span>
-                    <span className="text-[15px] leading-snug tracking-tighter text-[#303236]">{f}</span>
+                    <span className="text-left text-[15px] leading-snug tracking-tighter text-[#303236]">{f}</span>
                   </li>
                 ))}
               </ul>
-              <div className="mt-6">
+              <div className="mt-6 text-left">
                 <Button size="lg" asChild>
                   <Link href="/signup">Receive Your Free iPad</Link>
                 </Button>
               </div>
-            </div>
-            {/* iPad image — absolute right like Bindplane */}
-            <div className="absolute inset-y-0 right-0 w-[50%] sm:hidden">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/ipad-asset.png" alt="" className="h-full w-full object-cover object-center" />
             </div>
           </div>
         </div>
