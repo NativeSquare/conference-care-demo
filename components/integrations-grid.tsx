@@ -209,6 +209,44 @@ export function IntegrationsGrid({
                 <stop offset="60%" stopColor="#4B7CF6" stopOpacity="0.04" />
                 <stop offset="100%" stopColor="#4B7CF6" stopOpacity="0" />
               </radialGradient>
+
+              {/* ── Badge radial gradient (PMS nodes) ── */}
+              <radialGradient id="badge-fill" cx="50%" cy="40%" r="60%">
+                <stop offset="0%" stopColor="#ffffff" />
+                <stop offset="100%" stopColor="#f0f2f5" />
+              </radialGradient>
+
+              {/* ── Badge radial gradient (center node, blue-tinted) ── */}
+              <radialGradient id="badge-fill-blue" cx="50%" cy="40%" r="60%">
+                <stop offset="0%" stopColor="#ffffff" />
+                <stop offset="100%" stopColor="#EFF6FF" />
+              </radialGradient>
+
+              {/* ── Inner shadow filter (PMS nodes) ── */}
+              <filter id="inner-shadow" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur" />
+                <feOffset dx="0" dy="1" result="offsetBlur" />
+                <feComposite in="offsetBlur" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="innerShadow" />
+                <feFlood floodColor="#94a3b8" floodOpacity="0.2" result="color" />
+                <feComposite in="color" in2="innerShadow" operator="in" result="shadow" />
+                <feMerge>
+                  <feMergeNode in="SourceGraphic" />
+                  <feMergeNode in="shadow" />
+                </feMerge>
+              </filter>
+
+              {/* ── Inner shadow filter (center node, blue) ── */}
+              <filter id="inner-shadow-blue" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur" />
+                <feOffset dx="0" dy="1" result="offsetBlur" />
+                <feComposite in="offsetBlur" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="innerShadow" />
+                <feFlood floodColor="#4B7CF6" floodOpacity="0.15" result="color" />
+                <feComposite in="color" in2="innerShadow" operator="in" result="shadow" />
+                <feMerge>
+                  <feMergeNode in="SourceGraphic" />
+                  <feMergeNode in="shadow" />
+                </feMerge>
+              </filter>
             </defs>
 
             {/* ── Concentric glow rings around center ── */}
@@ -295,34 +333,59 @@ export function IntegrationsGrid({
               )
             })}
 
-            {/* ── PMS Logo Nodes ── */}
-            {nodes.map((node, i) => (
+            {/* ── PMS Logo Nodes (badge / medal style) ── */}
+            {nodes.map((node, i) => {
+              const topArcR = PMS_R - 4
+              const arcStartX = node.cx - topArcR * Math.sin(Math.PI / 5)
+              const arcStartY = node.cy - topArcR * Math.cos(Math.PI / 5)
+              const arcEndX = node.cx + topArcR * Math.sin(Math.PI / 5)
+              const arcEndY = arcStartY
+              return (
                 <g key={`node-${i}`} filter="url(#glass-shadow)">
-                  {/* Glass container */}
+                  {/* Outer thin ring */}
+                  <circle
+                    cx={node.cx}
+                    cy={node.cy}
+                    r={PMS_R + 6}
+                    fill="none"
+                    stroke="#e0e0e0"
+                    strokeWidth="0.8"
+                  />
+                  {/* Main circle with inner shadow */}
                   <circle
                     cx={node.cx}
                     cy={node.cy}
                     r={PMS_R}
-                    fill="url(#glass-fill)"
+                    fill="url(#badge-fill)"
+                    filter="url(#inner-shadow)"
                   />
-                  {/* Inner border highlight */}
+                  {/* Border */}
                   <circle
                     cx={node.cx}
                     cy={node.cy}
-                    r={PMS_R - 0.5}
+                    r={PMS_R}
                     fill="none"
-                    stroke="white"
-                    strokeOpacity="0.5"
+                    stroke="#d8dbe0"
                     strokeWidth="1"
                   />
-                  {/* Outer subtle border */}
+                  {/* Inner highlight ring (glass edge) */}
                   <circle
                     cx={node.cx}
                     cy={node.cy}
-                    r={PMS_R}
+                    r={PMS_R - 1}
                     fill="none"
-                    stroke="#e2e8f0"
+                    stroke="white"
+                    strokeOpacity="0.4"
                     strokeWidth="0.5"
+                  />
+                  {/* Top highlight arc (3D reflection) */}
+                  <path
+                    d={`M ${arcStartX} ${arcStartY} A ${topArcR} ${topArcR} 0 0 1 ${arcEndX} ${arcEndY}`}
+                    fill="none"
+                    stroke="white"
+                    strokeOpacity="0.6"
+                    strokeWidth="1"
+                    strokeLinecap="round"
                   />
                   {/* Label */}
                   <text
@@ -338,47 +401,65 @@ export function IntegrationsGrid({
                     {node.label}
                   </text>
                 </g>
-              ))}
+              )
+            })}
 
-            {/* ── Center Node (conference.care) ── */}
+            {/* ── Center Node (conference.care) — badge style, blue-tinted ── */}
             <g filter="url(#center-shadow)">
-              {/* Outer glow ring */}
+              {/* Outer thin ring (blue-tinted) */}
               <circle
                 cx={CENTER_X}
                 cy={CENTER_Y}
                 r={CENTER_R + 6}
                 fill="none"
-                stroke="#4B7CF6"
-                strokeOpacity="0.1"
-                strokeWidth="1"
+                stroke="#A8CEFF"
+                strokeWidth="0.8"
               />
-              {/* Glass container */}
+              {/* Main circle with inner shadow */}
               <circle
                 cx={CENTER_X}
                 cy={CENTER_Y}
                 r={CENTER_R}
-                fill="url(#center-fill)"
+                fill="url(#badge-fill-blue)"
+                filter="url(#inner-shadow-blue)"
               />
-              {/* Inner border highlight */}
+              {/* Border (blue-tinted) */}
               <circle
                 cx={CENTER_X}
                 cy={CENTER_Y}
-                r={CENTER_R - 0.5}
+                r={CENTER_R}
+                fill="none"
+                stroke="#B8D4F0"
+                strokeWidth="1"
+              />
+              {/* Inner highlight ring (glass edge) */}
+              <circle
+                cx={CENTER_X}
+                cy={CENTER_Y}
+                r={CENTER_R - 1}
                 fill="none"
                 stroke="white"
-                strokeOpacity="0.6"
-                strokeWidth="1"
+                strokeOpacity="0.4"
+                strokeWidth="0.5"
               />
-              {/* Blue accent border */}
-              <circle
-                cx={CENTER_X}
-                cy={CENTER_Y}
-                r={CENTER_R}
-                fill="none"
-                stroke="#4B7CF6"
-                strokeOpacity="0.15"
-                strokeWidth="1"
-              />
+              {/* Top highlight arc (3D reflection) */}
+              {(() => {
+                const topArcR = CENTER_R - 4
+                const arcStartX = CENTER_X - topArcR * Math.sin(Math.PI / 5)
+                const arcStartY = CENTER_Y - topArcR * Math.cos(Math.PI / 5)
+                const arcEndX = CENTER_X + topArcR * Math.sin(Math.PI / 5)
+                const arcEndY = arcStartY
+                return (
+                  <path
+                    d={`M ${arcStartX} ${arcStartY} A ${topArcR} ${topArcR} 0 0 1 ${arcEndX} ${arcEndY}`}
+                    fill="none"
+                    stroke="white"
+                    strokeOpacity="0.6"
+                    strokeWidth="1"
+                    strokeLinecap="round"
+                  />
+                )
+              })()}
               {/* Logo icon */}
               <image
                 href="/logo-icon.svg"
