@@ -21,16 +21,14 @@ const PMS_LABELS = [
 const SVG_W = 800
 const SVG_H = 520
 
-// PMS nodes: evenly distributed arc at top
-const PMS_NODE_W = 120
-const PMS_NODE_H = 52
-const PMS_Y = 60
+// PMS nodes: evenly distributed arc at top (circular)
+const PMS_R = 45 // radius of PMS circles
+const PMS_Y = 70
 
-// Center node
+// Center node (circular)
 const CENTER_X = SVG_W / 2
 const CENTER_Y = 400
-const CENTER_W = 140
-const CENTER_H = 64
+const CENTER_R = 55
 
 function pmsX(i: number, total: number) {
   const spacing = (SVG_W - 100) / (total - 1)
@@ -189,9 +187,9 @@ export function IntegrationsGrid({
                   key={`beam-grad-${i}`}
                   id={`beam-grad-${i}`}
                   x1={node.cx}
-                  y1={node.cy + PMS_NODE_H / 2}
+                  y1={node.cy + PMS_R}
                   x2={CENTER_X}
-                  y2={CENTER_Y - CENTER_H / 2}
+                  y2={CENTER_Y - CENTER_R}
                   gradientUnits="userSpaceOnUse"
                 >
                   <stop offset="0%" stopColor="#4B7CF6" stopOpacity="0.08" />
@@ -242,9 +240,9 @@ export function IntegrationsGrid({
             {/* ── Beam lines ── */}
             {nodes.map((node, i) => {
               const x1 = node.cx
-              const y1 = node.cy + PMS_NODE_H / 2 + 4
+              const y1 = node.cy + PMS_R + 4
               const x2 = CENTER_X
-              const y2 = CENTER_Y - CENTER_H / 2 - 4
+              const y2 = CENTER_Y - CENTER_R - 4
 
               // Cubic bezier control points for a nice curve
               const cpY = (y1 + y2) / 2
@@ -298,39 +296,30 @@ export function IntegrationsGrid({
             })}
 
             {/* ── PMS Logo Nodes ── */}
-            {nodes.map((node, i) => {
-              const rx = PMS_NODE_W / 2
-              const ry = PMS_NODE_H / 2
-              return (
+            {nodes.map((node, i) => (
                 <g key={`node-${i}`} filter="url(#glass-shadow)">
                   {/* Glass container */}
-                  <rect
-                    x={node.cx - rx}
-                    y={node.cy - ry}
-                    width={PMS_NODE_W}
-                    height={PMS_NODE_H}
-                    rx="12"
+                  <circle
+                    cx={node.cx}
+                    cy={node.cy}
+                    r={PMS_R}
                     fill="url(#glass-fill)"
                   />
                   {/* Inner border highlight */}
-                  <rect
-                    x={node.cx - rx + 0.5}
-                    y={node.cy - ry + 0.5}
-                    width={PMS_NODE_W - 1}
-                    height={PMS_NODE_H - 1}
-                    rx="11.5"
+                  <circle
+                    cx={node.cx}
+                    cy={node.cy}
+                    r={PMS_R - 0.5}
                     fill="none"
                     stroke="white"
                     strokeOpacity="0.5"
                     strokeWidth="1"
                   />
                   {/* Outer subtle border */}
-                  <rect
-                    x={node.cx - rx}
-                    y={node.cy - ry}
-                    width={PMS_NODE_W}
-                    height={PMS_NODE_H}
-                    rx="12"
+                  <circle
+                    cx={node.cx}
+                    cy={node.cy}
+                    r={PMS_R}
                     fill="none"
                     stroke="#e2e8f0"
                     strokeWidth="0.5"
@@ -342,58 +331,49 @@ export function IntegrationsGrid({
                     textAnchor="middle"
                     dominantBaseline="central"
                     fill="#131722"
-                    fontSize="12.5"
+                    fontSize="10"
                     fontWeight="500"
                     fontFamily="var(--font-sans), system-ui, sans-serif"
                   >
                     {node.label}
                   </text>
                 </g>
-              )
-            })}
+              ))}
 
             {/* ── Center Node (conference.care) ── */}
             <g filter="url(#center-shadow)">
               {/* Outer glow ring */}
-              <rect
-                x={CENTER_X - CENTER_W / 2 - 6}
-                y={CENTER_Y - CENTER_H / 2 - 6}
-                width={CENTER_W + 12}
-                height={CENTER_H + 12}
-                rx="20"
+              <circle
+                cx={CENTER_X}
+                cy={CENTER_Y}
+                r={CENTER_R + 6}
                 fill="none"
                 stroke="#4B7CF6"
                 strokeOpacity="0.1"
                 strokeWidth="1"
               />
               {/* Glass container */}
-              <rect
-                x={CENTER_X - CENTER_W / 2}
-                y={CENTER_Y - CENTER_H / 2}
-                width={CENTER_W}
-                height={CENTER_H}
-                rx="16"
+              <circle
+                cx={CENTER_X}
+                cy={CENTER_Y}
+                r={CENTER_R}
                 fill="url(#center-fill)"
               />
               {/* Inner border highlight */}
-              <rect
-                x={CENTER_X - CENTER_W / 2 + 0.5}
-                y={CENTER_Y - CENTER_H / 2 + 0.5}
-                width={CENTER_W - 1}
-                height={CENTER_H - 1}
-                rx="15.5"
+              <circle
+                cx={CENTER_X}
+                cy={CENTER_Y}
+                r={CENTER_R - 0.5}
                 fill="none"
                 stroke="white"
                 strokeOpacity="0.6"
                 strokeWidth="1"
               />
               {/* Blue accent border */}
-              <rect
-                x={CENTER_X - CENTER_W / 2}
-                y={CENTER_Y - CENTER_H / 2}
-                width={CENTER_W}
-                height={CENTER_H}
-                rx="16"
+              <circle
+                cx={CENTER_X}
+                cy={CENTER_Y}
+                r={CENTER_R}
                 fill="none"
                 stroke="#4B7CF6"
                 strokeOpacity="0.15"
@@ -411,7 +391,7 @@ export function IntegrationsGrid({
               {/* Label below logo */}
               <text
                 x={CENTER_X}
-                y={CENTER_Y + CENTER_H / 2 + 20}
+                y={CENTER_Y + CENTER_R + 20}
                 textAnchor="middle"
                 fill="#5C6370"
                 fontSize="12"
