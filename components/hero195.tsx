@@ -210,7 +210,7 @@ export function Hero195() {
     <section
       ref={sectionRef}
       id="hero"
-      className="relative z-20 w-full bg-[#D0E8FA] pb-24"
+      className="relative z-20 w-full overflow-hidden bg-[#D0E8FA] pb-24"
     >
       {/* ── Background - exact Prismo replica ─────────── */}
       <div
