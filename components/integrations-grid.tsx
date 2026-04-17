@@ -77,91 +77,27 @@ export function IntegrationsGrid({
             xmlnsXlink="http://www.w3.org/1999/xlink"
           >
             <defs>
-              {/* ── Glass node shadow (neutral) ── */}
-              <filter
-                id="glass-shadow"
-                x="-30%"
-                y="-30%"
-                width="160%"
-                height="160%"
-              >
-                <feDropShadow
-                  dx="0"
-                  dy="2"
-                  stdDeviation="4"
-                  floodColor="#94a3b8"
-                  floodOpacity="0.15"
-                />
-                <feDropShadow
-                  dx="0"
-                  dy="8"
-                  stdDeviation="16"
-                  floodColor="#94a3b8"
-                  floodOpacity="0.1"
-                />
-                <feDropShadow
-                  dx="0"
-                  dy="20"
-                  stdDeviation="40"
-                  floodColor="#94a3b8"
-                  floodOpacity="0.08"
-                />
+              {/* ── Neumorphic outer shadow (top-left light, bottom-right dark) ── */}
+              <filter id="neumorph-outer" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="-2" dy="-2" stdDeviation="3" floodColor="#ffffff" floodOpacity="0.8" />
+                <feDropShadow dx="3" dy="3" stdDeviation="5" floodColor="#b8b9be" floodOpacity="0.4" />
               </filter>
 
-              {/* ── Center node shadow (blue glow) ── */}
-              <filter
-                id="center-shadow"
-                x="-50%"
-                y="-50%"
-                width="200%"
-                height="200%"
-              >
-                <feDropShadow
-                  dx="0"
-                  dy="2"
-                  stdDeviation="6"
-                  floodColor="#4B7CF6"
-                  floodOpacity="0.2"
-                />
-                <feDropShadow
-                  dx="0"
-                  dy="8"
-                  stdDeviation="20"
-                  floodColor="#4B7CF6"
-                  floodOpacity="0.15"
-                />
-                <feDropShadow
-                  dx="0"
-                  dy="16"
-                  stdDeviation="48"
-                  floodColor="#4B7CF6"
-                  floodOpacity="0.12"
-                />
+              {/* ── Neumorphic inner circle raised shadow ── */}
+              <filter id="neumorph-inner" x="-15%" y="-15%" width="130%" height="130%">
+                <feDropShadow dx="0" dy="2" stdDeviation="4" floodColor="#b8b9be" floodOpacity="0.25" />
               </filter>
 
-              {/* ── Glass fill gradient ── */}
-              <linearGradient
-                id="glass-fill"
-                x1="0"
-                y1="0"
-                x2="0"
-                y2="1"
-              >
-                <stop offset="0%" stopColor="#ffffff" />
-                <stop offset="100%" stopColor="#f8fafc" />
-              </linearGradient>
+              {/* ── Neumorphic outer shadow (center, blue-tinted) ── */}
+              <filter id="neumorph-outer-blue" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="-2" dy="-2" stdDeviation="3" floodColor="#ffffff" floodOpacity="0.8" />
+                <feDropShadow dx="3" dy="3" stdDeviation="5" floodColor="#4B7CF6" floodOpacity="0.15" />
+              </filter>
 
-              {/* ── Center fill gradient ── */}
-              <linearGradient
-                id="center-fill"
-                x1="0"
-                y1="0"
-                x2="0"
-                y2="1"
-              >
-                <stop offset="0%" stopColor="#ffffff" />
-                <stop offset="100%" stopColor="#EFF6FF" />
-              </linearGradient>
+              {/* ── Neumorphic inner circle raised shadow (center, blue-tinted) ── */}
+              <filter id="neumorph-inner-blue" x="-15%" y="-15%" width="130%" height="130%">
+                <feDropShadow dx="0" dy="2" stdDeviation="4" floodColor="#4B7CF6" floodOpacity="0.15" />
+              </filter>
 
               {/* ── Beam glow filter ── */}
               <filter id="beam-glow" x="-20%" y="-20%" width="140%" height="140%">
@@ -210,43 +146,6 @@ export function IntegrationsGrid({
                 <stop offset="100%" stopColor="#4B7CF6" stopOpacity="0" />
               </radialGradient>
 
-              {/* ── Badge radial gradient (PMS nodes) ── */}
-              <radialGradient id="badge-fill" cx="50%" cy="40%" r="60%">
-                <stop offset="0%" stopColor="#ffffff" />
-                <stop offset="100%" stopColor="#f0f2f5" />
-              </radialGradient>
-
-              {/* ── Badge radial gradient (center node, blue-tinted) ── */}
-              <radialGradient id="badge-fill-blue" cx="50%" cy="40%" r="60%">
-                <stop offset="0%" stopColor="#ffffff" />
-                <stop offset="100%" stopColor="#EFF6FF" />
-              </radialGradient>
-
-              {/* ── Inner shadow filter (PMS nodes) ── */}
-              <filter id="inner-shadow" x="-20%" y="-20%" width="140%" height="140%">
-                <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur" />
-                <feOffset dx="0" dy="1" result="offsetBlur" />
-                <feComposite in="offsetBlur" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="innerShadow" />
-                <feFlood floodColor="#94a3b8" floodOpacity="0.2" result="color" />
-                <feComposite in="color" in2="innerShadow" operator="in" result="shadow" />
-                <feMerge>
-                  <feMergeNode in="SourceGraphic" />
-                  <feMergeNode in="shadow" />
-                </feMerge>
-              </filter>
-
-              {/* ── Inner shadow filter (center node, blue) ── */}
-              <filter id="inner-shadow-blue" x="-20%" y="-20%" width="140%" height="140%">
-                <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur" />
-                <feOffset dx="0" dy="1" result="offsetBlur" />
-                <feComposite in="offsetBlur" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="innerShadow" />
-                <feFlood floodColor="#4B7CF6" floodOpacity="0.15" result="color" />
-                <feComposite in="color" in2="innerShadow" operator="in" result="shadow" />
-                <feMerge>
-                  <feMergeNode in="SourceGraphic" />
-                  <feMergeNode in="shadow" />
-                </feMerge>
-              </filter>
             </defs>
 
             {/* ── Concentric glow rings around center ── */}
@@ -333,133 +232,77 @@ export function IntegrationsGrid({
               )
             })}
 
-            {/* ── PMS Logo Nodes (badge / medal style) ── */}
-            {nodes.map((node, i) => {
-              const topArcR = PMS_R - 4
-              const arcStartX = node.cx - topArcR * Math.sin(Math.PI / 5)
-              const arcStartY = node.cy - topArcR * Math.cos(Math.PI / 5)
-              const arcEndX = node.cx + topArcR * Math.sin(Math.PI / 5)
-              const arcEndY = arcStartY
-              return (
-                <g key={`node-${i}`} filter="url(#glass-shadow)">
-                  {/* Outer thin ring */}
-                  <circle
-                    cx={node.cx}
-                    cy={node.cy}
-                    r={PMS_R + 6}
-                    fill="none"
-                    stroke="#e0e0e0"
-                    strokeWidth="0.8"
-                  />
-                  {/* Main circle with inner shadow */}
-                  <circle
-                    cx={node.cx}
-                    cy={node.cy}
-                    r={PMS_R}
-                    fill="url(#badge-fill)"
-                    filter="url(#inner-shadow)"
-                  />
-                  {/* Border */}
-                  <circle
-                    cx={node.cx}
-                    cy={node.cy}
-                    r={PMS_R}
-                    fill="none"
-                    stroke="#d8dbe0"
-                    strokeWidth="1"
-                  />
-                  {/* Inner highlight ring (glass edge) */}
-                  <circle
-                    cx={node.cx}
-                    cy={node.cy}
-                    r={PMS_R - 1}
-                    fill="none"
-                    stroke="white"
-                    strokeOpacity="0.4"
-                    strokeWidth="0.5"
-                  />
-                  {/* Top highlight arc (3D reflection) */}
-                  <path
-                    d={`M ${arcStartX} ${arcStartY} A ${topArcR} ${topArcR} 0 0 1 ${arcEndX} ${arcEndY}`}
-                    fill="none"
-                    stroke="white"
-                    strokeOpacity="0.6"
-                    strokeWidth="1"
-                    strokeLinecap="round"
-                  />
-                  {/* Label */}
-                  <text
-                    x={node.cx}
-                    y={node.cy + 1}
-                    textAnchor="middle"
-                    dominantBaseline="central"
-                    fill="#131722"
-                    fontSize="10"
-                    fontWeight="500"
-                    fontFamily="var(--font-sans), system-ui, sans-serif"
-                  >
-                    {node.label}
-                  </text>
-                </g>
-              )
-            })}
+            {/* ── PMS Logo Nodes (neumorphic badge style) ── */}
+            {nodes.map((node, i) => (
+              <g key={`node-${i}`}>
+                {/* Outer ring with neumorphic shadow */}
+                <circle
+                  cx={node.cx}
+                  cy={node.cy}
+                  r={PMS_R + 2}
+                  fill="#f0f0f2"
+                  filter="url(#neumorph-outer)"
+                />
+                {/* Groove (darker ring) */}
+                <circle
+                  cx={node.cx}
+                  cy={node.cy}
+                  r={PMS_R - 4}
+                  fill="none"
+                  stroke="#e0e1e3"
+                  strokeWidth="1"
+                />
+                {/* Inner raised white circle */}
+                <circle
+                  cx={node.cx}
+                  cy={node.cy}
+                  r={PMS_R - 6}
+                  fill="white"
+                  filter="url(#neumorph-inner)"
+                />
+                {/* Label */}
+                <text
+                  x={node.cx}
+                  y={node.cy + 1}
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  fill="#131722"
+                  fontSize="10"
+                  fontWeight="500"
+                  fontFamily="var(--font-sans), system-ui, sans-serif"
+                >
+                  {node.label}
+                </text>
+              </g>
+            ))}
 
-            {/* ── Center Node (conference.care) — badge style, blue-tinted ── */}
-            <g filter="url(#center-shadow)">
-              {/* Outer thin ring (blue-tinted) */}
+            {/* ── Center Node (conference.care) — neumorphic badge, blue-tinted ── */}
+            <g>
+              {/* Outer ring with neumorphic shadow (blue-tinted) */}
               <circle
                 cx={CENTER_X}
                 cy={CENTER_Y}
-                r={CENTER_R + 6}
-                fill="none"
-                stroke="#A8CEFF"
-                strokeWidth="0.8"
+                r={CENTER_R + 2}
+                fill="#e8eef6"
+                filter="url(#neumorph-outer-blue)"
               />
-              {/* Main circle with inner shadow */}
+              {/* Groove (darker ring, blue-tinted) */}
               <circle
                 cx={CENTER_X}
                 cy={CENTER_Y}
-                r={CENTER_R}
-                fill="url(#badge-fill-blue)"
-                filter="url(#inner-shadow-blue)"
-              />
-              {/* Border (blue-tinted) */}
-              <circle
-                cx={CENTER_X}
-                cy={CENTER_Y}
-                r={CENTER_R}
+                r={CENTER_R - 4}
                 fill="none"
-                stroke="#B8D4F0"
+                stroke="#c8d8ed"
                 strokeWidth="1"
               />
-              {/* Inner highlight ring (glass edge) */}
+              {/* Inner raised white circle */}
               <circle
                 cx={CENTER_X}
                 cy={CENTER_Y}
-                r={CENTER_R - 1}
-                fill="none"
-                stroke="white"
-                strokeOpacity="0.4"
-                strokeWidth="0.5"
+                r={CENTER_R - 6}
+                fill="white"
+                filter="url(#neumorph-inner-blue)"
               />
-              {/* Top highlight arc (3D reflection) */}
-              {(() => {
-                const topArcR = CENTER_R - 4
-                const arcStartX = CENTER_X - topArcR * Math.sin(Math.PI / 5)
-                const arcStartY = CENTER_Y - topArcR * Math.cos(Math.PI / 5)
-                const arcEndX = CENTER_X + topArcR * Math.sin(Math.PI / 5)
-                const arcEndY = arcStartY
-                return (
-                  <path
-                    d={`M ${arcStartX} ${arcStartY} A ${topArcR} ${topArcR} 0 0 1 ${arcEndX} ${arcEndY}`}
-                    fill="none"
-                    stroke="white"
-                    strokeOpacity="0.6"
-                    strokeWidth="1"
-                    strokeLinecap="round"
-                  />
-                )
-              })()}
               {/* Logo icon */}
               <image
                 href="/logo-icon.svg"
