@@ -22,7 +22,7 @@ interface About28Props {
 const About28 = ({ className }: About28Props) => {
   return (
     <section className={cn("bg-white py-28 md:py-20 sm:py-14", className)}>
-      <div className="container max-w-6xl">
+      <div className="container mx-auto max-w-7xl">
         <div className="grid gap-24 lg:grid-cols-2 lg:gap-20 md:gap-16">
           {/* ── The Problem ──────────────────────────── */}
           <div className="flex flex-col gap-8">

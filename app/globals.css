@@ -136,7 +136,7 @@
     @apply font-sans;
     }
   .container {
-    @apply px-5 md:px-8;
+    @apply px-6 md:px-10 lg:px-16;
     }
 }
 

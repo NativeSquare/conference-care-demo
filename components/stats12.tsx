@@ -46,7 +46,9 @@ const Stats12 = ({ className, stats: statsProp = DEFAULT_STATS }: Stats12Props) 
                 <ArrowRight className="size-4 -rotate-45 transition-all ease-out group-hover:ml-3 group-hover:rotate-0" />
               </Link>
             </Button>
-            {/* Graph removed — no data to represent yet */}
+            <div className="mt-10 lg:w-[115%]">
+              <Graph />
+            </div>
           </div>
           <div ref={ref} className="flex w-full flex-col items-end lg:w-1/2">
             <h1 className="font-calSans text-8xl leading-0 lg:text-[10rem]">
