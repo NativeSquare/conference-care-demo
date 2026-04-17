@@ -25,7 +25,7 @@ const Stats12 = ({ className, stats: statsProp = DEFAULT_STATS }: Stats12Props) 
   const stats = isInView ? statsProp : ZERO_STATS
 
   return (
-    <section className={cn("py-24", className)}>
+    <section className={cn("bg-white py-24", className)}>
       <div className="container flex justify-center">
         <div className="flex w-full flex-col justify-between gap-4 lg:flex-row">
           <div className="w-full lg:w-1/3">
@@ -46,9 +46,6 @@ const Stats12 = ({ className, stats: statsProp = DEFAULT_STATS }: Stats12Props) 
                 <ArrowRight className="size-4 -rotate-45 transition-all ease-out group-hover:ml-3 group-hover:rotate-0" />
               </Link>
             </Button>
-            <div className="mt-10 lg:w-[115%]">
-              <Graph />
-            </div>
           </div>
           <div ref={ref} className="flex w-full flex-col items-end lg:w-1/2">
             <h1 className="font-calSans text-8xl leading-0 lg:text-[10rem]">
