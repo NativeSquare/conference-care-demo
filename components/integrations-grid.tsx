@@ -1,6 +1,7 @@
 "use client"
 
 import { cn } from "@/lib/utils"
+import { Ripple } from "@/components/ui/ripple"
 
 export interface IntegrationsGridProps {
   heading: string
@@ -68,7 +69,7 @@ export function IntegrationsGrid({
         </div>
 
         {/* ── SVG Network ── */}
-        <div className="flex justify-center">
+        <div className="relative flex justify-center">
           <svg
             viewBox={`0 0 ${SVG_W} ${SVG_H}`}
             className="w-full max-w-[800px]"
@@ -77,56 +78,90 @@ export function IntegrationsGrid({
             xmlnsXlink="http://www.w3.org/1999/xlink"
           >
             <defs>
-              {/* ── Neumorphic badge gradients (PMS nodes) ── */}
+              {/* ── Glass node shadow (neutral) ── */}
+              <filter
+                id="glass-shadow"
+                x="-30%"
+                y="-30%"
+                width="160%"
+                height="160%"
+              >
+                <feDropShadow
+                  dx="0"
+                  dy="2"
+                  stdDeviation="4"
+                  floodColor="#94a3b8"
+                  floodOpacity="0.15"
+                />
+                <feDropShadow
+                  dx="0"
+                  dy="8"
+                  stdDeviation="16"
+                  floodColor="#94a3b8"
+                  floodOpacity="0.1"
+                />
+                <feDropShadow
+                  dx="0"
+                  dy="20"
+                  stdDeviation="40"
+                  floodColor="#94a3b8"
+                  floodOpacity="0.08"
+                />
+              </filter>
 
-              {/* 1. Background shadow disc — soft fade */}
-              <radialGradient id="nm-bg-shadow">
-                <stop offset="0%" stopColor="#ececee" />
-                <stop offset="100%" stopColor="#ececee" stopOpacity="0" />
-              </radialGradient>
+              {/* ── Center node shadow (blue glow) ── */}
+              <filter
+                id="center-shadow"
+                x="-50%"
+                y="-50%"
+                width="200%"
+                height="200%"
+              >
+                <feDropShadow
+                  dx="0"
+                  dy="2"
+                  stdDeviation="6"
+                  floodColor="#4B7CF6"
+                  floodOpacity="0.2"
+                />
+                <feDropShadow
+                  dx="0"
+                  dy="8"
+                  stdDeviation="20"
+                  floodColor="#4B7CF6"
+                  floodOpacity="0.15"
+                />
+                <feDropShadow
+                  dx="0"
+                  dy="16"
+                  stdDeviation="48"
+                  floodColor="#4B7CF6"
+                  floodOpacity="0.12"
+                />
+              </filter>
 
-              {/* 2. Outer ring — concave, top darker / bottom lighter */}
-              <linearGradient id="nm-ring" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#d8d9dd" />
-                <stop offset="50%" stopColor="#e4e5e8" />
-                <stop offset="100%" stopColor="#f2f3f5" />
-              </linearGradient>
-
-              {/* 3. Ring groove — radial dip */}
-              <radialGradient id="nm-groove">
-                <stop offset="0%" stopColor="#e8e9ec" />
-                <stop offset="70%" stopColor="#e8e9ec" />
-                <stop offset="100%" stopColor="#dddee2" />
-              </radialGradient>
-
-              {/* 4. Inner disc subtle shadow (offset behind white disc) */}
-              <linearGradient id="nm-inner-shadow" x1="0" y1="0" x2="0" y2="1">
+              {/* ── Glass fill gradient ── */}
+              <linearGradient
+                id="glass-fill"
+                x1="0"
+                y1="0"
+                x2="0"
+                y2="1"
+              >
                 <stop offset="0%" stopColor="#ffffff" />
-                <stop offset="100%" stopColor="#f0f0f2" />
+                <stop offset="100%" stopColor="#f8fafc" />
               </linearGradient>
 
-              {/* ── Neumorphic badge gradients (CENTER node, blue-tinted) ── */}
-
-              <radialGradient id="nm-bg-shadow-blue">
-                <stop offset="0%" stopColor="#dce6f2" />
-                <stop offset="100%" stopColor="#dce6f2" stopOpacity="0" />
-              </radialGradient>
-
-              <linearGradient id="nm-ring-blue" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#c8d4e4" />
-                <stop offset="50%" stopColor="#dce6f2" />
-                <stop offset="100%" stopColor="#eef2f8" />
-              </linearGradient>
-
-              <radialGradient id="nm-groove-blue">
-                <stop offset="0%" stopColor="#dfe8f2" />
-                <stop offset="70%" stopColor="#dfe8f2" />
-                <stop offset="100%" stopColor="#c8d8ea" />
-              </radialGradient>
-
-              <linearGradient id="nm-inner-shadow-blue" x1="0" y1="0" x2="0" y2="1">
+              {/* ── Center fill gradient ── */}
+              <linearGradient
+                id="center-fill"
+                x1="0"
+                y1="0"
+                x2="0"
+                y2="1"
+              >
                 <stop offset="0%" stopColor="#ffffff" />
-                <stop offset="100%" stopColor="#eef0f6" />
+                <stop offset="100%" stopColor="#EFF6FF" />
               </linearGradient>
 
               {/* ── Beam glow filter ── */}
@@ -176,33 +211,44 @@ export function IntegrationsGrid({
                 <stop offset="100%" stopColor="#4B7CF6" stopOpacity="0" />
               </radialGradient>
 
-            </defs>
+              {/* ── Badge radial gradient (PMS nodes) ── */}
+              <radialGradient id="badge-fill" cx="50%" cy="40%" r="60%">
+                <stop offset="0%" stopColor="#ffffff" />
+                <stop offset="100%" stopColor="#f0f2f5" />
+              </radialGradient>
 
-            {/* ── Concentric glow rings around center ── */}
-            <circle
-              cx={CENTER_X}
-              cy={CENTER_Y}
-              r="120"
-              fill="url(#center-glow)"
-            />
-            <circle
-              cx={CENTER_X}
-              cy={CENTER_Y}
-              r="90"
-              fill="none"
-              stroke="#4B7CF6"
-              strokeOpacity="0.06"
-              strokeWidth="1"
-            />
-            <circle
-              cx={CENTER_X}
-              cy={CENTER_Y}
-              r="120"
-              fill="none"
-              stroke="#4B7CF6"
-              strokeOpacity="0.04"
-              strokeWidth="1"
-            />
+              {/* ── Badge radial gradient (center node, blue-tinted) ── */}
+              <radialGradient id="badge-fill-blue" cx="50%" cy="40%" r="60%">
+                <stop offset="0%" stopColor="#ffffff" />
+                <stop offset="100%" stopColor="#EFF6FF" />
+              </radialGradient>
+
+              {/* ── Inner shadow filter (PMS nodes) ── */}
+              <filter id="inner-shadow" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur" />
+                <feOffset dx="0" dy="1" result="offsetBlur" />
+                <feComposite in="offsetBlur" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="innerShadow" />
+                <feFlood floodColor="#94a3b8" floodOpacity="0.2" result="color" />
+                <feComposite in="color" in2="innerShadow" operator="in" result="shadow" />
+                <feMerge>
+                  <feMergeNode in="SourceGraphic" />
+                  <feMergeNode in="shadow" />
+                </feMerge>
+              </filter>
+
+              {/* ── Inner shadow filter (center node, blue) ── */}
+              <filter id="inner-shadow-blue" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur" />
+                <feOffset dx="0" dy="1" result="offsetBlur" />
+                <feComposite in="offsetBlur" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="innerShadow" />
+                <feFlood floodColor="#4B7CF6" floodOpacity="0.15" result="color" />
+                <feComposite in="color" in2="innerShadow" operator="in" result="shadow" />
+                <feMerge>
+                  <feMergeNode in="SourceGraphic" />
+                  <feMergeNode in="shadow" />
+                </feMerge>
+              </filter>
+            </defs>
 
             {/* ── Beam lines ── */}
             {nodes.map((node, i) => {
@@ -262,138 +308,106 @@ export function IntegrationsGrid({
               )
             })}
 
-            {/* ── PMS Logo Nodes (neumorphic badge — stacked circles) ── */}
-            {nodes.map((node, i) => (
-              <g key={`node-${i}`}>
-                {/* 1. Background shadow disc */}
-                <circle
-                  cx={node.cx}
-                  cy={node.cy}
-                  r={PMS_R + 4}
-                  fill="url(#nm-bg-shadow)"
-                />
-                {/* 2. Outer ring — concave gradient */}
-                <circle
-                  cx={node.cx}
-                  cy={node.cy}
-                  r={PMS_R}
-                  fill="url(#nm-ring)"
-                />
-                {/* 3. Ring groove — radial dip */}
-                <circle
-                  cx={node.cx}
-                  cy={node.cy}
-                  r={PMS_R - 12}
-                  fill="url(#nm-groove)"
-                />
-                {/* 4a. Inner disc shadow (offset down 1px) */}
-                <circle
-                  cx={node.cx}
-                  cy={node.cy + 1}
-                  r={PMS_R - 14}
-                  fill="url(#nm-inner-shadow)"
-                />
-                {/* 4b. Inner white raised disc */}
-                <circle
-                  cx={node.cx}
-                  cy={node.cy}
-                  r={PMS_R - 15}
-                  fill="#ffffff"
-                />
-                {/* 5. Top highlight on outer ring */}
-                <ellipse
-                  cx={node.cx}
-                  cy={node.cy - PMS_R + 6}
-                  rx={PMS_R * 0.45}
-                  ry={4}
-                  fill="#ffffff"
-                  opacity="0.35"
-                />
-                {/* Label */}
-                <text
-                  x={node.cx}
-                  y={node.cy + 1}
-                  textAnchor="middle"
-                  dominantBaseline="central"
-                  fill="#131722"
-                  fontSize="10"
-                  fontWeight="500"
-                  fontFamily="var(--font-sans), system-ui, sans-serif"
-                >
-                  {node.label}
-                </text>
-              </g>
-            ))}
+            {/* ── PMS Logo Nodes (badge / medal style) ── */}
+            {nodes.map((node, i) => {
+              const topArcR = PMS_R - 4
+              const arcStartX = node.cx - topArcR * Math.sin(Math.PI / 5)
+              const arcStartY = node.cy - topArcR * Math.cos(Math.PI / 5)
+              const arcEndX = node.cx + topArcR * Math.sin(Math.PI / 5)
+              const arcEndY = arcStartY
+              return (
+                <g key={`node-${i}`} filter="url(#glass-shadow)">
+                  {/* Outer thin ring */}
+                  <circle
+                    cx={node.cx}
+                    cy={node.cy}
+                    r={PMS_R + 6}
+                    fill="none"
+                    stroke="#e0e0e0"
+                    strokeWidth="0.8"
+                  />
+                  {/* Main circle with inner shadow */}
+                  <circle
+                    cx={node.cx}
+                    cy={node.cy}
+                    r={PMS_R}
+                    fill="url(#badge-fill)"
+                    filter="url(#inner-shadow)"
+                  />
+                  {/* Border */}
+                  <circle
+                    cx={node.cx}
+                    cy={node.cy}
+                    r={PMS_R}
+                    fill="none"
+                    stroke="#d8dbe0"
+                    strokeWidth="1"
+                  />
+                  {/* Inner highlight ring (glass edge) */}
+                  <circle
+                    cx={node.cx}
+                    cy={node.cy}
+                    r={PMS_R - 1}
+                    fill="none"
+                    stroke="white"
+                    strokeOpacity="0.4"
+                    strokeWidth="0.5"
+                  />
+                  {/* Top highlight arc (3D reflection) */}
+                  <path
+                    d={`M ${arcStartX} ${arcStartY} A ${topArcR} ${topArcR} 0 0 1 ${arcEndX} ${arcEndY}`}
+                    fill="none"
+                    stroke="white"
+                    strokeOpacity="0.6"
+                    strokeWidth="1"
+                    strokeLinecap="round"
+                  />
+                  {/* Label */}
+                  <text
+                    x={node.cx}
+                    y={node.cy + 1}
+                    textAnchor="middle"
+                    dominantBaseline="central"
+                    fill="#131722"
+                    fontSize="10"
+                    fontWeight="500"
+                    fontFamily="var(--font-sans), system-ui, sans-serif"
+                  >
+                    {node.label}
+                  </text>
+                </g>
+              )
+            })}
 
-            {/* ── Center Node (conference.care) — neumorphic badge, blue-tinted ── */}
-            <g>
-              {/* 1. Background shadow disc */}
-              <circle
-                cx={CENTER_X}
-                cy={CENTER_Y}
-                r={CENTER_R + 4}
-                fill="url(#nm-bg-shadow-blue)"
-              />
-              {/* 2. Outer ring — concave gradient (blue-tinted) */}
-              <circle
-                cx={CENTER_X}
-                cy={CENTER_Y}
-                r={CENTER_R}
-                fill="url(#nm-ring-blue)"
-              />
-              {/* 3. Ring groove — radial dip (blue-tinted) */}
-              <circle
-                cx={CENTER_X}
-                cy={CENTER_Y}
-                r={CENTER_R - 12}
-                fill="url(#nm-groove-blue)"
-              />
-              {/* 4a. Inner disc shadow (offset down 1px) */}
-              <circle
-                cx={CENTER_X}
-                cy={CENTER_Y + 1}
-                r={CENTER_R - 14}
-                fill="url(#nm-inner-shadow-blue)"
-              />
-              {/* 4b. Inner white raised disc */}
-              <circle
-                cx={CENTER_X}
-                cy={CENTER_Y}
-                r={CENTER_R - 15}
-                fill="#ffffff"
-              />
-              {/* 5. Top highlight on outer ring */}
-              <ellipse
-                cx={CENTER_X}
-                cy={CENTER_Y - CENTER_R + 6}
-                rx={CENTER_R * 0.45}
-                ry={4}
-                fill="#ffffff"
-                opacity="0.35"
-              />
-              {/* Logo icon */}
-              <image
-                href="/logo-icon.svg"
-                x={CENTER_X - 14}
-                y={CENTER_Y - 14}
-                width="28"
-                height="28"
-                style={{ filter: "brightness(0)" }}
-              />
-              {/* Label below logo */}
-              <text
-                x={CENTER_X}
-                y={CENTER_Y + CENTER_R + 20}
-                textAnchor="middle"
-                fill="#5C6370"
-                fontSize="12"
-                fontWeight="500"
-                fontFamily="var(--font-sans), system-ui, sans-serif"
-              >
-                conference.care
-              </text>
-            </g>
           </svg>
+
+          {/* Center conference.care node with ripple */}
+          <div
+            className="absolute bottom-[10%] left-1/2 -translate-x-1/2 flex items-center justify-center"
+            style={{ width: "160px", height: "160px" }}
+          >
+            <Ripple mainCircleSize={80} mainCircleOpacity={0.15} numCircles={5} />
+            {/* Glowing logo */}
+            <div
+              className="relative z-10 flex h-20 w-20 items-center justify-center rounded-full"
+              style={{
+                background: "radial-gradient(circle, #4B7CF6 0%, #3A62E0 100%)",
+                boxShadow:
+                  "0 0 30px rgba(75,124,246,0.4), 0 0 60px rgba(75,124,246,0.2), 0 0 90px rgba(75,124,246,0.1)",
+              }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/logo-icon.svg"
+                alt="conference.care"
+                className="h-10 w-10"
+                style={{
+                  filter:
+                    "brightness(0) invert(1) drop-shadow(0 0 12px rgba(75,124,246,0.6))",
+                }}
+              />
+            </div>
+          </div>
         </div>
       </div>
     </section>
