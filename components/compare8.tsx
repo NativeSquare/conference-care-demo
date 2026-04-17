@@ -219,7 +219,7 @@ const Compare8 = ({ className }: Compare8Props) => {
 
           {/* ── Conference.care card ──────────────────── */}
           <div
-            className="relative overflow-hidden rounded-2xl border border-[#3A62E0]/20 pb-52 shadow-[0px_8px_30px_-4px_rgba(59,99,224,0.45),0px_2px_8px_0px_rgba(59,99,224,0.2)] md:rounded-xl md:pb-44 sm:pb-36"
+            className="relative overflow-hidden rounded-2xl border border-[#3A62E0]/10 pb-52 shadow-[0px_2px_4px_-1px_rgba(59,99,224,0.12),0px_8px_20px_-4px_rgba(59,99,224,0.18),0px_24px_56px_-8px_rgba(59,99,224,0.22)] md:rounded-xl md:pb-44 sm:pb-36"
             style={{
               background:
                 "radial-gradient(84.32% 100% at 49.77% 0%, #5B8AF7 46.14%, #3A62E0 100%)",
