@@ -132,44 +132,13 @@ export function Navbar33() {
           className="mr-5 inline-flex shrink-0 items-center gap-2 rounded lg:mr-7"
           href="/"
         >
-          <svg
-            width="22"
-            height="22"
-            viewBox="0 0 100 100"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            className="shrink-0"
-            style={{ filter: "url(#star-inset-shadow)" }}
-          >
-            <defs>
-              <filter id="star-inset-shadow">
-                <feOffset dx="1.5" dy="1.5" />
-                <feGaussianBlur stdDeviation="1.5" result="offset-blur" />
-                <feComposite
-                  operator="out"
-                  in="SourceGraphic"
-                  in2="offset-blur"
-                  result="inverse"
-                />
-                <feFlood floodColor="black" floodOpacity=".4" result="color" />
-                <feComposite
-                  operator="in"
-                  in="color"
-                  in2="inverse"
-                  result="shadow"
-                />
-                <feComposite
-                  operator="over"
-                  in="shadow"
-                  in2="SourceGraphic"
-                />
-              </filter>
-            </defs>
-            <path
-              d="M50 0 C56 28, 72 44, 100 50 C72 56, 56 72, 50 100 C44 72, 28 56, 0 50 C28 44, 44 28, 50 0Z"
-              fill="#131722"
-            />
-          </svg>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logo-icon.svg"
+            alt=""
+            className="h-6 w-6 shrink-0"
+            style={{ filter: "brightness(0)" }}
+          />
           <span className="text-[17px] leading-none font-bold tracking-[-0.3px] text-[#131722]">
             conference.care
           </span>

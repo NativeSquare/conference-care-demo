@@ -51,8 +51,15 @@ const Footer15 = ({ className }: Footer15Props) => {
         <div className="flex w-full flex-col justify-between gap-y-16 lg:flex-row lg:gap-x-16">
           <div className="flex shrink-0 grow-0 basis-auto flex-col items-start justify-start gap-6">
             {/* Logo */}
-            <Link href="/">
-              <span className="text-2xl font-bold tracking-tighter text-[#131722]">
+            <Link href="/" className="flex items-center gap-2">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/logo-icon.svg"
+                alt=""
+                className="h-6 w-6 shrink-0"
+                style={{ filter: "brightness(0)" }}
+              />
+              <span className="text-xl font-bold tracking-tighter text-[#131722]">
                 conference.care
               </span>
             </Link>
