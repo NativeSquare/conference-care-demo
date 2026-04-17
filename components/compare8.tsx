@@ -3,6 +3,7 @@
 import { Check, X } from "lucide-react"
 import Link from "next/link"
 
+import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 /* ── Data ──────────────────────────────────────────────── */
@@ -163,6 +164,86 @@ function NetworkIllustration({ className }: { className?: string }) {
   )
 }
 
+/* ── iPad SVG asset (frosted glass, layered shadows) ───── */
+function IpadAsset({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 320 420" fill="none" className={className}>
+      <defs>
+        <filter id="ipad-shadow" x="-20%" y="-15%" width="140%" height="140%">
+          <feDropShadow dx="0" dy="2" stdDeviation="4" floodColor="#94a3b8" floodOpacity="0.08" />
+          <feDropShadow dx="0" dy="8" stdDeviation="16" floodColor="#94a3b8" floodOpacity="0.1" />
+          <feDropShadow dx="0" dy="24" stdDeviation="40" floodColor="#94a3b8" floodOpacity="0.12" />
+        </filter>
+        <filter id="ipad-inner" x="-5%" y="-5%" width="110%" height="110%">
+          <feDropShadow dx="0" dy="1" stdDeviation="2" floodColor="#94a3b8" floodOpacity="0.1" />
+        </filter>
+        <linearGradient id="ipad-body" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#f8fafc" />
+          <stop offset="100%" stopColor="#e8ecf1" />
+        </linearGradient>
+        <linearGradient id="ipad-screen" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#ffffff" />
+          <stop offset="100%" stopColor="#f1f5f9" />
+        </linearGradient>
+        <linearGradient id="ipad-header" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#4B7CF6" />
+          <stop offset="100%" stopColor="#3A62E0" />
+        </linearGradient>
+      </defs>
+      <g filter="url(#ipad-shadow)">
+        <rect x="40" y="20" width="240" height="380" rx="24" fill="url(#ipad-body)" stroke="#d1d5db" strokeWidth="1" />
+        <rect x="42" y="22" width="236" height="376" rx="23" fill="none" stroke="white" strokeWidth="0.5" opacity="0.6" />
+        <rect x="52" y="40" width="216" height="340" rx="4" fill="url(#ipad-screen)" />
+        <rect x="52" y="40" width="216" height="16" fill="#f8fafc" />
+        <text x="160" y="51" textAnchor="middle" fontSize="6" fontWeight="500" fill="#94a3b8">9:41</text>
+        <rect x="52" y="56" width="216" height="36" fill="url(#ipad-header)" />
+        <circle cx="72" cy="74" r="8" fill="rgba(255,255,255,0.2)" />
+        <text x="72" y="77" textAnchor="middle" fontSize="6" fontWeight="700" fill="white">C</text>
+        <text x="86" y="77" fontSize="7" fontWeight="600" fill="white">conference.care</text>
+        {[
+          { x: 56, y: 98, w: 102, h: 72 },
+          { x: 162, y: 98, w: 102, h: 72 },
+          { x: 56, y: 174, w: 102, h: 72 },
+          { x: 162, y: 174, w: 102, h: 72 },
+        ].map((tile, i) => {
+          const names = ["Dr. Nguyen", "Dr. Patel", "S. Williams", "K. Tanaka"]
+          const roles = ["GP", "Specialist", "Physio", "Dietitian"]
+          const colors = ["#E8F4FD", "#EFF6FF", "#F0FDF4", "#FFF7ED"]
+          return (
+            <g key={`tile-${i}`} filter="url(#ipad-inner)">
+              <rect x={tile.x} y={tile.y} width={tile.w} height={tile.h} rx="6" fill={colors[i]} stroke="#e5e7eb" strokeWidth="0.5" />
+              <circle cx={tile.x + tile.w / 2} cy={tile.y + 26} r="14" fill="white" stroke="#d1d5db" strokeWidth="0.8" />
+              <circle cx={tile.x + tile.w / 2} cy={tile.y + 23} r="5" fill="#cbd5e1" />
+              <ellipse cx={tile.x + tile.w / 2} cy={tile.y + 33} rx="8" ry="5" fill="#cbd5e1" />
+              <text x={tile.x + tile.w / 2} y={tile.y + tile.h - 16} textAnchor="middle" fontSize="6" fontWeight="600" fill="#374151">{names[i]}</text>
+              <text x={tile.x + tile.w / 2} y={tile.y + tile.h - 7} textAnchor="middle" fontSize="5" fill="#94a3b8">{roles[i]}</text>
+              {i === 0 && <rect x={tile.x} y={tile.y} width={tile.w} height={tile.h} rx="6" fill="none" stroke="#4B7CF6" strokeWidth="2" />}
+            </g>
+          )
+        })}
+        <rect x="52" y="252" width="216" height="32" fill="#f8fafc" />
+        <rect x="52" y="252" width="216" height="1" fill="#e5e7eb" />
+        <circle cx="110" cy="268" r="10" fill="white" stroke="#e5e7eb" strokeWidth="0.8" />
+        <rect x="108" y="262" width="4" height="7" rx="2" fill="#374151" />
+        <circle cx="140" cy="268" r="10" fill="white" stroke="#e5e7eb" strokeWidth="0.8" />
+        <rect x="135" y="264" width="10" height="7" rx="1.5" fill="#374151" />
+        <rect x="160" y="259" width="28" height="18" rx="9" fill="#ef4444" />
+        <text x="174" y="271" textAnchor="middle" fontSize="7" fontWeight="600" fill="white">End</text>
+        <text x="210" y="271" textAnchor="middle" fontSize="7" fontWeight="500" fill="#94a3b8">12:34</text>
+        <rect x="52" y="288" width="216" height="88" fill="white" />
+        <rect x="62" y="296" width="100" height="8" rx="2" fill="#EFF6FF" />
+        <text x="68" y="302" fontSize="5" fontWeight="600" fill="#4B7CF6">Medicare Item 735</text>
+        <rect x="62" y="312" width="190" height="5" rx="2.5" fill="#f1f5f9" />
+        <rect x="62" y="322" width="160" height="5" rx="2.5" fill="#f1f5f9" />
+        <rect x="62" y="332" width="140" height="5" rx="2.5" fill="#f1f5f9" />
+        <rect x="62" y="348" width="72" height="18" rx="9" fill="#F0FDF4" stroke="#86efac" strokeWidth="0.5" />
+        <text x="98" y="360" textAnchor="middle" fontSize="6" fontWeight="600" fill="#16a34a">✓ Compliant</text>
+      </g>
+      <circle cx="160" cy="30" r="2.5" fill="#d1d5db" />
+    </svg>
+  )
+}
+
 /* ── Main component ───────────────────────────────────── */
 interface Compare8Props {
   className?: string
@@ -263,6 +344,46 @@ const Compare8 = ({ className }: Compare8Props) => {
             {/* Network illustration — bottom-right, large, pushed out */}
             <div className="absolute -bottom-[22rem] -right-[18rem] md:-bottom-[18rem] md:-right-[14rem]">
               <NetworkIllustration className="h-[800px] w-[800px] md:h-[640px] md:w-[640px]" />
+            </div>
+          </div>
+          {/* ── iPad CTA card — full width bento bottom ─── */}
+          <div
+            className="relative isolate overflow-hidden rounded-2xl md:rounded-xl"
+            style={{
+              gridColumn: "1 / -1",
+              background: "#ffffff",
+              boxShadow:
+                "0px 0px 0px 1px rgba(75,124,246,0.04), 0px 1px 3px rgba(75,124,246,0.06), 0px 6px 16px -2px rgba(75,124,246,0.08), 0px 16px 36px -4px rgba(75,124,246,0.1), 0px 40px 80px -8px rgba(75,124,246,0.1)",
+            }}
+          >
+            {/* Text left */}
+            <div className="relative z-10 py-12 pl-12 pr-8 text-left md:py-8 md:pl-8 md:pr-6" style={{ maxWidth: "50%" }}>
+              <h3 className="text-[28px] font-medium leading-tight tracking-tighter text-[#131722] md:text-[24px] sm:text-[20px]">
+                All GPs receive a free iPad
+              </h3>
+              <p className="mt-3 max-w-[400px] leading-snug tracking-tighter text-[#5C6370] sm:mx-auto">
+                Every GP who joins our platform receives a free latest generation iPad to conduct their case conferences.
+              </p>
+              <ul className="mt-5 flex flex-col gap-2 sm:items-center">
+                {["Fully configured and ready to use", "Preloaded with cellular data", "Crisp HD audio and video", "Fully encrypted"].map((f) => (
+                  <li key={f} className="flex items-center gap-2">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#EFF6FF]">
+                      <Check className="size-3 text-[#4B7CF6]" strokeWidth={2.5} />
+                    </span>
+                    <span className="text-[15px] leading-snug tracking-tighter text-[#303236]">{f}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-6">
+                <Button size="lg" asChild>
+                  <Link href="/signup">Receive Your Free iPad</Link>
+                </Button>
+              </div>
+            </div>
+            {/* iPad image — absolute right like Bindplane */}
+            <div className="absolute inset-y-0 right-0 w-[50%] sm:hidden">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/ipad-asset.png" alt="" className="h-full w-full object-cover object-center" />
             </div>
           </div>
         </div>

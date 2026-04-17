@@ -12,7 +12,7 @@ import { FreeBanner } from "@/components/free-banner"
 import { Hero195 } from "@/components/hero195"
 import { Incentives6 } from "@/components/incentives6"
 import { IntegrationsGrid } from "@/components/integrations-grid"
-import { IpadSection } from "@/components/ipad-section"
+
 import { JoinUsSection } from "@/components/join-us-section"
 import { Logos2 } from "@/components/logos2"
 import { Logos11 } from "@/components/logos11"
@@ -64,7 +64,6 @@ export default function Page() {
       <About28 />
       <Stats12 />
       <Compare8 />
-      <IpadSection audienceLabel="GPs" />
       <ClinicalSupportTeam
         audienceLabel="Health practitioners"
         members={supportMembers}
