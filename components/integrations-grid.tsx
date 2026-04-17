@@ -77,27 +77,57 @@ export function IntegrationsGrid({
             xmlnsXlink="http://www.w3.org/1999/xlink"
           >
             <defs>
-              {/* ── Neumorphic outer shadow (top-left light, bottom-right dark) ── */}
-              <filter id="neumorph-outer" x="-20%" y="-20%" width="140%" height="140%">
-                <feDropShadow dx="-2" dy="-2" stdDeviation="3" floodColor="#ffffff" floodOpacity="0.8" />
-                <feDropShadow dx="3" dy="3" stdDeviation="5" floodColor="#b8b9be" floodOpacity="0.4" />
-              </filter>
+              {/* ── Neumorphic badge gradients (PMS nodes) ── */}
 
-              {/* ── Neumorphic inner circle raised shadow ── */}
-              <filter id="neumorph-inner" x="-15%" y="-15%" width="130%" height="130%">
-                <feDropShadow dx="0" dy="2" stdDeviation="4" floodColor="#b8b9be" floodOpacity="0.25" />
-              </filter>
+              {/* 1. Background shadow disc — soft fade */}
+              <radialGradient id="nm-bg-shadow">
+                <stop offset="0%" stopColor="#ececee" />
+                <stop offset="100%" stopColor="#ececee" stopOpacity="0" />
+              </radialGradient>
 
-              {/* ── Neumorphic outer shadow (center, blue-tinted) ── */}
-              <filter id="neumorph-outer-blue" x="-20%" y="-20%" width="140%" height="140%">
-                <feDropShadow dx="-2" dy="-2" stdDeviation="3" floodColor="#ffffff" floodOpacity="0.8" />
-                <feDropShadow dx="3" dy="3" stdDeviation="5" floodColor="#4B7CF6" floodOpacity="0.15" />
-              </filter>
+              {/* 2. Outer ring — concave, top darker / bottom lighter */}
+              <linearGradient id="nm-ring" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#d8d9dd" />
+                <stop offset="50%" stopColor="#e4e5e8" />
+                <stop offset="100%" stopColor="#f2f3f5" />
+              </linearGradient>
 
-              {/* ── Neumorphic inner circle raised shadow (center, blue-tinted) ── */}
-              <filter id="neumorph-inner-blue" x="-15%" y="-15%" width="130%" height="130%">
-                <feDropShadow dx="0" dy="2" stdDeviation="4" floodColor="#4B7CF6" floodOpacity="0.15" />
-              </filter>
+              {/* 3. Ring groove — radial dip */}
+              <radialGradient id="nm-groove">
+                <stop offset="0%" stopColor="#e8e9ec" />
+                <stop offset="70%" stopColor="#e8e9ec" />
+                <stop offset="100%" stopColor="#dddee2" />
+              </radialGradient>
+
+              {/* 4. Inner disc subtle shadow (offset behind white disc) */}
+              <linearGradient id="nm-inner-shadow" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#ffffff" />
+                <stop offset="100%" stopColor="#f0f0f2" />
+              </linearGradient>
+
+              {/* ── Neumorphic badge gradients (CENTER node, blue-tinted) ── */}
+
+              <radialGradient id="nm-bg-shadow-blue">
+                <stop offset="0%" stopColor="#dce6f2" />
+                <stop offset="100%" stopColor="#dce6f2" stopOpacity="0" />
+              </radialGradient>
+
+              <linearGradient id="nm-ring-blue" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#c8d4e4" />
+                <stop offset="50%" stopColor="#dce6f2" />
+                <stop offset="100%" stopColor="#eef2f8" />
+              </linearGradient>
+
+              <radialGradient id="nm-groove-blue">
+                <stop offset="0%" stopColor="#dfe8f2" />
+                <stop offset="70%" stopColor="#dfe8f2" />
+                <stop offset="100%" stopColor="#c8d8ea" />
+              </radialGradient>
+
+              <linearGradient id="nm-inner-shadow-blue" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#ffffff" />
+                <stop offset="100%" stopColor="#eef0f6" />
+              </linearGradient>
 
               {/* ── Beam glow filter ── */}
               <filter id="beam-glow" x="-20%" y="-20%" width="140%" height="140%">
@@ -232,33 +262,52 @@ export function IntegrationsGrid({
               )
             })}
 
-            {/* ── PMS Logo Nodes (neumorphic badge style) ── */}
+            {/* ── PMS Logo Nodes (neumorphic badge — stacked circles) ── */}
             {nodes.map((node, i) => (
               <g key={`node-${i}`}>
-                {/* Outer ring with neumorphic shadow */}
+                {/* 1. Background shadow disc */}
                 <circle
                   cx={node.cx}
                   cy={node.cy}
-                  r={PMS_R + 2}
-                  fill="#f0f0f2"
-                  filter="url(#neumorph-outer)"
+                  r={PMS_R + 4}
+                  fill="url(#nm-bg-shadow)"
                 />
-                {/* Groove (darker ring) */}
+                {/* 2. Outer ring — concave gradient */}
                 <circle
                   cx={node.cx}
                   cy={node.cy}
-                  r={PMS_R - 4}
-                  fill="none"
-                  stroke="#e0e1e3"
-                  strokeWidth="1"
+                  r={PMS_R}
+                  fill="url(#nm-ring)"
                 />
-                {/* Inner raised white circle */}
+                {/* 3. Ring groove — radial dip */}
                 <circle
                   cx={node.cx}
                   cy={node.cy}
-                  r={PMS_R - 6}
-                  fill="white"
-                  filter="url(#neumorph-inner)"
+                  r={PMS_R - 12}
+                  fill="url(#nm-groove)"
+                />
+                {/* 4a. Inner disc shadow (offset down 1px) */}
+                <circle
+                  cx={node.cx}
+                  cy={node.cy + 1}
+                  r={PMS_R - 14}
+                  fill="url(#nm-inner-shadow)"
+                />
+                {/* 4b. Inner white raised disc */}
+                <circle
+                  cx={node.cx}
+                  cy={node.cy}
+                  r={PMS_R - 15}
+                  fill="#ffffff"
+                />
+                {/* 5. Top highlight on outer ring */}
+                <ellipse
+                  cx={node.cx}
+                  cy={node.cy - PMS_R + 6}
+                  rx={PMS_R * 0.45}
+                  ry={4}
+                  fill="#ffffff"
+                  opacity="0.35"
                 />
                 {/* Label */}
                 <text
@@ -278,30 +327,49 @@ export function IntegrationsGrid({
 
             {/* ── Center Node (conference.care) — neumorphic badge, blue-tinted ── */}
             <g>
-              {/* Outer ring with neumorphic shadow (blue-tinted) */}
+              {/* 1. Background shadow disc */}
               <circle
                 cx={CENTER_X}
                 cy={CENTER_Y}
-                r={CENTER_R + 2}
-                fill="#e8eef6"
-                filter="url(#neumorph-outer-blue)"
+                r={CENTER_R + 4}
+                fill="url(#nm-bg-shadow-blue)"
               />
-              {/* Groove (darker ring, blue-tinted) */}
+              {/* 2. Outer ring — concave gradient (blue-tinted) */}
               <circle
                 cx={CENTER_X}
                 cy={CENTER_Y}
-                r={CENTER_R - 4}
-                fill="none"
-                stroke="#c8d8ed"
-                strokeWidth="1"
+                r={CENTER_R}
+                fill="url(#nm-ring-blue)"
               />
-              {/* Inner raised white circle */}
+              {/* 3. Ring groove — radial dip (blue-tinted) */}
               <circle
                 cx={CENTER_X}
                 cy={CENTER_Y}
-                r={CENTER_R - 6}
-                fill="white"
-                filter="url(#neumorph-inner-blue)"
+                r={CENTER_R - 12}
+                fill="url(#nm-groove-blue)"
+              />
+              {/* 4a. Inner disc shadow (offset down 1px) */}
+              <circle
+                cx={CENTER_X}
+                cy={CENTER_Y + 1}
+                r={CENTER_R - 14}
+                fill="url(#nm-inner-shadow-blue)"
+              />
+              {/* 4b. Inner white raised disc */}
+              <circle
+                cx={CENTER_X}
+                cy={CENTER_Y}
+                r={CENTER_R - 15}
+                fill="#ffffff"
+              />
+              {/* 5. Top highlight on outer ring */}
+              <ellipse
+                cx={CENTER_X}
+                cy={CENTER_Y - CENTER_R + 6}
+                rx={CENTER_R * 0.45}
+                ry={4}
+                fill="#ffffff"
+                opacity="0.35"
               />
               {/* Logo icon */}
               <image
