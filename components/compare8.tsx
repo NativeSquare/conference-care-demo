@@ -357,7 +357,8 @@ const Compare8 = ({ className }: Compare8Props) => {
             }}
           >
             {/* iPad image — absolute right, like Bindplane */}
-            <div className="absolute inset-y-0 -right-[30px] aspect-[721/399] h-full sm:max-md:hidden">
+            <div className="absolute inset-y-0 -right-[30px] aspect-[721/399] h-full sm:max-md:hidden"
+              style={{ maskImage: "linear-gradient(to right, transparent 0%, black 15%)", WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 15%)" }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/images/ipad-asset.png" alt="" className="h-full w-full object-cover object-right" />
             </div>
