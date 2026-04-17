@@ -52,14 +52,14 @@ const Faq7 = ({ className }: Faq7Props) => {
       <div className="container">
         <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-2">
           <div className="flex flex-col gap-6">
-            <h2 className="text-4xl font-medium tracking-tight text-[#131722]">
+            <h2 className="text-4xl font-medium tracking-tighter text-[#131722]">
               Frequently Asked
               <br />
-              <span className="text-[#4A5168]/70">
+              <span className="text-[#303236]/70">
                 Questions
               </span>
             </h2>
-            <p className="text-lg text-[#4A5168] md:text-xl">
+            <p className="text-lg font-light tracking-tighter text-[#303236] md:text-xl">
               Still have questions? Feel free to contact our friendly{" "}
               <Link href="/contact" className="whitespace-nowrap underline">
                 support team

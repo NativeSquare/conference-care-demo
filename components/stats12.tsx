@@ -29,10 +29,10 @@ const Stats12 = ({ className, stats: statsProp = DEFAULT_STATS }: Stats12Props) 
       <div className="container flex justify-center">
         <div className="flex w-full flex-col justify-between gap-4 lg:flex-row">
           <div className="w-full lg:w-1/3">
-            <h1 className="w-full text-6xl font-medium tracking-tight text-[#131722]">
+            <h1 className="w-full text-6xl font-medium tracking-tighter text-[#131722]">
               Real Impact. Real Numbers.
             </h1>
-            <p className="my-4 text-lg tracking-tight text-[#4A5168]">
+            <p className="my-4 text-lg font-light tracking-tighter text-[#303236]">
               Conference.care is helping Australian healthcare teams collaborate
               better every day. Here are the numbers that prove it.
             </p>
@@ -59,20 +59,20 @@ const Stats12 = ({ className, stats: statsProp = DEFAULT_STATS }: Stats12Props) 
               />
             </h1>
             <div className="mb-6 flex flex-col items-center justify-center gap-6 lg:flex-row lg:gap-17">
-              <p>Conference participations facilitated</p>
+              <p className="font-light tracking-tighter text-[#303236]">Conference participations facilitated</p>
             </div>
             <div className="mt-auto mb-10 grid w-full grid-cols-2 gap-14">
               <div className="text-left">
                 <h2 className="text-4xl font-medium lg:text-6xl">
                   <NumberFlow value={stats.HealthcarePractices} suffix="+" />
                 </h2>
-                <p className="text-muted-foreground/70">Healthcare practices</p>
+                <p className="font-light tracking-tighter text-[#5C6370]">Healthcare practices</p>
               </div>
               <div className="text-right">
-                <h2 className="text-4xl font-medium lg:text-6xl">
+                <h2 className="text-4xl font-medium tracking-tighter lg:text-6xl">
                   <NumberFlow value={stats.DisciplinesConnected} suffix="+" />
                 </h2>
-                <p className="text-muted-foreground/70">
+                <p className="font-light tracking-tighter text-[#5C6370]">
                   Disciplines connected
                 </p>
               </div>

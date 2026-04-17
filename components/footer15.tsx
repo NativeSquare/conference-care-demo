@@ -46,23 +46,23 @@ interface Footer15Props {
 
 const Footer15 = ({ className }: Footer15Props) => {
   return (
-    <section className={cn("bg-[#131722] py-24", className)}>
+    <section className={cn("relative border-t border-[#e5e7eb] py-24", className)}>
       <footer className="container mx-auto max-w-7xl flex flex-col gap-16 px-4 sm:px-6 lg:px-8">
         <div className="flex w-full flex-col justify-between gap-y-16 lg:flex-row lg:gap-x-16">
           <div className="flex shrink-0 grow-0 basis-auto flex-col items-start justify-start gap-6">
             {/* Logo */}
             <Link href="/">
-              <span className="text-2xl font-bold text-white">
+              <span className="text-2xl font-bold tracking-tighter text-[#131722]">
                 conference.care
               </span>
             </Link>
-            <p className="w-full max-w-54 text-base leading-normal text-white/60 md:text-lg">
+            <p className="w-full max-w-54 text-base font-light leading-normal tracking-tighter text-[#5C6370] md:text-lg">
               Connected Care. Better Care. Helping healthcare practitioners
               collaborate through case conferencing.
             </p>
             <a
               href="mailto:gp@conference.care"
-              className="text-sm font-medium text-[#4B7CF6] transition-opacity hover:opacity-70"
+              className="text-sm font-medium tracking-tighter text-[#4B7CF6] transition-opacity hover:opacity-70"
             >
               gp@conference.care
             </a>
@@ -74,7 +74,7 @@ const Footer15 = ({ className }: Footer15Props) => {
                   aria-label={item.label}
                   className="flex size-6 opacity-100 transition-opacity hover:opacity-50"
                 >
-                  <item.icon className="m-auto size-full stroke-white/60" />
+                  <item.icon className="m-auto size-full stroke-[#303236]" />
                 </a>
               ))}
             </div>
@@ -86,14 +86,14 @@ const Footer15 = ({ className }: Footer15Props) => {
                   key={section.title}
                   className="flex flex-col items-start justify-start gap-4"
                 >
-                  <p className="mb-2 text-sm font-semibold text-white md:text-base">
+                  <p className="mb-2 text-sm font-semibold tracking-tighter text-[#131722] md:text-base">
                     {section.title}
                   </p>
                   {section.links.map((link) => (
                     <Link
                       key={link.name}
                       href={link.href}
-                      className="text-sm font-medium leading-none text-white/50 transition-opacity hover:opacity-100"
+                      className="text-sm font-medium leading-none tracking-tighter text-[#303236] transition-colors hover:text-[#5C6370]"
                     >
                       {link.name}
                     </Link>
@@ -104,11 +104,11 @@ const Footer15 = ({ className }: Footer15Props) => {
           </div>
         </div>
         <div className="flex flex-col justify-between gap-y-4 md:flex-row">
-          <div className="text-sm font-medium text-white/40">
+          <div className="text-sm font-medium tracking-tighter text-[#5C6370]">
             &copy; {new Date().getFullYear()} Conference.care. All rights
             reserved.
           </div>
-          <div className="flex items-center gap-2 text-sm font-medium text-white/40">
+          <div className="flex items-center gap-2 text-sm font-medium tracking-tighter text-[#5C6370]">
             Made in Australia 🇦🇺
           </div>
         </div>

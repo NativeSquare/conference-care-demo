@@ -163,8 +163,8 @@ const TextSection = ({
 }: TextSectionProps) => {
   return (
     <div className="flex-1 space-y-4 text-lg md:space-y-6">
-      {title && <h2 className="text-4xl font-medium tracking-tight text-[#131722]">{title}</h2>}
-      <div className="max-w-xl space-y-6 text-[#4A5168]">
+      {title && <h2 className="text-4xl font-medium tracking-tighter text-[#131722]">{title}</h2>}
+      <div className="max-w-xl space-y-6 font-light tracking-tighter text-[#303236]">
         {paragraphs.map((paragraph, index) => (
           <p key={index}>{paragraph}</p>
         ))}

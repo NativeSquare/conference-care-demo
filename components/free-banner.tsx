@@ -13,7 +13,7 @@ function FreeBanner({ className }: FreeBannerProps) {
       }}
     >
       <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-        <p className="text-2xl font-bold tracking-tight text-white md:text-4xl">
+        <p className="text-2xl font-bold tracking-tighter text-white md:text-4xl">
           COMPLETELY FREE FOR GPs AND SPECIALISTS
         </p>
       </div>

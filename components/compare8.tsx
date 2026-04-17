@@ -43,14 +43,14 @@ const Compare8 = ({ className }: Compare8Props) => {
   return (
     <section className={cn("bg-white py-24", className)}>
       <div className="container">
-        <h2 className="mb-4 text-center text-4xl font-medium tracking-tight text-[#131722]">
+        <h2 className="mb-4 text-center text-4xl font-medium tracking-tighter text-[#131722]">
           Logistics: Solved. Medicare compliance: Guaranteed.
         </h2>
-        <p className="mb-8 text-center text-[#4A5168]">
+        <p className="mb-8 text-center font-light tracking-tighter text-[#303236]">
           See how Conference.care compares to standard care coordination.
         </p>
-        <div className="mx-auto max-w-4xl divide-y divide-border overflow-x-auto rounded-2xl border border-border bg-white shadow-sm">
-          <div className="hidden rounded-t-2xl bg-[#EFF6FF] text-left text-base font-medium text-[#131722] sm:flex">
+        <div className="mx-auto max-w-4xl divide-y divide-[#e5e7eb] overflow-x-auto rounded-2xl border border-[#e5e7eb] bg-white shadow-sm">
+          <div className="hidden rounded-t-2xl bg-[#EFF6FF] text-left text-base font-medium tracking-tighter text-[#131722] sm:flex">
             <div className="w-10 px-4 py-4"></div>
             <div className="flex-1 px-6 py-4">Standard Practice</div>
             <div className="w-10 px-4 py-4"></div>
@@ -65,7 +65,7 @@ const Compare8 = ({ className }: Compare8Props) => {
                 <X className="size-5 text-destructive" />
               </div>
               <div className="flex-1 px-6 pb-2 sm:py-4">
-                <div className="text-sm text-muted-foreground">
+                <div className="text-sm font-light tracking-tighter text-[#5C6370]">
                   {row.challenge}
                 </div>
               </div>
@@ -73,7 +73,7 @@ const Compare8 = ({ className }: Compare8Props) => {
                 <Check className="size-5 text-green-600" />
               </div>
               <div className="flex-1 px-6 pb-4 sm:py-4">
-                <div className="text-sm font-medium">{row.solution}</div>
+                <div className="text-sm font-medium tracking-tighter">{row.solution}</div>
               </div>
             </div>
           ))}

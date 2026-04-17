@@ -76,7 +76,7 @@ const Incentives6 = ({
   return (
     <section className={cn("bg-white py-24", className)}>
       <div className="container mb-10">
-        <h2 className="text-center text-3xl font-medium tracking-tight text-[#131722] md:text-4xl">
+        <h2 className="text-center text-3xl font-medium tracking-tighter text-[#131722] md:text-4xl">
           I am a...
         </h2>
       </div>
@@ -86,15 +86,15 @@ const Incentives6 = ({
             <Link
               href={href}
               key={index}
-              className="group flex flex-col items-center gap-3 rounded-2xl border border-border bg-white p-8 shadow-sm transition-all duration-200 hover:border-[#4B7CF6]/30 hover:shadow-lg hover:shadow-[#4B7CF6]/5"
+              className="group flex flex-col items-center gap-3 rounded-2xl border border-[#e5e7eb] bg-white p-8 shadow-sm transition-all duration-200 hover:border-[#4B7CF6]/30 hover:shadow-lg hover:shadow-[#4B7CF6]/5"
             >
               <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#EFF6FF]">
                 <Icon className="h-6 w-6 text-[#4B7CF6]" strokeWidth={1.6} />
               </div>
-              <h3 className="text-center text-lg font-medium tracking-tight text-[#131722]">
+              <h3 className="text-center text-lg font-medium tracking-tighter text-[#131722]">
                 {title}
               </h3>
-              <p className="max-w-[200px] text-center text-sm leading-snug text-[#4A5168]">
+              <p className="max-w-[200px] text-center text-sm font-light leading-snug tracking-tighter text-[#303236]">
                 {text}
               </p>
             </Link>

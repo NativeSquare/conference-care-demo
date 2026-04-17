@@ -17,18 +17,18 @@ const Logos2 = ({ className, logos = RESEARCH_LOGOS }: Logos2Props) => {
   return (
     <section className={cn("py-32", className)}>
       <div className="container">
-        <div className="grid overflow-hidden rounded-xl border border-border md:grid-cols-2">
+        <div className="grid overflow-hidden rounded-xl border border-[#e5e7eb] md:grid-cols-2">
           <div className="my-auto px-6 py-10 sm:px-10 sm:py-12 lg:p-16">
             <div className="w-full md:max-w-md">
-              <h2 className="mb-4 text-2xl font-semibold lg:text-3xl">
+              <h2 className="mb-4 text-2xl font-semibold tracking-tighter text-[#131722] lg:text-3xl">
                 Our Research
               </h2>
-              <p className="mb-4 text-lg">
+              <p className="mb-4 text-lg font-light tracking-tighter text-[#303236]">
                 We&apos;re building the evidence base for team-based care in
                 Australia, in partnership with world-leading research
                 institutions.
               </p>
-              <p className="mb-6 text-lg">
+              <p className="mb-6 text-lg font-light tracking-tighter text-[#303236]">
                 By generating real-world evidence, we aim to influence national
                 healthcare policy to better support multidisciplinary models of
                 care.
@@ -41,11 +41,11 @@ const Logos2 = ({ className, logos = RESEARCH_LOGOS }: Logos2Props) => {
               </Button>
             </div>
           </div>
-          <div className="grid grid-cols-3 border-t border-border md:border-t-0 md:border-l">
+          <div className="grid grid-cols-3 border-t border-[#e5e7eb] md:border-t-0 md:border-l">
             {logos.map((logo) => (
               <div
                 key={logo.id}
-                className="-mb-px flex items-center justify-center border-r border-b border-border p-5 nth-[3n]:border-r-0 sm:p-6"
+                className="-mb-px flex items-center justify-center border-r border-b border-[#e5e7eb] p-5 nth-[3n]:border-r-0 sm:p-6"
               >
                 <img
                   src={logo.image}
