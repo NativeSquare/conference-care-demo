@@ -171,6 +171,18 @@
 }
 
 /* ── Hero: border shimmer ── */
+@keyframes pulse-badge {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.12); opacity: 0.9; }
+}
+
+@keyframes pop-in {
+  0% { transform: scale(0); opacity: 0; }
+  60% { transform: scale(1.15); opacity: 1; }
+  80% { transform: scale(0.95); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
 @keyframes border-shimmer {
   0% { background-position: 200% 0; }
   100% { background-position: -200% 0; }

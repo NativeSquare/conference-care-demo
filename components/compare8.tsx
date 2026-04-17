@@ -76,7 +76,7 @@ function ChaosAsset({ className }: { className?: string }) {
         )}
       </g>
 
-      {/* ── Phone card (front, tilted other way) ── */}
+      {/* ── Phone card (front, tilted) ── */}
       <g filter="url(#cp-s1)" transform="rotate(8, 175, 140)">
         <rect x="130" y="70" width="90" height="145" rx="14" fill="url(#cp-glass)" stroke="#d1d5db" strokeWidth="1.2" />
         {/* Screen */}
@@ -102,12 +102,12 @@ function ChaosAsset({ className }: { className?: string }) {
         <rect x="160" y="200" width="30" height="3" rx="1.5" fill="#d1d5db" />
       </g>
 
-      {/* ── Red notification badges ── */}
-      <g filter="url(#cp-red)">
+      {/* ── Red notification badges — pop in then pulse ── */}
+      <g filter="url(#cp-red)" style={{ transformOrigin: "212px 78px", animation: "pop-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.8s both, pulse-badge 3s cubic-bezier(0.4, 0, 0.2, 1) 1.3s infinite" }}>
         <circle cx="212" cy="78" r="10" fill="#ef4444" />
         <text x="212" y="82" textAnchor="middle" fontSize="9" fontWeight="700" fill="white">4</text>
       </g>
-      <g filter="url(#cp-red)">
+      <g filter="url(#cp-red)" style={{ transformOrigin: "42px 28px", animation: "pop-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 1.4s both, pulse-badge 3s cubic-bezier(0.4, 0, 0.2, 1) 1.9s infinite" }}>
         <circle cx="42" cy="28" r="8" fill="#ef4444" />
         <text x="42" y="31" textAnchor="middle" fontSize="7" fontWeight="700" fill="white">!</text>
       </g>
@@ -115,130 +115,15 @@ function ChaosAsset({ className }: { className?: string }) {
   )
 }
 
-/* ── SVG: iPad with video conference UI (platform) ─────── */
-function PlatformDevice({ className }: { className?: string }) {
-  const participants = [
-    { label: "Dr. Nguyen", role: "GP", x: 28, y: 22, w: 98, h: 64 },
-    { label: "Dr. Patel", role: "Spec", x: 130, y: 22, w: 98, h: 64 },
-    { label: "S. Williams", role: "Physio", x: 28, y: 90, w: 98, h: 64 },
-    { label: "K. Tanaka", role: "Diet", x: 130, y: 90, w: 98, h: 64 },
-  ]
-
+/* ── Network illustration (transparent PNG) ────────────── */
+function NetworkIllustration({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 260 230" fill="none" className={className}>
-      <defs>
-        <filter id="pd-device" x="-8%" y="-5%" width="116%" height="116%">
-          <feDropShadow dx="0" dy="6" stdDeviation="10" floodColor="#000" floodOpacity="0.3" />
-        </filter>
-        <filter id="pd-beam" x="-200%" y="-200%" width="500%" height="500%">
-          <feGaussianBlur stdDeviation="2" result="blur" />
-          <feMerge>
-            <feMergeNode in="blur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-        <filter id="pd-glow" x="-80%" y="-80%" width="260%" height="260%">
-          <feGaussianBlur stdDeviation="20" />
-        </filter>
-        <clipPath id="pd-clip">
-          <rect x="22" y="16" width="212" height="158" rx="10" />
-        </clipPath>
-      </defs>
-
-      {/* Ambient glow */}
-      <ellipse cx="128" cy="95" rx="100" ry="75" fill="white" opacity="0.1" filter="url(#pd-glow)" />
-
-      {/* iPad frame */}
-      <g filter="url(#pd-device)">
-        <rect x="16" y="10" width="224" height="170" rx="14"
-          fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.5)" strokeWidth="1.5" />
-        <rect x="22" y="16" width="212" height="158" rx="10"
-          fill="rgba(255,255,255,0.06)" />
-      </g>
-
-      {/* Video tiles */}
-      <g clipPath="url(#pd-clip)">
-        {participants.map((p, i) => (
-          <g key={p.label}>
-            {/* Tile bg */}
-            <rect x={p.x} y={p.y} width={p.w} height={p.h} rx="5"
-              fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.18)" strokeWidth="0.7" />
-            {/* Avatar placeholder */}
-            <circle cx={p.x + p.w / 2} cy={p.y + 22} r="12"
-              fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.3)" strokeWidth="0.8" />
-            {/* Head silhouette */}
-            <circle cx={p.x + p.w / 2} cy={p.y + 19} r="5" fill="rgba(255,255,255,0.2)" />
-            <ellipse cx={p.x + p.w / 2} cy={p.y + 30} rx="8" ry="5" fill="rgba(255,255,255,0.15)" />
-            {/* Name */}
-            <text x={p.x + 6} y={p.y + p.h - 5} fontSize="6" fontWeight="500" fill="rgba(255,255,255,0.7)">
-              {p.label}
-            </text>
-            {/* Role badge */}
-            <rect x={p.x + p.w - 26} y={p.y + p.h - 14} width="22" height="10" rx="3"
-              fill="rgba(255,255,255,0.12)" />
-            <text x={p.x + p.w - 15} y={p.y + p.h - 7} textAnchor="middle" fontSize="5" fontWeight="600" fill="rgba(255,255,255,0.6)">
-              {p.role}
-            </text>
-            {/* Active speaker border on first */}
-            {i === 0 && (
-              <rect x={p.x} y={p.y} width={p.w} height={p.h} rx="5"
-                fill="none" stroke="rgba(255,255,255,0.55)" strokeWidth="1.5" />
-            )}
-          </g>
-        ))}
-
-        {/* Status bar at top */}
-        <rect x="22" y="16" width="212" height="4" rx="0" fill="rgba(255,255,255,0.06)" />
-
-        {/* Bottom toolbar */}
-        <g>
-          <rect x="22" y="160" width="212" height="14" fill="rgba(0,0,0,0.08)" />
-          {/* Mic */}
-          <circle cx="90" cy="167" r="4.5" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.3)" strokeWidth="0.5" />
-          <rect x="88.5" y="163.5" width="3" height="4.5" rx="1.5" fill="rgba(255,255,255,0.35)" />
-          {/* Camera */}
-          <circle cx="108" cy="167" r="4.5" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.3)" strokeWidth="0.5" />
-          <rect x="105" y="164.5" width="6" height="4" rx="1" fill="rgba(255,255,255,0.35)" />
-          {/* Timer */}
-          <text x="128" y="169.5" textAnchor="middle" fontSize="5" fontWeight="500" fill="rgba(255,255,255,0.5)">12:34</text>
-          {/* End call */}
-          <rect x="144" y="163" width="16" height="8" rx="4" fill="rgba(255,100,100,0.5)" />
-          <text x="152" y="169" textAnchor="middle" fontSize="5" fontWeight="600" fill="rgba(255,255,255,0.8)">End</text>
-          {/* Participants count */}
-          <text x="175" y="169.5" textAnchor="middle" fontSize="5" fontWeight="500" fill="rgba(255,255,255,0.4)">4/4</text>
-        </g>
-      </g>
-
-      {/* Connection beams from device edges */}
-      {[
-        { ex: 2, ey: 50, label: "Psych" },
-        { ex: 0, ey: 130, label: "" },
-        { ex: 250, ey: 35, label: "Allied" },
-        { ex: 258, ey: 110, label: "" },
-        { ex: 128, ey: 218, label: "Patient" },
-      ].map((end, i) => (
-        <g key={`c-${i}`}>
-          <line x1="128" y1="95" x2={end.ex} y2={end.ey}
-            stroke="rgba(255,255,255,0.12)" strokeWidth="0.8"
-            strokeDasharray="200" strokeDashoffset="200"
-            style={{ animation: `draw-line 1s ease-out ${0.6 + i * 0.15}s forwards` }} />
-          <circle r="2.5" fill="white" opacity="0" filter="url(#pd-beam)">
-            <animateMotion dur={`${2.5 + i * 0.35}s`} repeatCount="indefinite" begin={`${1.2 + i * 0.5}s`}
-              path={`M128,95 L${end.ex},${end.ey}`} />
-            <animate attributeName="opacity" values="0;0.7;0.7;0"
-              dur={`${2.5 + i * 0.35}s`} repeatCount="indefinite" begin={`${1.2 + i * 0.5}s`} />
-          </circle>
-          {/* Endpoint dot */}
-          <circle cx={end.ex} cy={end.ey} r="5"
-            fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.3)" strokeWidth="0.7" />
-          {end.label && (
-            <text x={end.ex} y={end.ey + 12} textAnchor="middle" fontSize="5" fontWeight="500" fill="rgba(255,255,255,0.4)">
-              {end.label}
-            </text>
-          )}
-        </g>
-      ))}
-    </svg>
+    /* eslint-disable-next-line @next/next/no-img-element */
+    <img
+      src="/images/network-bg.png"
+      alt=""
+      className={cn("block w-full", className)}
+    />
   )
 }
 
@@ -294,7 +179,7 @@ const Compare8 = ({ className }: Compare8Props) => {
 
           {/* ── Conference.care card ──────────────────── */}
           <div
-            className="relative overflow-hidden rounded-2xl border border-[#3A62E0]/20 pb-36 shadow-[0px_8px_30px_-4px_rgba(59,99,224,0.45),0px_2px_8px_0px_rgba(59,99,224,0.2)] md:rounded-xl md:pb-28 sm:pb-24"
+            className="relative overflow-hidden rounded-2xl border border-[#3A62E0]/20 pb-52 shadow-[0px_8px_30px_-4px_rgba(59,99,224,0.45),0px_2px_8px_0px_rgba(59,99,224,0.2)] md:rounded-xl md:pb-44 sm:pb-36"
             style={{
               background:
                 "radial-gradient(84.32% 100% at 49.77% 0%, #5B8AF7 46.14%, #3A62E0 100%)",
@@ -328,9 +213,16 @@ const Compare8 = ({ className }: Compare8Props) => {
               </div>
             </div>
 
-            {/* Asset — bottom right, cropped */}
-            <div className="absolute -bottom-6 -right-2 opacity-50 md:-bottom-4 md:right-0">
-              <PlatformDevice className="h-[340px] w-[340px] md:h-[290px] md:w-[290px]" />
+            {/* Light glow effect behind illustration */}
+            <div
+              className="absolute -bottom-10 -right-6 h-[360px] w-[360px] md:-bottom-6 md:-right-2 md:h-[280px] md:w-[280px]"
+              style={{
+                background: "radial-gradient(circle at center, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.12) 35%, transparent 70%)",
+              }}
+            />
+            {/* Network illustration — bottom-right */}
+            <div className="absolute -bottom-20 -right-16 md:-bottom-14 md:-right-10">
+              <NetworkIllustration className="h-[420px] w-[420px] md:h-[340px] md:w-[340px]" />
             </div>
           </div>
         </div>
