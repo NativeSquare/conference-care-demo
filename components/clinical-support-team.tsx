@@ -183,7 +183,7 @@ export function ClinicalSupportTeam({
           </div>
 
           {/* Right column — illustration, absolute positioned on desktop */}
-          <div className="pointer-events-none absolute -right-24 top-1/2 w-[748px] -translate-y-1/2 lg:-right-32 lg:w-[600px] md:static md:w-full md:max-w-[400px] md:translate-y-0 md:self-center">
+          <div className="pointer-events-none static w-full max-w-[400px] self-center lg:absolute lg:-right-24 lg:top-1/2 lg:w-[748px] lg:max-w-none lg:-translate-y-1/2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               alt=""
