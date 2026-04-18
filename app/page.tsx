@@ -74,8 +74,8 @@ export default function Page() {
       <Testimonial28 />
       <ResearchProjects />
       <Cta32 />
-      <Faq7 />
       <JoinUsSection />
+      <Faq7 />
     </main>
   )
 }

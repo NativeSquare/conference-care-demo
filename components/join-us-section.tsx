@@ -136,25 +136,36 @@ function JoinUsSection({ className }: JoinUsSectionProps) {
               <stop offset="50%" stopColor="#ffffff" stopOpacity="1" />
               <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
             </linearGradient>
-            {/* Soft outer bloom */}
+            {/* Tight bloom — sharp glow close to the core */}
             <filter
-              id="beam-bloom"
-              x="-50%"
-              y="-50%"
-              width="200%"
-              height="200%"
+              id="beam-tight"
+              x="-100%"
+              y="-100%"
+              width="300%"
+              height="300%"
             >
-              <feGaussianBlur stdDeviation="0.45" />
+              <feGaussianBlur stdDeviation="0.35" />
             </filter>
-            {/* Wider, more diffuse halo */}
+            {/* Mid bloom — softer wrap */}
+            <filter
+              id="beam-mid"
+              x="-150%"
+              y="-150%"
+              width="400%"
+              height="400%"
+            >
+              <feGaussianBlur stdDeviation="1.2" />
+            </filter>
+            {/* Ambient halo — wide diffuse light (stacked-blur technique like
+                the support illustration, with a big stdDeviation) */}
             <filter
               id="beam-halo"
-              x="-50%"
-              y="-50%"
-              width="200%"
-              height="200%"
+              x="-200%"
+              y="-200%"
+              width="500%"
+              height="500%"
             >
-              <feGaussianBlur stdDeviation="0.9" />
+              <feGaussianBlur stdDeviation="3" />
             </filter>
           </defs>
 
@@ -169,60 +180,77 @@ function JoinUsSection({ className }: JoinUsSectionProps) {
               delay,
               repeatDelay: 0.6,
             }
+            /* Dash length: ~20% of the normalized path is lit at a time */
+            const dash = "0.2 1"
+            const offsetFrom = 1.2
+            const offsetTo = -0.2
             return (
               <g key={`arc-${i}`}>
-                {/* Permanent blue glow arc — outer halo */}
+                {/* Clean thin rail — no blur — so the route is readable */}
                 <path
                   d={d}
                   fill="none"
-                  stroke="url(#beam-blue)"
-                  strokeWidth={1.3}
+                  stroke="#3A62E0"
+                  strokeOpacity={0.22}
+                  strokeWidth={0.1}
+                  strokeLinecap="round"
+                />
+
+                {/* Beam glow stack — same technique as the support SVG:
+                    multiple blurred layers of the same shape with increasing
+                    stdDeviation + decreasing opacity build the aura. */}
+                {/* Wide ambient halo */}
+                <motion.path
+                  d={d}
+                  fill="none"
+                  stroke="#5B8AF7"
+                  strokeWidth={3}
                   strokeLinecap="round"
                   filter="url(#beam-halo)"
-                  opacity={0.5}
-                />
-                {/* Permanent blue glow arc — mid bloom */}
-                <path
-                  d={d}
-                  fill="none"
-                  stroke="url(#beam-blue)"
-                  strokeWidth={0.55}
-                  strokeLinecap="round"
-                  filter="url(#beam-bloom)"
-                  opacity={0.9}
-                />
-                {/* Permanent thin core so the route is clean */}
-                <path
-                  d={d}
-                  fill="none"
-                  stroke="url(#beam-blue)"
-                  strokeWidth={0.13}
-                  strokeLinecap="round"
-                  opacity={0.85}
-                />
-                {/* Traveling bright pulse — white core runs along the arc */}
-                <motion.path
-                  d={d}
-                  fill="none"
-                  stroke="url(#beam-white)"
-                  strokeWidth={0.4}
-                  strokeLinecap="round"
-                  filter="url(#beam-bloom)"
+                  opacity={0.55}
                   pathLength={1}
-                  strokeDasharray="0.18 1"
-                  animate={{ strokeDashoffset: [1.18, -0.18] }}
+                  strokeDasharray={dash}
+                  animate={{ strokeDashoffset: [offsetFrom, offsetTo] }}
                   transition={travelLoop}
                 />
-                {/* Sharp traveling highlight */}
+                {/* Mid bloom */}
                 <motion.path
                   d={d}
                   fill="none"
-                  stroke="url(#beam-white)"
-                  strokeWidth={0.16}
+                  stroke="#5B8AF7"
+                  strokeWidth={1.4}
+                  strokeLinecap="round"
+                  filter="url(#beam-mid)"
+                  opacity={0.9}
+                  pathLength={1}
+                  strokeDasharray={dash}
+                  animate={{ strokeDashoffset: [offsetFrom, offsetTo] }}
+                  transition={travelLoop}
+                />
+                {/* Tight white bloom */}
+                <motion.path
+                  d={d}
+                  fill="none"
+                  stroke="#ffffff"
+                  strokeWidth={0.55}
+                  strokeLinecap="round"
+                  filter="url(#beam-tight)"
+                  opacity={1}
+                  pathLength={1}
+                  strokeDasharray={dash}
+                  animate={{ strokeDashoffset: [offsetFrom, offsetTo] }}
+                  transition={travelLoop}
+                />
+                {/* Sharp white core, no filter — the visible beam itself */}
+                <motion.path
+                  d={d}
+                  fill="none"
+                  stroke="#ffffff"
+                  strokeWidth={0.22}
                   strokeLinecap="round"
                   pathLength={1}
-                  strokeDasharray="0.18 1"
-                  animate={{ strokeDashoffset: [1.18, -0.18] }}
+                  strokeDasharray={dash}
+                  animate={{ strokeDashoffset: [offsetFrom, offsetTo] }}
                   transition={travelLoop}
                 />
               </g>
@@ -250,14 +278,22 @@ function JoinUsSection({ className }: JoinUsSectionProps) {
                     repeatCount="indefinite"
                   />
                 </circle>
-                {/* Bloom halo (blurred) */}
+                {/* Bloom halo (wider, stacked-blur matches beam glow) */}
                 <circle
                   cx={x}
                   cy={y}
-                  r={0.75}
+                  r={0.85}
                   fill="#5B8AF7"
-                  opacity={0.5}
-                  filter="url(#beam-bloom)"
+                  opacity={0.6}
+                  filter="url(#beam-halo)"
+                />
+                <circle
+                  cx={x}
+                  cy={y}
+                  r={0.7}
+                  fill="#ffffff"
+                  opacity={0.9}
+                  filter="url(#beam-tight)"
                 />
                 {/* Solid blue core */}
                 <circle cx={x} cy={y} r={0.5} fill="#3A62E0" />

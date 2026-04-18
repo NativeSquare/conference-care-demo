@@ -12,9 +12,12 @@ await page.waitForTimeout(500);
 const h = page.getByText("Join us in transforming").first();
 await h.scrollIntoViewIfNeeded();
 await page.waitForTimeout(800);
-for (let i = 0; i < 6; i++) {
-  await page.waitForTimeout(600);
-  await page.screenshot({ path: `docs/screenshots/joinus-frame-${i}.png`, fullPage: false });
+for (let i = 0; i < 10; i++) {
+  await page.waitForTimeout(400);
+  await page.screenshot({
+    path: `docs/screenshots/joinus-frame-${i}.png`,
+    fullPage: false,
+  });
 }
 await browser.close();
 console.log("done");
