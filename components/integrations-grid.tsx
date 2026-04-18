@@ -83,7 +83,10 @@ export function IntegrationsGrid({
     <section
       role="region"
       aria-label={heading}
-      className={cn("bg-[#f7f7f7] py-16 pb-8 md:py-24 md:pb-12", className)}
+      className={cn(
+        "bg-gradient-to-b from-white to-[#f5f8ff] py-16 pb-8 md:py-24 md:pb-12",
+        className,
+      )}
     >
       <div className="mx-auto max-w-7xl px-4 md:px-6">
         {/* ── Header ── */}

@@ -34,7 +34,7 @@ const Testimonial28 = ({
   }, [api]);
 
   return (
-    <section className="testimonials relative mt-8 overflow-hidden px-[env(safe-area-inset-left)] md:mt-[42px] lg:mt-[58px]">
+    <section className="testimonials relative overflow-hidden bg-gradient-to-b from-white via-[#f5f8ff] to-[#f7f7f7] px-[env(safe-area-inset-left)] pt-8 md:pt-[42px] lg:pt-[58px]">
       <Carousel
         setApi={setApi}
         opts={{ loop: true, align: "center" }}
@@ -62,7 +62,7 @@ const Testimonial28 = ({
                       "mx-auto flex h-[260px] max-w-[602px] flex-col items-center rounded-xl p-[30px] text-center",
                       "sm:h-[260px] md:h-[300px] lg:max-w-[632px] xl:max-w-[800px] xl:h-[325px]",
                       "bg-card",
-                      "shadow-[0_40px_80px_-20px_rgba(44,114,137,0.22),0_16px_32px_-12px_rgba(44,114,137,0.14),0_0_0_1px_rgba(44,114,137,0.06)]",
+                      "shadow-[0_40px_80px_-20px_rgba(58,98,224,0.22),0_16px_32px_-12px_rgba(58,98,224,0.14),0_0_0_1px_rgba(58,98,224,0.06)]",
                     )}
                   >
                     <img
@@ -132,9 +132,9 @@ const ArrowButton = ({ direction }: { direction: "prev" | "next" }) => (
     aria-hidden="true"
     className={cn(
       "relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full",
-      "bg-gradient-to-b from-white to-[#dde9f0]",
-      "shadow-[0_2px_6px_rgba(44,114,137,0.18),0_1px_2px_rgba(44,114,137,0.12),inset_0_0_0_1px_rgba(255,255,255,0.6)]",
-      "before:absolute before:inset-px before:rounded-full before:bg-gradient-to-b before:from-[#f1f7fb] before:to-[#e4eff5]",
+      "bg-gradient-to-b from-white to-[#e7edfe]",
+      "shadow-[0_2px_6px_rgba(58,98,224,0.18),0_1px_2px_rgba(58,98,224,0.12),inset_0_0_0_1px_rgba(255,255,255,0.6)]",
+      "before:absolute before:inset-px before:rounded-full before:bg-gradient-to-b before:from-[#f3f6fe] before:to-[#e2e9fd]",
     )}
   >
     <ArrowIcon
