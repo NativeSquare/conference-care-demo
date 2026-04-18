@@ -136,7 +136,8 @@ function JoinUsSection({ className }: JoinUsSectionProps) {
               <stop offset="50%" stopColor="#ffffff" stopOpacity="1" />
               <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
             </linearGradient>
-            {/* Tight bloom — sharp glow close to the core */}
+            {/* Tight bloom — sharp glow close to the core. Also used for
+                the former "mid" layer (merged to save one filter pass). */}
             <filter
               id="beam-tight"
               x="-100%"
@@ -144,20 +145,11 @@ function JoinUsSection({ className }: JoinUsSectionProps) {
               width="300%"
               height="300%"
             >
-              <feGaussianBlur stdDeviation="0.35" />
+              <feGaussianBlur stdDeviation="0.5" />
             </filter>
-            {/* Mid bloom — softer wrap */}
-            <filter
-              id="beam-mid"
-              x="-150%"
-              y="-150%"
-              width="400%"
-              height="400%"
-            >
-              <feGaussianBlur stdDeviation="1.2" />
-            </filter>
-            {/* Ambient halo — wide diffuse light (stacked-blur technique like
-                the support illustration, with a big stdDeviation) */}
+            {/* Ambient halo — kernel reduced (3 → 1.8) to cut CPU cost
+                from SVG gaussian blur. Opacity/strokeWidth in the layer
+                below are raised slightly to keep the same reach. */}
             <filter
               id="beam-halo"
               x="-200%"
@@ -165,7 +157,7 @@ function JoinUsSection({ className }: JoinUsSectionProps) {
               width="500%"
               height="500%"
             >
-              <feGaussianBlur stdDeviation="3" />
+              <feGaussianBlur stdDeviation="1.8" />
             </filter>
           </defs>
 
@@ -181,17 +173,14 @@ function JoinUsSection({ className }: JoinUsSectionProps) {
               repeatDelay: 0.6,
             }
             /* ── Comet travel ──
-               Stacked dashes build an asymmetric profile: bright sharp head
-               at the leading edge, longer faded tail trailing behind it.
-               Each glow layer below renders once per segment so every layer
-               gets the same head+tail shape. Offsets extend past both ends
-               so the loop has no visible jump. */
+               Trimmed from 4 segments to 2 (head + one wider faded tail)
+               to halve the animated-path count — 6 arcs × 2 segments × 3
+               layers = 36 paths instead of 96. Still reads as an asymmetric
+               comet: bright sharp head leading, soft tail trailing. */
             const totalCycle = 2
             const segments = [
               { dash: `0.04 ${totalCycle - 0.04}`, shift: 0, alpha: 1 }, // bright head
-              { dash: `0.1 ${totalCycle - 0.1}`, shift: 0.05, alpha: 0.8 }, // mid trail
-              { dash: `0.22 ${totalCycle - 0.22}`, shift: 0.17, alpha: 0.5 }, // long faint tail
-              { dash: `0.38 ${totalCycle - 0.38}`, shift: 0.38, alpha: 0.25 }, // far wisp
+              { dash: `0.28 ${totalCycle - 0.28}`, shift: 0.22, alpha: 0.4 }, // faded tail
             ]
             const baseFrom = 1.6
             const baseTo = -0.6
@@ -235,15 +224,13 @@ function JoinUsSection({ className }: JoinUsSectionProps) {
                   strokeLinecap="round"
                 />
 
-                {/* Beam glow stack — each layer rendered once per comet
-                    segment so the whole stack tapers from bright sharp head
-                    to fading tail. */}
-                {/* Wide ambient halo */}
-                {renderLayer("#5B8AF7", 3, "url(#beam-halo)", 0.55)}
-                {/* Mid bloom */}
-                {renderLayer("#5B8AF7", 1.4, "url(#beam-mid)", 0.9)}
+                {/* Beam glow stack — reduced from 4 layers to 3 (merged
+                    the mid bloom into the halo with widened stroke). */}
+                {/* Wide ambient halo — stdDeviation lowered, width+opacity
+                    raised to keep the same visual reach. */}
+                {renderLayer("#5B8AF7", 4, "url(#beam-halo)", 0.75)}
                 {/* Tight white bloom */}
-                {renderLayer("#ffffff", 0.55, "url(#beam-tight)", 1)}
+                {renderLayer("#ffffff", 0.7, "url(#beam-tight)", 1)}
                 {/* Sharp white core, no filter — the visible beam itself */}
                 {renderLayer("#ffffff", 0.22, undefined, 1)}
               </g>
