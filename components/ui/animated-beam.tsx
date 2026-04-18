@@ -124,29 +124,84 @@ export const AnimatedBeam: React.FC<AnimatedBeamProps> = ({
     endYOffset,
   ])
 
-  // Compute gradient animation along actual path direction
-  const dx = pathInfo.ex - pathInfo.sx
-  const dy = pathInfo.ey - pathInfo.sy
-  // Gradient sweep range — from before start to after end
-  const gradFrom = {
-    x1: pathInfo.sx - dx * 0.15,
-    y1: pathInfo.sy - dy * 0.15,
-    x2: pathInfo.sx - dx * 0.25,
-    y2: pathInfo.sy - dy * 0.25,
-  }
-  const gradTo = {
-    x1: pathInfo.ex + dx * 0.25,
-    y1: pathInfo.ey + dy * 0.25,
-    x2: pathInfo.ex + dx * 0.15,
-    y2: pathInfo.ey + dy * 0.15,
+  const tightId = `beam-tight-${id}`
+  const midId = `beam-mid-${id}`
+  const haloId = `beam-halo-${id}`
+
+  /* ── Comet travel ──
+     Instead of a single symmetric dash, we stack three dashes that all travel
+     together: a tiny bright HEAD at the leading edge, a medium MID trail
+     behind it, and a long faint TAIL behind that. Each layer of the glow
+     stack is rendered three times (once per comet segment) so the head
+     stays sharp/bright and the tail fades out — asymmetric comet profile.
+
+     Offsets extend past both ends so the motion loops smoothly without a
+     visible jump at the boundary. */
+  const cycle = 2 // full normalized path length between segments
+  /* segments ordered from HEAD (leading edge) to TAIL (back) */
+  const segments = [
+    { dash: `0.04 ${cycle - 0.04}`, shift: 0, alpha: 1 }, // bright head
+    { dash: `0.1 ${cycle - 0.1}`, shift: 0.05, alpha: 0.8 }, // mid trail
+    { dash: `0.22 ${cycle - 0.22}`, shift: 0.17, alpha: 0.5 }, // long faint tail
+    { dash: `0.38 ${cycle - 0.38}`, shift: 0.38, alpha: 0.25 }, // far wisp
+  ]
+  /* Extend past both path ends so head enters from before the start and
+     the tail exits past the end — full smooth loop. */
+  const baseFrom = reverse ? -1 : 2
+  const baseTo = reverse ? 2 : -1
+  const travelTransition = {
+    delay,
+    duration,
+    ease: "easeInOut" as const,
+    repeat,
+    repeatDelay,
   }
 
-  if (reverse) {
-    // Swap from/to
-    const tmp = { ...gradFrom }
-    Object.assign(gradFrom, gradTo)
-    Object.assign(gradTo, tmp)
-  }
+  /* Glow stack (solid colors, exactly like the join-us map beams):
+     blue layers sit OUTSIDE the white core, blur increases while
+     contribution decreases outward. White is always present so the
+     blue halo never reads alone. */
+  const BeamLayer = ({
+    strokeWidth: sw,
+    filterId,
+    opacity,
+    stroke,
+  }: {
+    strokeWidth: number
+    filterId?: string
+    opacity?: number
+    stroke: string
+  }) => (
+    <>
+      {segments.map((seg, i) => {
+        /* direction-aware shift: head leads, tail trails behind it */
+        const dir = reverse ? 1 : -1
+        const from = baseFrom + dir * seg.shift
+        const to = baseTo + dir * seg.shift
+        return (
+          <motion.path
+            key={i}
+            d={pathInfo.d}
+            strokeWidth={sw}
+            stroke={stroke}
+            strokeLinecap="round"
+            filter={filterId ? `url(#${filterId})` : undefined}
+            opacity={(opacity ?? 1) * seg.alpha}
+            pathLength={1}
+            strokeDasharray={seg.dash}
+            animate={{ strokeDashoffset: [from, to] }}
+            transition={travelTransition}
+          />
+        )
+      })}
+    </>
+  )
+
+  /* Blur radii proportional to each layer's stroke width — wider stroke
+     gets softer blur so the overall shape stays beam-like, not blobby. */
+  const haloBlur = pathWidth * 2
+  const midBlur = pathWidth * 1
+  const tightBlur = pathWidth * 0.5
 
   return (
     <svg
@@ -155,11 +210,48 @@ export const AnimatedBeam: React.FC<AnimatedBeamProps> = ({
       height={pathInfo.h}
       xmlns="http://www.w3.org/2000/svg"
       className={cn(
-        "pointer-events-none absolute top-0 left-0 transform-gpu stroke-2",
+        "pointer-events-none absolute top-0 left-0 transform-gpu",
         className
       )}
       viewBox={`0 0 ${pathInfo.w} ${pathInfo.h}`}
     >
+      <defs>
+        {/* filterUnits=userSpaceOnUse so near-vertical paths (zero-width
+            bbox) don't clip the blur — the region is defined in SVG user
+            units, not a percentage of the path's bbox. */}
+        <filter
+          id={tightId}
+          x="0"
+          y="0"
+          width={pathInfo.w || 1}
+          height={pathInfo.h || 1}
+          filterUnits="userSpaceOnUse"
+        >
+          <feGaussianBlur stdDeviation={tightBlur} />
+        </filter>
+        <filter
+          id={midId}
+          x="0"
+          y="0"
+          width={pathInfo.w || 1}
+          height={pathInfo.h || 1}
+          filterUnits="userSpaceOnUse"
+        >
+          <feGaussianBlur stdDeviation={midBlur} />
+        </filter>
+        <filter
+          id={haloId}
+          x="0"
+          y="0"
+          width={pathInfo.w || 1}
+          height={pathInfo.h || 1}
+          filterUnits="userSpaceOnUse"
+        >
+          <feGaussianBlur stdDeviation={haloBlur} />
+        </filter>
+      </defs>
+
+      {/* Static rail — sharp, no blur */}
       <path
         d={pathInfo.d}
         stroke={pathColor}
@@ -167,49 +259,29 @@ export const AnimatedBeam: React.FC<AnimatedBeamProps> = ({
         strokeOpacity={pathOpacity}
         strokeLinecap="round"
       />
-      <path
-        d={pathInfo.d}
-        strokeWidth={pathWidth}
-        stroke={`url(#${id})`}
-        strokeOpacity="1"
-        strokeLinecap="round"
+
+      {/* Beam glow stack — blue halos kept subtle so they only support the
+          white core, never read alone. White stays dominant at the beam. */}
+      <BeamLayer
+        strokeWidth={pathWidth * 7}
+        filterId={haloId}
+        opacity={0.22}
+        stroke={gradientStopColor}
       />
-      <defs>
-        <motion.linearGradient
-          className="transform-gpu"
-          id={id}
-          gradientUnits="userSpaceOnUse"
-          initial={{
-            x1: gradFrom.x1,
-            y1: gradFrom.y1,
-            x2: gradFrom.x2,
-            y2: gradFrom.y2,
-          }}
-          animate={{
-            x1: [gradFrom.x1, gradTo.x1],
-            y1: [gradFrom.y1, gradTo.y1],
-            x2: [gradFrom.x2, gradTo.x2],
-            y2: [gradFrom.y2, gradTo.y2],
-          }}
-          transition={{
-            delay,
-            duration,
-            ease: [0.4, 0, 0.2, 1],
-            repeat,
-            repeatDelay,
-          }}
-        >
-          {/* Leading edge: transparent → blue */}
-          <stop offset="0%" stopColor={gradientStartColor} stopOpacity="0" />
-          <stop offset="15%" stopColor={gradientStartColor} stopOpacity="0.4" />
-          {/* Core: bright white center */}
-          <stop offset="35%" stopColor="#ffffff" stopOpacity="0.9" />
-          <stop offset="50%" stopColor="#e8f0fe" stopOpacity="0.8" />
-          {/* Trailing edge: light blue → transparent */}
-          <stop offset="70%" stopColor={gradientStopColor} stopOpacity="0.35" />
-          <stop offset="100%" stopColor={gradientStopColor} stopOpacity="0" />
-        </motion.linearGradient>
-      </defs>
+      <BeamLayer
+        strokeWidth={pathWidth * 3.5}
+        filterId={midId}
+        opacity={0.35}
+        stroke={gradientStartColor}
+      />
+      <BeamLayer
+        strokeWidth={pathWidth * 2.2}
+        filterId={tightId}
+        opacity={1}
+        stroke="#ffffff"
+      />
+      {/* Sharp white core, no filter */}
+      <BeamLayer strokeWidth={pathWidth} stroke="#ffffff" />
     </svg>
   )
 }

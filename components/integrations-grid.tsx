@@ -143,7 +143,7 @@ export function IntegrationsGrid({
             </div>
           </div>
 
-          {/* AnimatedBeams — cubic bezier, all synced (5s cycle = 3s travel + 2s pause) */}
+          {/* AnimatedBeams — cubic bezier, glow stack built into the component */}
           {pmsRefs.map((ref, i) => (
             <AnimatedBeam
               key={`beam-${i}`}
@@ -154,30 +154,11 @@ export function IntegrationsGrid({
               duration={3}
               delay={0}
               repeatDelay={2}
-              pathColor="rgba(75, 124, 246, 0.25)"
-              pathWidth={2.5}
-              pathOpacity={0.4}
+              pathColor="#4B7CF6"
+              pathWidth={2}
+              pathOpacity={0.22}
               gradientStartColor="#4B7CF6"
               gradientStopColor="#93B8FF"
-            />
-          ))}
-          {/* Glow layer — same timing, thicker + blurred */}
-          {pmsRefs.map((ref, i) => (
-            <AnimatedBeam
-              key={`beam-glow-${i}`}
-              containerRef={containerRef}
-              fromRef={ref}
-              toRef={centerRef}
-              cubicBezier
-              duration={3}
-              delay={0}
-              repeatDelay={2}
-              pathColor="rgba(75, 124, 246, 0.08)"
-              pathWidth={8}
-              pathOpacity={0.15}
-              gradientStartColor="#4B7CF6"
-              gradientStopColor="#93B8FF"
-              className="blur-[3px]"
             />
           ))}
         </div>

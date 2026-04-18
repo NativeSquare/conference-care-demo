@@ -180,10 +180,49 @@ function JoinUsSection({ className }: JoinUsSectionProps) {
               delay,
               repeatDelay: 0.6,
             }
-            /* Dash length: ~20% of the normalized path is lit at a time */
-            const dash = "0.2 1"
-            const offsetFrom = 1.2
-            const offsetTo = -0.2
+            /* ── Comet travel ──
+               Stacked dashes build an asymmetric profile: bright sharp head
+               at the leading edge, longer faded tail trailing behind it.
+               Each glow layer below renders once per segment so every layer
+               gets the same head+tail shape. Offsets extend past both ends
+               so the loop has no visible jump. */
+            const totalCycle = 2
+            const segments = [
+              { dash: `0.04 ${totalCycle - 0.04}`, shift: 0, alpha: 1 }, // bright head
+              { dash: `0.1 ${totalCycle - 0.1}`, shift: 0.05, alpha: 0.8 }, // mid trail
+              { dash: `0.22 ${totalCycle - 0.22}`, shift: 0.17, alpha: 0.5 }, // long faint tail
+              { dash: `0.38 ${totalCycle - 0.38}`, shift: 0.38, alpha: 0.25 }, // far wisp
+            ]
+            const baseFrom = 1.6
+            const baseTo = -0.6
+            const renderLayer = (
+              stroke: string,
+              strokeWidth: number,
+              filter: string | undefined,
+              opacity: number,
+            ) =>
+              segments.map((seg, si) => {
+                /* head leads, tail trails — subtract shift from offset so
+                   smaller-shift segments (head) arrive first */
+                const from = baseFrom - seg.shift
+                const to = baseTo - seg.shift
+                return (
+                  <motion.path
+                    key={`s-${si}`}
+                    d={d}
+                    fill="none"
+                    stroke={stroke}
+                    strokeWidth={strokeWidth}
+                    strokeLinecap="round"
+                    filter={filter}
+                    opacity={opacity * seg.alpha}
+                    pathLength={1}
+                    strokeDasharray={seg.dash}
+                    animate={{ strokeDashoffset: [from, to] }}
+                    transition={travelLoop}
+                  />
+                )
+              })
             return (
               <g key={`arc-${i}`}>
                 {/* Clean thin rail — no blur — so the route is readable */}
@@ -196,63 +235,17 @@ function JoinUsSection({ className }: JoinUsSectionProps) {
                   strokeLinecap="round"
                 />
 
-                {/* Beam glow stack — same technique as the support SVG:
-                    multiple blurred layers of the same shape with increasing
-                    stdDeviation + decreasing opacity build the aura. */}
+                {/* Beam glow stack — each layer rendered once per comet
+                    segment so the whole stack tapers from bright sharp head
+                    to fading tail. */}
                 {/* Wide ambient halo */}
-                <motion.path
-                  d={d}
-                  fill="none"
-                  stroke="#5B8AF7"
-                  strokeWidth={3}
-                  strokeLinecap="round"
-                  filter="url(#beam-halo)"
-                  opacity={0.55}
-                  pathLength={1}
-                  strokeDasharray={dash}
-                  animate={{ strokeDashoffset: [offsetFrom, offsetTo] }}
-                  transition={travelLoop}
-                />
+                {renderLayer("#5B8AF7", 3, "url(#beam-halo)", 0.55)}
                 {/* Mid bloom */}
-                <motion.path
-                  d={d}
-                  fill="none"
-                  stroke="#5B8AF7"
-                  strokeWidth={1.4}
-                  strokeLinecap="round"
-                  filter="url(#beam-mid)"
-                  opacity={0.9}
-                  pathLength={1}
-                  strokeDasharray={dash}
-                  animate={{ strokeDashoffset: [offsetFrom, offsetTo] }}
-                  transition={travelLoop}
-                />
+                {renderLayer("#5B8AF7", 1.4, "url(#beam-mid)", 0.9)}
                 {/* Tight white bloom */}
-                <motion.path
-                  d={d}
-                  fill="none"
-                  stroke="#ffffff"
-                  strokeWidth={0.55}
-                  strokeLinecap="round"
-                  filter="url(#beam-tight)"
-                  opacity={1}
-                  pathLength={1}
-                  strokeDasharray={dash}
-                  animate={{ strokeDashoffset: [offsetFrom, offsetTo] }}
-                  transition={travelLoop}
-                />
+                {renderLayer("#ffffff", 0.55, "url(#beam-tight)", 1)}
                 {/* Sharp white core, no filter — the visible beam itself */}
-                <motion.path
-                  d={d}
-                  fill="none"
-                  stroke="#ffffff"
-                  strokeWidth={0.22}
-                  strokeLinecap="round"
-                  pathLength={1}
-                  strokeDasharray={dash}
-                  animate={{ strokeDashoffset: [offsetFrom, offsetTo] }}
-                  transition={travelLoop}
-                />
+                {renderLayer("#ffffff", 0.22, undefined, 1)}
               </g>
             )
           })}
