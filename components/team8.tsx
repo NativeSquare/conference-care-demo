@@ -1,4 +1,7 @@
-import { ArrowRight, Quote } from "lucide-react"
+"use client"
+
+import { motion } from "motion/react"
+import { ArrowRight } from "lucide-react"
 import Link from "next/link"
 
 import { Button } from "@/components/ui/button"
@@ -10,6 +13,7 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel"
 import { Separator } from "@/components/ui/separator"
+import { TextReveal } from "@/components/ui/text-reveal"
 import { cn } from "@/lib/utils"
 
 const members = [
@@ -42,46 +46,70 @@ interface Team8Props {
 
 const Team8 = ({ className }: Team8Props) => {
   return (
-    <section className={cn("overflow-hidden py-32", className)}>
-      <div className="container">
-        {/* Co-founders quote */}
-        <div className="mx-auto mb-20 max-w-3xl text-center">
-          <Quote className="mx-auto mb-6 size-10 text-primary/30" />
-          <blockquote className="text-2xl font-medium leading-relaxed tracking-tight text-foreground md:text-3xl">
-            We saw firsthand how much time, effort, and opportunity is lost when
-            healthcare providers can&apos;t collaborate easily. Our goal is
-            simple: make communication and collaboration between disciplines
-            effortless, so patients get the coordinated treatment they deserve.
-          </blockquote>
-          <div className="mt-8 flex items-center justify-center gap-8">
-            <div className="text-center">
-              <p className="font-semibold text-foreground">
-                Dr Daniel Nguyen
-              </p>
-              <p className="text-sm text-muted-foreground">GP, Co-Founder</p>
-              {/* Signature placeholder */}
-              <div className="mt-2 h-8 w-24 rounded bg-muted/50" />
-            </div>
-            <Separator orientation="vertical" className="h-12" />
-            <div className="text-center">
-              <p className="font-semibold text-foreground">Trent Raykos</p>
-              <p className="text-sm text-muted-foreground">
-                Physiotherapist, Co-Founder
-              </p>
-              {/* Signature placeholder */}
-              <div className="mt-2 h-8 w-24 rounded bg-muted/50" />
-            </div>
-          </div>
+    <section className={cn(className)}>
+      {/* Co-founders quote — scroll-revealed, matches hero DA */}
+      <div className="relative bg-[linear-gradient(180deg,#f7f7f7_0%,#EDEDED_8%,#E5E5E5_30%,rgba(253,253,253,0.4)_92%)]">
+        {/* Blob isolated in its own overflow-hidden layer so sticky still works on siblings */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="absolute left-1/2 top-[10%] h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-white opacity-60 blur-3xl" />
         </div>
 
-        {/* Second distinctive quote */}
-        <div className="mx-auto mb-20 max-w-2xl border-l-4 border-primary py-2 pl-6">
-          <p className="text-lg italic text-muted-foreground">
-            &ldquo;We&apos;re not a tech company that decided to enter
-            healthcare. We&apos;re healthcare professionals who decided to build
-            better tech.&rdquo;
-          </p>
+        <div className="relative">
+          {/* Eyebrow label */}
+          <div className="container pt-24">
+            <div className="mx-auto flex w-fit items-center gap-x-2 rounded-full border border-gray-200 bg-white px-4 py-2 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+              <span className="size-1.5 rounded-full bg-[#3A62E0]" />
+              <span className="text-sm font-medium tracking-tight text-gray-700">
+                From the founders
+              </span>
+            </div>
+          </div>
+
+          {/* Scroll-revealed quote */}
+          <TextReveal>
+            We saw firsthand how much time, effort, and opportunity is lost when healthcare providers can&apos;t collaborate easily. Our goal is simple: make communication and collaboration between disciplines effortless, so patients get the coordinated treatment they deserve.
+          </TextReveal>
+
+          {/* Attribution */}
+          <div className="container pb-24">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.6 }}
+              className="mx-auto flex max-w-3xl items-center justify-center gap-8"
+            >
+              <div className="text-center">
+                <p className="font-semibold text-foreground">Dr Daniel Nguyen</p>
+                <p className="text-sm text-muted-foreground">GP, Co-Founder</p>
+                <div className="mx-auto mt-2 h-8 w-24 rounded bg-white/70 shadow-[inset_0_1px_2px_rgba(0,0,0,0.04)]" />
+              </div>
+              <Separator orientation="vertical" className="h-12" />
+              <div className="text-center">
+                <p className="font-semibold text-foreground">Trent Raykos</p>
+                <p className="text-sm text-muted-foreground">Physiotherapist, Co-Founder</p>
+                <div className="mx-auto mt-2 h-8 w-24 rounded bg-white/70 shadow-[inset_0_1px_2px_rgba(0,0,0,0.04)]" />
+              </div>
+            </motion.div>
+
+            {/* Second distinctive quote — animated on view */}
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.7, delay: 0.1 }}
+              className="relative mx-auto mt-20 max-w-2xl rounded-xl border border-gray-200 bg-white/70 p-8 backdrop-blur-sm shadow-[0_4px_20px_rgba(48,106,162,0.06)]"
+            >
+              <span aria-hidden className="absolute -top-4 left-6 font-serif text-7xl leading-none text-[#3A62E0]/30">&ldquo;</span>
+              <p className="text-lg italic leading-relaxed text-gray-700">
+                We&apos;re not a tech company that decided to enter healthcare. We&apos;re healthcare professionals who decided to build better tech.
+              </p>
+            </motion.div>
+          </div>
         </div>
+      </div>
+
+      <div className="container py-32">
 
         {/* Vision & Commitment */}
         <div className="mx-auto mb-20 grid max-w-4xl gap-8 md:grid-cols-2">
