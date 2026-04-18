@@ -108,18 +108,6 @@ export function IntegrationsGrid({
           className="relative mx-auto flex max-w-[800px] flex-col items-center gap-0"
           style={{ minHeight: "420px" }}
         >
-          {/* Soft blue atmosphere so the white comet cores read against
-              an otherwise near-white section. Sits below the beams (z=0)
-              and fades quickly to transparent at the PMS nodes so the
-              neumorphic tiles stay on their clean white backdrop. */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 z-0"
-            style={{
-              background:
-                "radial-gradient(ellipse 55% 45% at 50% 72%, rgba(180,203,247,0.32) 0%, rgba(180,203,247,0.12) 45%, transparent 72%)",
-            }}
-          />
           {/* PMS nodes row */}
           <div className="relative z-10 flex w-full items-start justify-between px-4">
             {PMS_LABELS.map((label, i) => (
@@ -155,23 +143,16 @@ export function IntegrationsGrid({
             </div>
           </div>
 
-          {/* AnimatedBeams — mirror the CTA arcs: white-dominant comet on
-              a gentle rainbow-up curve. Perpendicular curvature bows each
-              beam up above its straight line, so the 5 streams converge
-              into center like the Australia-map arcs do. Values are
-              symmetric around the middle node (i=2). */}
-          {pmsRefs.map((ref, i) => {
-            const CURVATURES = [-70, -35, 0, 35, 70]
-            return (
-              <AnimatedBeam
-                key={`beam-${i}`}
-                containerRef={containerRef}
-                fromRef={ref}
-                toRef={centerRef}
-                curvature={CURVATURES[i]}
-              />
-            )
-          })}
+          {/* AnimatedBeams — cubic Bézier waterfall (original path), with
+              white-dominant comet + ripple synced to beam arrival */}
+          {pmsRefs.map((ref, i) => (
+            <AnimatedBeam
+              key={`beam-${i}`}
+              containerRef={containerRef}
+              fromRef={ref}
+              toRef={centerRef}
+            />
+          ))}
         </div>
       </div>
     </section>

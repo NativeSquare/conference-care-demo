@@ -10,9 +10,6 @@ export interface AnimatedBeamProps {
   containerRef: RefObject<HTMLElement | null>
   fromRef: RefObject<HTMLElement | null>
   toRef: RefObject<HTMLElement | null>
-  /** Perpendicular offset (in px) applied to the quadratic control point —
-      positive/negative flips which side the beam bows toward. */
-  curvature?: number
   reverse?: boolean
   pathColor?: string
   pathWidth?: number
@@ -40,13 +37,12 @@ export const AnimatedBeam: React.FC<AnimatedBeamProps> = ({
   containerRef,
   fromRef,
   toRef,
-  curvature = 0,
   reverse = false,
   duration = 3.4,
   delay = 0,
   pathColor = "#4B7CF6",
-  pathWidth = 2.2,
-  pathOpacity = 0.2,
+  pathWidth = 2,
+  pathOpacity = 0.22,
   gradientStartColor = "#A9C3FF",
   gradientStopColor = "#D8E3FB",
   repeat = Infinity,
@@ -78,18 +74,13 @@ export const AnimatedBeam: React.FC<AnimatedBeamProps> = ({
         const ey =
           rectB.top - containerRect.top + rectB.height / 2 + endYOffset
 
-        /* Perpendicular offset from midpoint — creates a natural bow
-           regardless of endpoint orientation. Sign picks the bow side. */
-        const dx = ex - sx
-        const dy = ey - sy
-        const len = Math.sqrt(dx * dx + dy * dy) || 1
-        const nx = -dy / len
-        const ny = dx / len
-        const mx = (sx + ex) / 2 + nx * curvature
-        const my = (sy + ey) / 2 + ny * curvature
-
+        /* Cubic Bézier "waterfall" — both control points sit on the
+           horizontal midline between start and end, directly below start
+           and above end respectively. Creates a vertical-first flow that
+           curves into the destination. */
+        const cpY = (sy + ey) / 2
         setPathInfo({
-          d: `M ${sx},${sy} Q ${mx},${my} ${ex},${ey}`,
+          d: `M ${sx},${sy} C ${sx},${cpY} ${ex},${cpY} ${ex},${ey}`,
           w,
           h,
         })
@@ -108,7 +99,6 @@ export const AnimatedBeam: React.FC<AnimatedBeamProps> = ({
     containerRef,
     fromRef,
     toRef,
-    curvature,
     startXOffset,
     startYOffset,
     endXOffset,
@@ -116,18 +106,14 @@ export const AnimatedBeam: React.FC<AnimatedBeamProps> = ({
   ])
 
   const tightId = `beam-tight-${id}`
-  const midId = `beam-mid-${id}`
   const haloId = `beam-halo-${id}`
 
-  /* ── Comet travel — mirrors join-us CTA arcs ──
-     Head leads, tail trails. Single arrival per cycle (baseFrom=1.6 to
-     baseTo=-0.6 means offset crosses the "head at end" position once). */
+  /* ── Comet travel — single segment ──
+     One bright head per layer. 5 beams × 1 segment × 3 layers = 15 paths.
+     Single arrival per cycle thanks to baseFrom=1.6, baseTo=-0.6. */
   const cycle = 2
   const segments = [
     { dash: `0.04 ${cycle - 0.04}`, shift: 0, alpha: 1 }, // bright head
-    { dash: `0.1 ${cycle - 0.1}`, shift: 0.05, alpha: 0.8 }, // mid trail
-    { dash: `0.22 ${cycle - 0.22}`, shift: 0.17, alpha: 0.5 }, // long faint tail
-    { dash: `0.38 ${cycle - 0.38}`, shift: 0.38, alpha: 0.25 }, // far wisp
   ]
   const baseFrom = reverse ? -0.6 : 1.6
   const baseTo = reverse ? 1.6 : -0.6
@@ -175,12 +161,8 @@ export const AnimatedBeam: React.FC<AnimatedBeamProps> = ({
     </>
   )
 
-  /* Blur radii tuned for pixel-space rendering. White dominates the
-     stack — the blue halo is just a whisper of ambient tint so the beam
-     never reads as "blue", only as a white streak with warmth. */
-  const haloBlur = pathWidth * 7
-  const midBlur = pathWidth * 3
-  const tightBlur = pathWidth * 1.2
+  const haloBlur = pathWidth * 6
+  const tightBlur = pathWidth * 1.5
 
   return (
     <svg
@@ -206,16 +188,6 @@ export const AnimatedBeam: React.FC<AnimatedBeamProps> = ({
           <feGaussianBlur stdDeviation={tightBlur} />
         </filter>
         <filter
-          id={midId}
-          x="0"
-          y="0"
-          width={pathInfo.w || 1}
-          height={pathInfo.h || 1}
-          filterUnits="userSpaceOnUse"
-        >
-          <feGaussianBlur stdDeviation={midBlur} />
-        </filter>
-        <filter
           id={haloId}
           x="0"
           y="0"
@@ -227,8 +199,7 @@ export const AnimatedBeam: React.FC<AnimatedBeamProps> = ({
         </filter>
       </defs>
 
-      {/* Static rail — thin blue hint so the route reads even when no
-          comet is passing. Matches the 0.22-opacity rail in join-us. */}
+      {/* Static rail — faint route hint, visible between passes */}
       <path
         d={pathInfo.d}
         stroke={pathColor}
@@ -237,36 +208,21 @@ export const AnimatedBeam: React.FC<AnimatedBeamProps> = ({
         strokeLinecap="round"
       />
 
-      {/* Outer ambient — just enough blue tint on the far edges so the
-          comet has a touch of warmth against a light backdrop. */}
-      <BeamLayer
-        strokeWidth={pathWidth * 8}
-        filterId={haloId}
-        opacity={0.18}
-        stroke={gradientStopColor}
-      />
-      {/* Wider white halo — big soft bloom that reads as "glow" */}
+      {/* Outer white halo — wide soft bloom, the "ellipse with blur" */}
       <BeamLayer
         strokeWidth={pathWidth * 5}
         filterId={haloId}
-        opacity={0.7}
+        opacity={0.8}
         stroke="#ffffff"
       />
-      {/* Mid white bloom — the "ellipse" shape around the core */}
+      {/* Tight white bloom — near-core halo */}
       <BeamLayer
-        strokeWidth={pathWidth * 3}
-        filterId={midId}
-        opacity={1}
-        stroke="#ffffff"
-      />
-      {/* Tight white bloom — near-core halo, near-sharp */}
-      <BeamLayer
-        strokeWidth={pathWidth * 1.8}
+        strokeWidth={pathWidth * 2}
         filterId={tightId}
         opacity={1}
         stroke="#ffffff"
       />
-      {/* Sharp white core — the visible beam itself */}
+      {/* Sharp white core — the beam itself */}
       <BeamLayer strokeWidth={pathWidth} stroke="#ffffff" />
     </svg>
   )
