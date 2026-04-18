@@ -63,12 +63,9 @@ const Team8 = ({ className }: Team8Props) => {
         <div className="relative">
           {/* Eyebrow label */}
           <div className="container pt-24">
-            <div className="mx-auto flex w-fit items-center gap-x-2 rounded-full border border-[#e4eaf5] bg-white px-4 py-2 shadow-[0_1px_2px_rgba(58,98,224,0.06)]">
-              <span className="size-1.5 rounded-full bg-[#3A62E0]" />
-              <span className="text-sm font-medium tracking-tight text-gray-700">
-                From the founders
-              </span>
-            </div>
+            <span className="block text-center text-[18px] font-medium leading-none tracking-tighter text-[#4B7CF6] md:text-[16px] sm:text-[14px]">
+              From the founders
+            </span>
           </div>
 
           {/* Scroll-revealed quote */}

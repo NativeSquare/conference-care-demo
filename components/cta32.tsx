@@ -62,7 +62,7 @@ const Cta32 = ({
       )}
     >
       <div className="container grid grid-cols-12 gap-x-8">
-        <header className="col-span-10 col-start-2 text-left lg:col-span-10 sm:col-span-full sm:mx-auto sm:max-w-md">
+        <header className="col-span-full mx-auto max-w-md text-left md:mx-0 md:max-w-none">
           <span className="block text-[18px] font-medium leading-none tracking-tighter text-[#4B7CF6] md:text-[16px] sm:text-[14px]">
             {eyebrow}
           </span>
@@ -74,7 +74,7 @@ const Cta32 = ({
           </p>
         </header>
 
-        <ul className="col-span-10 col-start-2 mt-16 divide-y divide-[#e4eaf5] sm:col-span-full sm:mx-auto sm:max-w-md md:col-span-full md:col-start-1 md:mx-0 md:max-w-none md:mt-14">
+        <ul className="col-span-full mx-auto mt-14 max-w-md divide-y divide-[#e4eaf5] md:mx-0 md:max-w-none lg:mt-16">
           {commitments.map((commitment) => (
             <li
               key={commitment.title}
@@ -95,7 +95,7 @@ const Cta32 = ({
           ))}
         </ul>
 
-        <div className="col-span-10 col-start-2 mt-12 flex flex-row flex-wrap items-center gap-3 sm:col-span-full sm:mx-auto sm:max-w-md md:col-span-full md:col-start-1 md:mx-0 md:max-w-none">
+        <div className="col-span-full mx-auto mt-12 flex max-w-md flex-row flex-wrap items-center gap-3 md:mx-0 md:max-w-none">
           <Button asChild>
             <Link href="/contact">Join Us</Link>
           </Button>

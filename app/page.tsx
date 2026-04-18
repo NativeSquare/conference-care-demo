@@ -4,7 +4,6 @@ import { About28 } from "@/components/about28"
 import { ClinicalSupportTeam } from "@/components/clinical-support-team"
 import { Compare8 } from "@/components/compare8"
 import { ComplianceSection } from "@/components/compliance-section"
-import { Cta17 } from "@/components/cta17"
 import { Cta32 } from "@/components/cta32"
 import { Faq7 } from "@/components/faq7"
 import { Hero195 } from "@/components/hero195"
@@ -75,9 +74,8 @@ export default function Page() {
       <Testimonial28 />
       <ResearchProjects />
       <Cta32 />
-      <JoinUsSection />
       <Faq7 />
-      <Cta17 />
+      <JoinUsSection />
     </main>
   )
 }

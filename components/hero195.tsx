@@ -7,7 +7,7 @@ import { CLIENT_LOGOS } from "@/lib/data/client-logos";
 export function Hero195() {
   return (
     <section
-      className="hero relative z-10 flex flex-col items-center overflow-hidden bg-[linear-gradient(183deg,#DBDBDB_-2.15%,#E5E5E5_29.37%,rgba(253,253,253,0.40)_86.85%)] bg-[length:100%_915px] bg-no-repeat pt-[98px] sm:pt-[129px] md:pt-36 lg:pt-[152px]"
+      className="hero relative z-10 flex flex-col items-center overflow-hidden bg-[linear-gradient(183deg,#DBDBDB_-2.15%,#E5E5E5_29.37%,rgba(253,253,253,0.40)_86.85%)] bg-[length:100%_915px] bg-no-repeat pt-20 sm:pt-28 md:pt-32 lg:pt-[136px]"
     >
       {/* Background image — direct child of section */}
       {/* eslint-disable-next-line @next/next/no-img-element */}

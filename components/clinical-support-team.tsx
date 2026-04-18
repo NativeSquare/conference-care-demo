@@ -65,19 +65,18 @@ export function ClinicalSupportTeam({
         className
       )}
     >
-      <div className="container relative mx-auto max-w-7xl px-5">
+      <div className="container relative">
         {/* Two-column layout: text left, illustration right */}
         <div className="relative flex items-center gap-12 lg:gap-8 md:flex-col md:gap-10">
           {/* Left column — text content, ~50% width */}
           <div className="relative z-10 w-1/2 max-w-[540px] shrink-0 md:w-full md:max-w-none">
-            {/* Pulsing badge */}
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-white px-3 py-1 text-xs font-semibold tracking-tighter text-[#131722]">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-green-500" />
-              Available 24/7
+            {/* Section eyebrow */}
+            <span className="block text-[18px] font-medium leading-none tracking-tighter text-[#4B7CF6] md:text-[16px] sm:text-[14px]">
+              Support
             </span>
 
             {/* Heading */}
-            <h2 className="mt-6 text-[44px] font-medium leading-[1.08] tracking-tighter text-[#131722] lg:text-[36px] md:text-[32px] sm:text-[28px]">
+            <h2 className="mt-2.5 text-[44px] font-medium leading-[1.08] tracking-tighter text-[#131722] lg:text-[36px] md:mt-3 md:text-[32px] sm:mt-1.5 sm:text-[28px]">
               Clinically-Trained Support Team
             </h2>
 
