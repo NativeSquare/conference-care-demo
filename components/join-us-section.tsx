@@ -160,78 +160,70 @@ function JoinUsSection({ className }: JoinUsSectionProps) {
 
           {ARCS.map((arc, i) => {
             const d = arcPath(arc.start, arc.end)
-            /* Comet-style traveling beam: short visible dash runs along the path on loop */
-            const cycle = 3.6
-            const delay = i * 0.55
-            const sharedLoop = {
+            const cycle = 3.4
+            const delay = i * 0.5
+            const travelLoop = {
               duration: cycle,
               repeat: Infinity,
               ease: "easeInOut" as const,
               delay,
+              repeatDelay: 0.6,
             }
             return (
               <g key={`arc-${i}`}>
-                {/* Static faint rail so the route is always readable */}
+                {/* Permanent blue glow arc — outer halo */}
                 <path
                   d={d}
                   fill="none"
-                  stroke="#3A62E0"
-                  strokeOpacity={0.2}
-                  strokeWidth={0.1}
-                  strokeLinecap="round"
-                />
-                {/* Outer blue halo — wide + heavy blur */}
-                <motion.path
-                  d={d}
-                  fill="none"
                   stroke="url(#beam-blue)"
-                  strokeWidth={1.4}
+                  strokeWidth={1.3}
                   strokeLinecap="round"
                   filter="url(#beam-halo)"
-                  opacity={0.6}
-                  pathLength={1}
-                  strokeDasharray="0.35 1"
-                  animate={{ strokeDashoffset: [1.35, -0.35] }}
-                  transition={sharedLoop}
+                  opacity={0.5}
                 />
-                {/* Mid blue bloom */}
-                <motion.path
+                {/* Permanent blue glow arc — mid bloom */}
+                <path
                   d={d}
                   fill="none"
                   stroke="url(#beam-blue)"
-                  strokeWidth={0.7}
-                  strokeLinecap="round"
-                  filter="url(#beam-bloom)"
-                  pathLength={1}
-                  strokeDasharray="0.35 1"
-                  animate={{ strokeDashoffset: [1.35, -0.35] }}
-                  transition={sharedLoop}
-                />
-                {/* White glow */}
-                <motion.path
-                  d={d}
-                  fill="none"
-                  stroke="url(#beam-white)"
-                  strokeWidth={0.32}
+                  strokeWidth={0.55}
                   strokeLinecap="round"
                   filter="url(#beam-bloom)"
                   opacity={0.9}
-                  pathLength={1}
-                  strokeDasharray="0.35 1"
-                  animate={{ strokeDashoffset: [1.35, -0.35] }}
-                  transition={sharedLoop}
                 />
-                {/* Sharp white core */}
+                {/* Permanent thin core so the route is clean */}
+                <path
+                  d={d}
+                  fill="none"
+                  stroke="url(#beam-blue)"
+                  strokeWidth={0.13}
+                  strokeLinecap="round"
+                  opacity={0.85}
+                />
+                {/* Traveling bright pulse — white core runs along the arc */}
                 <motion.path
                   d={d}
                   fill="none"
                   stroke="url(#beam-white)"
-                  strokeWidth={0.14}
+                  strokeWidth={0.4}
+                  strokeLinecap="round"
+                  filter="url(#beam-bloom)"
+                  pathLength={1}
+                  strokeDasharray="0.18 1"
+                  animate={{ strokeDashoffset: [1.18, -0.18] }}
+                  transition={travelLoop}
+                />
+                {/* Sharp traveling highlight */}
+                <motion.path
+                  d={d}
+                  fill="none"
+                  stroke="url(#beam-white)"
+                  strokeWidth={0.16}
                   strokeLinecap="round"
                   pathLength={1}
-                  strokeDasharray="0.35 1"
-                  animate={{ strokeDashoffset: [1.35, -0.35] }}
-                  transition={sharedLoop}
+                  strokeDasharray="0.18 1"
+                  animate={{ strokeDashoffset: [1.18, -0.18] }}
+                  transition={travelLoop}
                 />
               </g>
             )
