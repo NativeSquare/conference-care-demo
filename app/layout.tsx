@@ -5,6 +5,7 @@ import "./globals.css"
 import { Footer15 } from "@/components/footer15"
 import { Navbar33 } from "@/components/navbar33"
 import { ThemeProvider } from "@/components/theme-provider"
+import { TopBar } from "@/components/top-bar"
 import { cn } from "@/lib/utils"
 
 export const metadata: Metadata = {
@@ -50,8 +51,11 @@ export default function RootLayout({
     >
       <body>
         <ThemeProvider>
-          <Navbar33 />
-          {children}
+          <TopBar />
+          <div className="relative">
+            <Navbar33 />
+            {children}
+          </div>
           <Footer15 />
         </ThemeProvider>
       </body>

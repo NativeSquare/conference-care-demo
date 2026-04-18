@@ -125,8 +125,8 @@ export function Navbar33() {
   }, []);
 
   return (
-    <header className="fixed top-0 right-0 left-0 z-50 flex items-center py-3 lg:py-[9px]">
-      <div className="relative z-20 mx-auto flex w-full max-w-7xl items-center justify-between px-5 md:px-8 lg:justify-start">
+    <header className="absolute top-0 right-0 left-0 z-50 flex items-center py-3 lg:py-[9px]">
+      <div className="relative z-20 mx-auto flex w-full max-w-7xl items-center justify-between px-5 md:px-8">
         {/* Logo */}
         <a
           className="mr-5 inline-flex shrink-0 items-center gap-2 rounded lg:mr-7"
@@ -144,8 +144,8 @@ export function Navbar33() {
           </span>
         </a>
 
-        {/* Nav links */}
-        <nav className="relative hidden lg:flex">
+        {/* Nav links — absolutely centered within the navbar */}
+        <nav className="absolute left-1/2 -translate-x-1/2 hidden lg:flex">
           <ul className="flex items-center">
             <li>
               <a
@@ -177,7 +177,7 @@ export function Navbar33() {
         </nav>
 
         {/* Right side buttons */}
-        <div className="hidden grow items-center justify-end gap-x-3.5 lg:flex">
+        <div className="hidden items-center gap-x-3.5 lg:flex">
           <a
             className="relative inline-flex h-8 w-fit items-center justify-center whitespace-nowrap rounded-[6px] px-4.5 text-[0.8125rem] font-medium tracking-tight text-white transition-colors"
             style={{

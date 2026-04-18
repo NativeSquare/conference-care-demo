@@ -7,16 +7,13 @@ import { ComplianceSection } from "@/components/compliance-section"
 import { Cta17 } from "@/components/cta17"
 import { Cta32 } from "@/components/cta32"
 import { Faq7 } from "@/components/faq7"
-import { Feature97 } from "@/components/feature97"
-import { FreeBanner } from "@/components/free-banner"
 import { Hero195 } from "@/components/hero195"
 import { Incentives6 } from "@/components/incentives6"
 import { IntegrationsGrid } from "@/components/integrations-grid"
 
 import { JoinUsSection } from "@/components/join-us-section"
-import { Logos2 } from "@/components/logos2"
 import { Logos11 } from "@/components/logos11"
-import { MapSection } from "@/components/map-section"
+import { ResearchProjects } from "@/components/research-projects"
 import { Stats12 } from "@/components/stats12"
 import { Team8 } from "@/components/team8"
 import { Testimonial28 } from "@/components/testimonial28"
@@ -59,7 +56,6 @@ export default function Page() {
   return (
     <main>
       <Hero195 />
-      <Logos11 />
       <Incentives6 />
       <About28 />
       <Stats12 />
@@ -77,12 +73,9 @@ export default function Page() {
       />
       <Team8 />
       <Testimonial28 />
-      <Feature97 />
-      <Logos2 />
+      <ResearchProjects />
       <Cta32 />
-      <MapSection />
       <JoinUsSection />
-      <FreeBanner />
       <Faq7 />
       <Cta17 />
     </main>

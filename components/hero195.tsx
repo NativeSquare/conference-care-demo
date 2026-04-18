@@ -7,7 +7,7 @@ import { CLIENT_LOGOS } from "@/lib/data/client-logos";
 export function Hero195() {
   return (
     <section
-      className="hero relative z-10 flex flex-col items-center overflow-hidden bg-[linear-gradient(183deg,#DBDBDB_-2.15%,#E5E5E5_29.37%,rgba(253,253,253,0.40)_86.85%)] bg-[length:100%_915px] bg-no-repeat pt-[152px] lg:pt-36 md:pt-[129px] sm:pt-[98px]"
+      className="hero relative z-10 flex flex-col items-center overflow-hidden bg-[linear-gradient(183deg,#DBDBDB_-2.15%,#E5E5E5_29.37%,rgba(253,253,253,0.40)_86.85%)] bg-[length:100%_915px] bg-no-repeat pt-[98px] sm:pt-[129px] md:pt-36 lg:pt-[152px]"
     >
       {/* Background image — direct child of section */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -39,7 +39,12 @@ export function Hero195() {
         >
           <span>Case Conferencing That</span>
           <br />
-          <span>Connects Every Clinician</span>
+          <span>
+            Connects{" "}
+            <span className="bg-[radial-gradient(84.32%_100%_at_49.77%_0%,#5B8AF7_46.14%,#3A62E0_100%)] bg-clip-text text-transparent">
+              Every Clinician
+            </span>
+          </span>
         </motion.h1>
 
         {/* Description */}
