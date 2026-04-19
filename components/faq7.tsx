@@ -1,10 +1,17 @@
 "use client"
 
+import Link from "next/link"
 import { Accordion as AccordionPrimitive } from "radix-ui"
 
+import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 const faqs = [
+  {
+    question: "What is a case conference?",
+    answer:
+      "A case conference is a Medicare-rebated consultation where a GP and at least two other health professionals (specialists or allied health) coordinate care for a patient with complex needs — agreeing on a shared plan and next steps.",
+  },
   {
     question: "Is Conference.care free to use?",
     answer:
@@ -73,36 +80,47 @@ function FaqCard({ question, answer, value }: { question: string; answer: string
 }
 
 const Faq7 = ({ className }: Faq7Props) => {
-  const half = Math.ceil(faqs.length / 2)
-  const left = faqs.slice(0, half)
-  const right = faqs.slice(half)
-
   return (
-    <section className={cn("py-24 md:py-20 sm:py-16", className)}>
-      <div className="container">
-        {/* Eyebrow + title */}
-        <span className="block text-center text-lg font-medium leading-none tracking-tight text-[#3A62E0] md:text-base sm:text-sm">
-          FAQ
-        </span>
-        <h2 className="mx-auto mt-3 max-w-3xl text-center text-[44px] font-medium leading-[1.05] tracking-tighter text-foreground lg:text-[40px] md:mt-2 md:text-[32px] sm:mt-1.5 sm:text-[28px]">
-          Frequently Asked Questions
-        </h2>
+    <section
+      className={cn(
+        "pb-24 pt-40 md:pb-20 md:pt-32 sm:pb-16 sm:pt-24",
+        className,
+      )}
+    >
+      <div className="container mx-auto max-w-7xl">
+        <div className="grid gap-12 md:grid-cols-2 md:gap-10 lg:gap-16">
+          {/* Left column — eyebrow, title, supporting copy, CTA */}
+          <div className="flex flex-col gap-6 md:sticky md:top-24 md:self-start">
+            <span className="text-lg font-medium leading-none tracking-tight text-[#3A62E0] md:text-base sm:text-sm">
+              FAQ
+            </span>
+            <h2 className="text-[44px] font-medium leading-[1.05] tracking-tighter text-foreground lg:text-[40px] md:text-[32px] sm:text-[28px]">
+              Frequently Asked Questions
+            </h2>
+            <p className="max-w-md text-[17px] leading-relaxed tracking-tight text-muted-foreground sm:text-base">
+              Still have questions? Our team is happy to help with anything
+              Medicare, scheduling, or onboarding.
+            </p>
+            <Button size="lg" asChild className="w-fit">
+              <Link href="/contact">Contact us</Link>
+            </Button>
+          </div>
 
-        <AccordionPrimitive.Root
-          type="multiple"
-          className="mx-auto mt-14 grid max-w-6xl grid-cols-1 gap-5 md:mt-10 md:grid-cols-2 md:gap-4 sm:mt-8 sm:gap-2.5"
-        >
-          <div className="flex flex-col gap-5 md:gap-4 sm:gap-2.5">
-            {left.map((faq, i) => (
-              <FaqCard key={`l-${i}`} value={`l-${i}`} question={faq.question} answer={faq.answer} />
+          {/* Right column — accordion */}
+          <AccordionPrimitive.Root
+            type="multiple"
+            className="flex flex-col gap-4 sm:gap-2.5"
+          >
+            {faqs.map((faq, i) => (
+              <FaqCard
+                key={i}
+                value={String(i)}
+                question={faq.question}
+                answer={faq.answer}
+              />
             ))}
-          </div>
-          <div className="flex flex-col gap-5 md:gap-4 sm:gap-2.5">
-            {right.map((faq, i) => (
-              <FaqCard key={`r-${i}`} value={`r-${i}`} question={faq.question} answer={faq.answer} />
-            ))}
-          </div>
-        </AccordionPrimitive.Root>
+          </AccordionPrimitive.Root>
+        </div>
       </div>
     </section>
   )

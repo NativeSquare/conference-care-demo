@@ -106,23 +106,29 @@ function JoinUsSection({ className }: JoinUsSectionProps) {
   }, [])
 
   return (
-    <section className={cn("relative overflow-hidden py-28 md:py-32", className)}>
-      {/* Map + arcs layer — Australia only, edge-faded */}
+    <section className={cn("relative py-28 sm:py-32 md:py-44 lg:py-64 xl:py-72", className)}>
+      {/* Map + arcs layer — Australia only, edge-faded.
+          Mask-image only on the DOTS layer (so the dot pattern still
+          fades at the edges); the ARCS svg sits in a sibling container
+          without mask and with overflow-visible so the beam blur can
+          extend past the map's bounding box without being clipped. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[620px] w-[680px] -translate-x-1/2 -translate-y-1/2 [mask-image:radial-gradient(ellipse_70%_65%_at_50%_50%,black_45%,transparent_95%)] md:h-[520px] md:w-[580px] sm:h-[400px] sm:w-[400px]"
+        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[620px] w-[680px] -translate-x-1/2 -translate-y-1/2 md:h-[520px] md:w-[580px] sm:h-[400px] sm:w-[400px]"
       >
-        {/* Dotted Australia map */}
+        {/* Dotted Australia map — masked to fade at the edges */}
         <div
-          className="absolute inset-0 opacity-70 [&>svg]:h-full [&>svg]:w-full"
+          className="absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_70%_65%_at_50%_50%,black_45%,transparent_95%)] [&>svg]:h-full [&>svg]:w-full"
           dangerouslySetInnerHTML={{ __html: mapSvg }}
         />
 
-        {/* Animated arcs — same viewBox so they align with the dots */}
+        {/* Animated arcs — overflow-visible so beam blur / halo can
+            render past the SVG viewBox without being clipped. */}
         <svg
           viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
           preserveAspectRatio="xMidYMid meet"
-          className="absolute inset-0 h-full w-full"
+          overflow="visible"
+          className="absolute inset-0 h-full w-full overflow-visible"
         >
           <defs>
             {/* Beam gradient: fades at ends so arcs feel like light streaks */}
@@ -173,15 +179,13 @@ function JoinUsSection({ className }: JoinUsSectionProps) {
               repeatDelay: 0.6,
             }
             /* ── Comet travel ──
-               Trimmed from 4 segments to 2 (head + one wider faded tail)
-               to halve the animated-path count — 6 arcs × 2 segments × 3
-               layers = 36 paths instead of 96. Still reads as an asymmetric
-               comet: bright sharp head leading, soft tail trailing. */
+               Single beam per path (no head+tail segments). Each path
+               still gets 3 stacked layers (halo / tight bloom / sharp
+               core), so the beam reads as volumetric light without the
+               extra animated segments that caused framedrops.
+               6 arcs × 3 layers × 1 segment = 18 animated paths. */
             const totalCycle = 2
-            const segments = [
-              { dash: `0.04 ${totalCycle - 0.04}`, shift: 0, alpha: 1 }, // bright head
-              { dash: `0.28 ${totalCycle - 0.28}`, shift: 0.22, alpha: 0.4 }, // faded tail
-            ]
+            const dash = `0.04 ${totalCycle - 0.04}`
             const baseFrom = 1.6
             const baseTo = -0.6
             const renderLayer = (
@@ -189,29 +193,21 @@ function JoinUsSection({ className }: JoinUsSectionProps) {
               strokeWidth: number,
               filter: string | undefined,
               opacity: number,
-            ) =>
-              segments.map((seg, si) => {
-                /* head leads, tail trails — subtract shift from offset so
-                   smaller-shift segments (head) arrive first */
-                const from = baseFrom - seg.shift
-                const to = baseTo - seg.shift
-                return (
-                  <motion.path
-                    key={`s-${si}`}
-                    d={d}
-                    fill="none"
-                    stroke={stroke}
-                    strokeWidth={strokeWidth}
-                    strokeLinecap="round"
-                    filter={filter}
-                    opacity={opacity * seg.alpha}
-                    pathLength={1}
-                    strokeDasharray={seg.dash}
-                    animate={{ strokeDashoffset: [from, to] }}
-                    transition={travelLoop}
-                  />
-                )
-              })
+            ) => (
+              <motion.path
+                d={d}
+                fill="none"
+                stroke={stroke}
+                strokeWidth={strokeWidth}
+                strokeLinecap="round"
+                filter={filter}
+                opacity={opacity}
+                pathLength={1}
+                strokeDasharray={dash}
+                animate={{ strokeDashoffset: [baseFrom, baseTo] }}
+                transition={travelLoop}
+              />
+            )
             return (
               <g key={`arc-${i}`}>
                 {/* Clean thin rail — no blur — so the route is readable */}
@@ -291,7 +287,7 @@ function JoinUsSection({ className }: JoinUsSectionProps) {
         className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[460px] w-[820px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(247,247,247,0.98)_0%,rgba(247,247,247,0.92)_32%,rgba(247,247,247,0.55)_55%,transparent_78%)]"
       />
 
-      <div className="container flex flex-col items-center text-center">
+      <div className="container mx-auto flex max-w-7xl flex-col items-center text-center">
         <motion.p
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}

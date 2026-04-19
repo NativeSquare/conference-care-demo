@@ -59,7 +59,7 @@ const ResearchProjects = ({
         className,
       )}
     >
-      <div className="container grid grid-cols-12 gap-x-8">
+      <div className="container mx-auto grid max-w-7xl grid-cols-12 gap-x-8">
         <div className="col-span-6 col-start-4 text-center lg:col-span-8 lg:col-start-3 md:col-span-10 md:col-start-2 sm:col-span-full">
           <span className="block text-[18px] font-medium leading-none tracking-tighter text-[#4B7CF6] md:text-[16px] sm:text-[14px]">
             {eyebrow}

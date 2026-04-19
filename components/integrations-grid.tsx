@@ -18,14 +18,108 @@ const PMS_LABELS = [
   "Helix",
   "Zedmed",
   "Pracsoft",
-]
+] as const
+
+type PmsLabel = (typeof PMS_LABELS)[number]
+
+/* ── Typographic wordmarks per PMS vendor ──
+   Each mark is rendered as dark-ink typography so all 5 nodes sit in
+   the same visual key. Not intended as exact brand replicas — replace
+   with the vendor's official SVG from their media kit for production. */
+const INK = "#131722"
+
+function PmsMark({ label }: { label: PmsLabel }) {
+  switch (label) {
+    case "BP Premier":
+      return (
+        <div className="relative z-10 flex flex-col items-center leading-none">
+          <span
+            className="text-[22px] font-black tracking-[-0.06em]"
+            style={{ color: INK }}
+          >
+            bp
+          </span>
+          <span
+            className="mt-[3px] text-[6.5px] font-bold uppercase tracking-[0.22em]"
+            style={{ color: "#5C6370" }}
+          >
+            Premier
+          </span>
+        </div>
+      )
+    case "MedicalDirector":
+      return (
+        <div className="relative z-10 flex flex-col items-center leading-[1]">
+          <span
+            className="text-[10.5px] font-bold tracking-tight"
+            style={{ color: INK }}
+          >
+            Medical
+          </span>
+          <span
+            className="text-[10.5px] font-bold tracking-tight"
+            style={{ color: INK }}
+          >
+            Director
+          </span>
+        </div>
+      )
+    case "Helix":
+      return (
+        <div className="relative z-10 flex items-center gap-[3px] leading-none">
+          {/* Tiny helix-inspired glyph: 2 interwoven dots */}
+          <svg viewBox="0 0 14 14" className="size-[11px]" aria-hidden>
+            <path
+              d="M3 2c3 2 5 4 8 10"
+              stroke={INK}
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              fill="none"
+            />
+            <path
+              d="M11 2c-3 2-5 4-8 10"
+              stroke={INK}
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              fill="none"
+              opacity="0.55"
+            />
+          </svg>
+          <span
+            className="text-[14px] font-bold tracking-tight"
+            style={{ color: INK }}
+          >
+            helix
+          </span>
+        </div>
+      )
+    case "Zedmed":
+      return (
+        <span
+          className="relative z-10 text-[13px] font-extrabold lowercase tracking-tight"
+          style={{ color: INK }}
+        >
+          zedmed
+        </span>
+      )
+    case "Pracsoft":
+      return (
+        <span
+          className="relative z-10 text-[13px] font-bold tracking-tight"
+          style={{ color: INK }}
+        >
+          Pracsoft
+        </span>
+      )
+  }
+}
 
 /* ── Neumorphic PMS circle ── */
 function PmsNode({
   label,
   nodeRef,
 }: {
-  label: string
+  label: PmsLabel
   nodeRef: React.RefObject<HTMLDivElement | null>
 }) {
   return (
@@ -56,9 +150,7 @@ function PmsNode({
             background: "radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.7) 0%, transparent 70%)",
           }}
         />
-        <span className="relative z-10 text-[13px] font-medium tracking-tight text-[#131722]">
-          {label}
-        </span>
+        <PmsMark label={label} />
       </div>
     </div>
   )

@@ -61,11 +61,11 @@ export function ClinicalSupportTeam({
       role="region"
       aria-label="Clinical support team"
       className={cn(
-        "relative overflow-hidden bg-[#f7f7f7] py-24 lg:py-20 md:py-16 sm:py-12",
+        "relative overflow-hidden bg-white py-24 lg:py-20 md:py-16 sm:py-12",
         className
       )}
     >
-      <div className="container relative">
+      <div className="container relative mx-auto max-w-7xl">
         {/* Two-column layout: text left, illustration right */}
         <div className="relative flex items-center gap-12 lg:gap-8 md:flex-col md:gap-10">
           {/* Left column — text content, ~50% width */}
@@ -181,8 +181,11 @@ export function ClinicalSupportTeam({
             </ul>
           </div>
 
-          {/* Right column — illustration, absolute positioned on desktop */}
-          <div className="pointer-events-none static w-full max-w-[400px] self-center lg:absolute lg:-right-24 lg:top-1/2 lg:w-[748px] lg:max-w-none lg:-translate-y-1/2">
+          {/* Right column — illustration, absolute positioned on desktop.
+              Width stays constant across breakpoints so the image
+              doesn't grow vertically and clip the section borders; only
+              the horizontal offset pushes further right on wider viewports. */}
+          <div className="pointer-events-none static w-full max-w-[400px] self-center lg:absolute lg:-right-24 lg:top-1/2 lg:w-[680px] lg:max-w-none lg:-translate-y-1/2 xl:-right-44 2xl:-right-72">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               alt=""

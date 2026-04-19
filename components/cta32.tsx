@@ -57,11 +57,11 @@ const Cta32 = ({
   return (
     <section
       className={cn(
-        "commitment relative mt-[185px] overflow-hidden px-[env(safe-area-inset-left)] lg:mt-[145px] md:mt-[105px] sm:mt-[95px]",
+        "commitment relative overflow-hidden bg-white px-[env(safe-area-inset-left)] pb-40 pt-[185px] lg:pb-32 lg:pt-[145px] md:pb-24 md:pt-[105px] sm:pb-20 sm:pt-[95px]",
         className,
       )}
     >
-      <div className="container grid grid-cols-12 gap-x-8">
+      <div className="container mx-auto grid max-w-7xl grid-cols-12 gap-x-8 px-4 md:px-6">
         <header className="col-span-full mx-auto max-w-md text-left md:mx-0 md:max-w-none">
           <span className="block text-[18px] font-medium leading-none tracking-tighter text-[#4B7CF6] md:text-[16px] sm:text-[14px]">
             {eyebrow}

@@ -253,7 +253,7 @@ const Compare8 = ({ className }: Compare8Props) => {
   return (
     <section className={cn("bg-white py-24", className)}>
       <div className="container mx-auto max-w-7xl">
-        {/* Header */}
+        {/* Header — commented out for now, keep for future use
         <div className="mb-12 flex flex-col items-center text-center">
           <span className="text-base font-medium leading-none tracking-tighter text-[#4B7CF6] sm:text-sm">
             Why switch
@@ -265,10 +265,13 @@ const Compare8 = ({ className }: Compare8Props) => {
             See how Conference.care compares to standard care coordination.
           </p>
         </div>
+        */}
 
         {/* Cards grid */}
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-8">
-          {/* ── Standard Practice card ────────────────── */}
+          {/* ── Standard Practice & Conference.care cards — commented out
+                 but kept here (along with challenges/solutions data above)
+                 so we can bring them back later without rebuilding. ──
           <div className="group relative overflow-hidden rounded-2xl border border-white bg-gradient-to-b from-white from-40% to-[#f8f9fa]/80 pb-36 shadow-[0px_4px_14px_0px_rgba(23,25,28,.08)] transition-shadow duration-500 ease-[cubic-bezier(0.33,1,0.68,1)] hover:shadow-[0px_8px_24px_-4px_rgba(23,25,28,.12),0px_2px_8px_0px_rgba(23,25,28,.06)] md:rounded-xl md:pb-28 sm:pb-24">
             <div className="relative z-10 p-7 md:p-6 sm:p-5">
               <h3 className="text-[24px] font-medium leading-tight tracking-tighter text-[#131722] md:text-[20px]">
@@ -288,17 +291,14 @@ const Compare8 = ({ className }: Compare8Props) => {
               </ul>
             </div>
 
-            {/* Calendar — bottom-right, offset left */}
             <div className="absolute -bottom-6 right-20 transition-transform duration-500 ease-[cubic-bezier(0.33,1,0.68,1)] group-hover:translate-x-2 group-hover:rotate-1 md:-bottom-4 md:right-14">
               <CalendarAsset className="h-[280px] w-[280px] md:h-[230px] md:w-[230px]" />
             </div>
-            {/* Phone — bottom-right, offset right */}
             <div className="absolute -bottom-2 -right-4 transition-transform duration-500 ease-[cubic-bezier(0.33,1,0.68,1)] group-hover:-translate-x-2 group-hover:-rotate-1 md:bottom-0 md:-right-2">
               <PhoneAsset className="h-[220px] w-[150px] md:h-[190px] md:w-[125px]" />
             </div>
           </div>
 
-          {/* ── Conference.care card ──────────────────── */}
           <div
             className="relative overflow-hidden rounded-2xl border border-[#3A62E0]/10 pb-52 shadow-[0px_2px_4px_-1px_rgba(59,99,224,0.12),0px_8px_20px_-4px_rgba(59,99,224,0.18),0px_24px_56px_-8px_rgba(59,99,224,0.22)] md:rounded-xl md:pb-44 sm:pb-36"
             style={{
@@ -323,7 +323,6 @@ const Compare8 = ({ className }: Compare8Props) => {
                 ))}
               </ul>
 
-              {/* CTA */}
               <div className="mt-6">
                 <Link
                   href="/signup"
@@ -334,18 +333,18 @@ const Compare8 = ({ className }: Compare8Props) => {
               </div>
             </div>
 
-            {/* Light glow effect behind illustration */}
             <div
               className="absolute -bottom-20 -right-10 h-[500px] w-[500px] mix-blend-soft-light md:-bottom-14 md:-right-6 md:h-[400px] md:w-[400px]"
               style={{
                 background: "radial-gradient(circle at center, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.15) 35%, transparent 65%)",
               }}
             />
-            {/* Network illustration — bottom-right, large, pushed out */}
             <div className="absolute -bottom-[22rem] -right-[18rem] md:-bottom-[18rem] md:-right-[14rem]">
               <NetworkIllustration className="h-[800px] w-[800px] md:h-[640px] md:w-[640px]" />
             </div>
           </div>
+          ── end of commented-out comparison cards ── */}
+
           {/* ── iPad CTA card — full width bento bottom ─── */}
           <div
             className="relative isolate overflow-hidden rounded-3xl md:rounded-[20px]"

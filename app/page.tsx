@@ -64,24 +64,25 @@ export default function Page() {
       <Stats12 />
       <GetPaidMedicare />
       <HowItWorksSteps />
-      <Compare8 />
-      <ClinicalSupportTeam
-        audienceLabel="Health practitioners"
-        members={supportMembers}
-        assistTopics={supportTopics}
-      />
-      <ComplianceSection />
+      <Cta32 />
+      {/* <Compare8 /> — only the "All GPs receive a free iPad" card remains
+          inside Compare8; commented for now, the rest was already hidden. */}
+      {/* <ComplianceSection /> */}
       <IntegrationsGrid
         heading="Integrates with BP Premier, MedicalDirector, and More"
         subtext="Our platform fully integrates with all major Australian GP practice management systems, enabling clinical information to be shared effortlessly between your PMS and your case conference team."
         logos={gpIntegrationLogos}
       />
       <Team8 />
+      <ClinicalSupportTeam
+        audienceLabel="Health practitioners"
+        members={supportMembers}
+        assistTopics={supportTopics}
+      />
       <Testimonial28 />
       <ResearchProjects />
-      <Cta32 />
-      <JoinUsSection />
       <Faq7 />
+      <JoinUsSection />
     </main>
   )
 }

@@ -682,16 +682,20 @@ function JoinCollaborateMockup() {
           boxShadow: "0 6.31cqw 21.04cqw 0 rgba(53,59,79,0.4)",
         }}
       >
-        {/* WhatsApp-style "speaking" rings — three concentric rings
-            emanating from the badge with staggered delays */}
+        {/* WhatsApp-style "speaking" rings — three concentric ring
+            outlines emanating from the badge with staggered delays */}
         {[1, 2, 3].map((n) => (
           <div
             key={n}
             className={cn(
-              "hiw-logo-ring pointer-events-none absolute left-1/2 top-1/2 rounded-full bg-white/25",
+              "hiw-logo-ring pointer-events-none absolute left-1/2 top-1/2 rounded-full border border-white/80",
               `hiw-logo-ring-${n}`,
             )}
-            style={{ width: "11.19cqw", height: "11.19cqw" }}
+            style={{
+              width: "11.19cqw",
+              height: "11.19cqw",
+              borderWidth: "0.35cqw",
+            }}
           />
         ))}
 

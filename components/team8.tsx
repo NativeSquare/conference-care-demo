@@ -62,7 +62,7 @@ const Team8 = ({ className }: Team8Props) => {
 
         <div className="relative">
           {/* Eyebrow label */}
-          <div className="container pt-24">
+          <div className="container mx-auto max-w-7xl pt-24">
             <span className="block text-center text-[18px] font-medium leading-none tracking-tighter text-[#4B7CF6] md:text-[16px] sm:text-[14px]">
               From the founders
             </span>
@@ -74,7 +74,7 @@ const Team8 = ({ className }: Team8Props) => {
           </TextReveal>
 
           {/* Attribution — staggered fade-up per founder */}
-          <div className="container pb-24">
+          <div className="container mx-auto max-w-7xl pb-24">
             <motion.div
               initial="hidden"
               whileInView="visible"
@@ -116,7 +116,9 @@ const Team8 = ({ className }: Team8Props) => {
               </motion.div>
             </motion.div>
 
-            {/* Second distinctive quote — fade-up on view */}
+            {/* Second distinctive quote + Vision & Commitments cards —
+                all commented out for now, kept in source for future reuse. */}
+            {/*
             <motion.div
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -141,7 +143,6 @@ const Team8 = ({ className }: Team8Props) => {
               </p>
             </motion.div>
 
-            {/* Vision & Commitments — merged under the quote, same gradient bg */}
             <motion.div
               initial="hidden"
               whileInView="visible"
@@ -210,14 +211,17 @@ const Team8 = ({ className }: Team8Props) => {
                 </div>
               </motion.div>
             </motion.div>
+            */}
           </div>
         </div>
       </div>
 
+      {/* ── "Building better care, together" leadership section —
+            commented out for now, kept for future use. */}
+      {/*
       <div className="relative bg-white">
 
         <div className="container relative py-28">
-          {/* Leadership */}
           <div className="mx-auto max-w-5xl">
             <div className="flex flex-col items-start gap-4 md:flex-row md:items-end md:justify-between">
               <div className="max-w-xl">
@@ -313,6 +317,7 @@ const Team8 = ({ className }: Team8Props) => {
           </div>
         </div>
       </div>
+      */}
     </section>
   )
 }
