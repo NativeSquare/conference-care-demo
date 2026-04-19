@@ -1,8 +1,37 @@
 "use client"
 
 import { Fragment, useState } from "react"
+import { motion, type Variants } from "framer-motion"
 
 import { cn } from "@/lib/utils"
+
+/* ── Entrance animation variants ──
+   Staggered fade-up for the section on scroll. The section container
+   triggers once when ~10% of it enters the viewport, then:
+     1. heading block fades up
+     2. bento grid enters and staggers its 4 cards
+   Kept lightweight — transform + opacity only, so the ongoing CSS
+   animations inside the cards (claim cycle, specialists scroll,
+   schedule pulse) carry on without fighting the framer-motion
+   transforms. */
+const sectionStagger: Variants = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.14, delayChildren: 0.05 } },
+}
+
+const bentoStagger: Variants = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.12 } },
+}
+
+const fadeUp: Variants = {
+  hidden: { opacity: 0, y: 28 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] },
+  },
+}
 
 /* ─────────────────────────────────────────────────────────
    WIREFRAME — "Conference.care made easy"
@@ -602,9 +631,15 @@ const SOFT_BG =
 function ConferenceMadeEasy({ className }: ConferenceMadeEasyProps) {
   return (
     <section className={cn("bg-white py-24 md:py-20 sm:py-14", className)}>
-      <div className="container mx-auto max-w-7xl px-4 md:px-6">
+      <motion.div
+        className="container mx-auto max-w-7xl px-4 md:px-6"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.1 }}
+        variants={sectionStagger}
+      >
         {/* ── Heading ── */}
-        <div className="mb-12 max-w-[680px]">
+        <motion.div className="mb-12 max-w-[680px]" variants={fadeUp}>
           <h2
             className="text-[52px] font-medium leading-[1.1] tracking-tighter md:text-[40px] sm:text-[32px]"
             style={{
@@ -619,15 +654,19 @@ function ConferenceMadeEasy({ className }: ConferenceMadeEasyProps) {
             Everything you need to run and scale case conferences — scheduling,
             billing, network, and compliance, handled.
           </p>
-        </div>
+        </motion.div>
 
         {/* ── Bento 2×2 ── */}
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-rows-[500px_330px]">
+        <motion.div
+          className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-rows-[500px_330px]"
+          variants={bentoStagger}
+        >
           {/* [0,0] Hero — Scheduling.
               Cluely node 5:86037 composition: frosted-glass UI panel
               floating in upper portion, title + copy anchored at
               bottom-left. */}
-          <div
+          <motion.div
+            variants={fadeUp}
             className="relative flex flex-col overflow-hidden rounded-[32px] p-10 text-white md:p-8 sm:p-6"
             style={{ background: HERO_BG }}
           >
@@ -652,11 +691,12 @@ function ConferenceMadeEasy({ className }: ConferenceMadeEasyProps) {
             {/* Inner glow LAST so the top-left highlight paints on the
                 widget edge (mirrors the Network card composition). */}
             <CardInnerGlow className="z-20" />
-          </div>
+          </motion.div>
 
           {/* [0,1] Billing — `group/billing` enables the claim-stack
               hover spread. */}
-          <div
+          <motion.div
+            variants={fadeUp}
             className="group/billing relative flex flex-col overflow-hidden rounded-[32px] border border-[rgba(54,57,63,0.05)] p-10 md:p-8 sm:p-6"
             style={{ background: SOFT_BG }}
           >
@@ -673,7 +713,7 @@ function ConferenceMadeEasy({ className }: ConferenceMadeEasyProps) {
             <div className="relative z-10 mt-6 flex-1">
               <BillingWidget />
             </div>
-          </div>
+          </motion.div>
 
           {/* [1,0] Network — Cluely "Beautiful meeting notes" composition:
               widget flush with top of card on md+ (cropped by the card's
@@ -681,7 +721,8 @@ function ConferenceMadeEasy({ className }: ConferenceMadeEasyProps) {
               Widget and text are horizontally separated so no overlay.
               Scoped group/card so the widget's scroll animation pauses
               when the user hovers the card. */}
-          <div
+          <motion.div
+            variants={fadeUp}
             className="specialists-card relative overflow-hidden rounded-[32px] border border-[rgba(54,57,63,0.05)] min-h-[420px] md:min-h-[330px]"
             style={{ background: SOFT_BG }}
           >
@@ -721,10 +762,11 @@ function ConferenceMadeEasy({ className }: ConferenceMadeEasyProps) {
                 z-20 puts it above the widget (z-[5]) and copy (z-10) so
                 the top-left highlight gently lights the widget's top edge. */}
             <CardInnerGlow className="z-20" />
-          </div>
+          </motion.div>
 
           {/* [1,1] Compliance */}
-          <div
+          <motion.div
+            variants={fadeUp}
             className="relative flex flex-col overflow-hidden rounded-[32px] border border-[rgba(54,57,63,0.05)] p-8 sm:min-h-[300px] md:flex-row md:p-6"
             style={{ background: SOFT_BG }}
           >
@@ -748,9 +790,9 @@ function ConferenceMadeEasy({ className }: ConferenceMadeEasyProps) {
                 className="h-auto w-[160px] md:w-[180px] lg:w-[200px]"
               />
             </div>
-          </div>
-        </div>
-      </div>
+          </motion.div>
+        </motion.div>
+      </motion.div>
     </section>
   )
 }

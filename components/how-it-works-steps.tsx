@@ -221,8 +221,17 @@ function SelectTimeMockup() {
           )}
         </g>
         {/* Confirmation badge — green check (positive counterpart to
-            the red "!" in the compare8 CalendarAsset). */}
-        <g filter="url(#s1-cal-glow)">
+            the red "!" in the compare8 CalendarAsset).
+            Expanding halo behind + gentle breathing on the badge. */}
+        <circle
+          className="hiw-check-halo"
+          cx="32"
+          cy="18"
+          r="9"
+          fill="#0F7E45"
+          opacity="0.4"
+        />
+        <g className="hiw-check-pulse" filter="url(#s1-cal-glow)">
           <circle cx="32" cy="18" r="9" fill="#0F7E45" />
           <path
             d="M28 18.5 L31 21.5 L36.5 15"
@@ -339,62 +348,61 @@ function AddPatientsMockup() {
           </div>
         </div>
 
-        {/* Autocomplete results */}
+        {/* Autocomplete results — cycles the active state across the
+            three rows on a 6s loop (CSS-only, see globals.css). */}
         <ul
           className="flex flex-col"
           style={{ padding: "1.5cqw", gap: "0.5cqw" }}
         >
-          {matches.map((m, i) => {
-            const active = i === 0
-            return (
-              <li
-                key={m.name}
-                className={cn(
-                  "flex items-center rounded-[10px]",
-                  active ? "bg-[#eff4ff]" : "",
-                )}
-                style={{ padding: "2cqw 2.2cqw", gap: "2.2cqw" }}
+          {matches.map((m, i) => (
+            <li
+              key={m.name}
+              className={cn(
+                "flex items-center rounded-[10px]",
+                `picker-row-${i}`,
+              )}
+              style={{ padding: "2cqw 2.2cqw", gap: "2.2cqw" }}
+            >
+              <div
+                className="flex shrink-0 items-center justify-center rounded-full bg-[#e8eefb] font-medium text-[#3A62E0]"
+                style={{
+                  width: "5.8cqw",
+                  height: "5.8cqw",
+                  fontSize: "2cqw",
+                }}
               >
+                {m.name.charAt(0)}
+              </div>
+              <div className="min-w-0 flex-1">
                 <div
-                  className="flex shrink-0 items-center justify-center rounded-full bg-[#e8eefb] font-medium text-[#3A62E0]"
-                  style={{
-                    width: "5.8cqw",
-                    height: "5.8cqw",
-                    fontSize: "2cqw",
-                  }}
+                  className="truncate font-medium text-[#131722]"
+                  style={{ fontSize: "2.5cqw", lineHeight: "3.4cqw" }}
                 >
-                  {m.name.charAt(0)}
+                  {m.name}
                 </div>
-                <div className="min-w-0 flex-1">
-                  <div
-                    className="truncate font-medium text-[#131722]"
-                    style={{ fontSize: "2.5cqw", lineHeight: "3.4cqw" }}
-                  >
-                    {m.name}
-                  </div>
-                  <div
-                    className="truncate text-[#8C929D]"
-                    style={{ fontSize: "1.95cqw", lineHeight: "2.8cqw" }}
-                  >
-                    {m.meta}
-                  </div>
+                <div
+                  className="truncate text-[#8C929D]"
+                  style={{ fontSize: "1.95cqw", lineHeight: "2.8cqw" }}
+                >
+                  {m.meta}
                 </div>
-                {active && (
-                  <span
-                    className="flex items-center rounded-full bg-[#3A62E0] font-medium text-white"
-                    style={{
-                      paddingInline: "1.8cqw",
-                      paddingBlock: "0.7cqw",
-                      fontSize: "1.9cqw",
-                      lineHeight: "2.6cqw",
-                    }}
-                  >
-                    + Add
-                  </span>
+              </div>
+              <span
+                className={cn(
+                  "flex items-center rounded-full bg-[#3A62E0] font-medium text-white",
+                  `picker-pill-${i}`,
                 )}
-              </li>
-            )
-          })}
+                style={{
+                  paddingInline: "1.8cqw",
+                  paddingBlock: "0.7cqw",
+                  fontSize: "1.9cqw",
+                  lineHeight: "2.6cqw",
+                }}
+              >
+                + Add
+              </span>
+            </li>
+          ))}
         </ul>
       </div>
 
@@ -674,6 +682,19 @@ function JoinCollaborateMockup() {
           boxShadow: "0 6.31cqw 21.04cqw 0 rgba(53,59,79,0.4)",
         }}
       >
+        {/* WhatsApp-style "speaking" rings — three concentric rings
+            emanating from the badge with staggered delays */}
+        {[1, 2, 3].map((n) => (
+          <div
+            key={n}
+            className={cn(
+              "hiw-logo-ring pointer-events-none absolute left-1/2 top-1/2 rounded-full bg-white/25",
+              `hiw-logo-ring-${n}`,
+            )}
+            style={{ width: "11.19cqw", height: "11.19cqw" }}
+          />
+        ))}
+
         {/* Centered white badge with conference.care logo */}
         <div
           className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white"

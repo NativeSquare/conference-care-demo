@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
+import { motion, type Variants } from "framer-motion"
 
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -100,6 +101,32 @@ function MedicareCard({ className }: { className?: string }) {
   )
 }
 
+/* Entrance variants — text fades in gently (feels "already there"),
+   card slides in from the right. Only opacity + transform, staggered
+   for cohesion with the ConferenceMadeEasy section above. */
+const container: Variants = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.15, delayChildren: 0.05 } },
+}
+
+const textFade: Variants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] },
+  },
+}
+
+const cardSlide: Variants = {
+  hidden: { opacity: 0, x: 64, rotate: 25 },
+  visible: {
+    opacity: 1,
+    x: 0,
+    rotate: -4,
+    transition: { duration: 1.0, ease: [0.22, 1, 0.36, 1] },
+  },
+}
+
 function GetPaidMedicare({ className }: GetPaidMedicareProps) {
   return (
     <section
@@ -108,11 +135,17 @@ function GetPaidMedicare({ className }: GetPaidMedicareProps) {
         className,
       )}
     >
-      <div className="container relative z-10 mx-auto max-w-7xl px-4 md:px-6">
+      <motion.div
+        className="container relative z-10 mx-auto max-w-7xl px-4 md:px-6"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={container}
+      >
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
           {/* Copy — left */}
-          <div>
-            <span className="text-sm font-semibold uppercase tracking-widest text-[#0B6A3A]">
+          <motion.div variants={textFade}>
+            <span className="text-sm font-semibold uppercase tracking-widest text-[#3A62E0]">
               Medicare rebates
             </span>
             <h2 className="mt-4 text-[52px] font-medium leading-[1.05] tracking-tighter text-[#131722] md:text-[40px] sm:text-[32px]">
@@ -134,7 +167,7 @@ function GetPaidMedicare({ className }: GetPaidMedicareProps) {
               <Button
                 size="lg"
                 asChild
-                className="bg-[#0B6A3A] text-white hover:bg-[#0F7E45]"
+                className="bg-[#3A62E0] text-white hover:bg-[#4B7CF6]"
               >
                 <Link href="/mbs-item-numbers" className="group">
                   See MBS items
@@ -143,21 +176,25 @@ function GetPaidMedicare({ className }: GetPaidMedicareProps) {
               </Button>
               <Link
                 href="/why-case-conferencing/providers"
-                className="text-[15px] font-medium text-[#0B6A3A] underline-offset-4 hover:underline"
+                className="text-[15px] font-medium text-[#3A62E0] underline-offset-4 hover:underline"
               >
                 How rebates work →
               </Link>
             </div>
-          </div>
+          </motion.div>
 
-          {/* Medicare card — right, tilted slightly */}
+          {/* Medicare card — right. Rotation animates from +25° to
+              -4° (final tilt) as the card slides in from the right. */}
           <div className="relative flex items-center justify-center">
-            <div className="relative w-full max-w-[480px] rotate-[-4deg]">
+            <motion.div
+              className="relative w-full max-w-[480px]"
+              variants={cardSlide}
+            >
               <MedicareCard className="h-auto w-full" />
-            </div>
+            </motion.div>
           </div>
         </div>
-      </div>
+      </motion.div>
     </section>
   )
 }
