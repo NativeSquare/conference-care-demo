@@ -243,6 +243,51 @@
   100% { background-position: -200% 0; }
 }
 
+/* Specialists list — very slow continuous vertical scroll.
+   The list is duplicated so translating by -50% of its own height
+   loops seamlessly (the second half is identical to the first). */
+@keyframes specialists-scroll {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+.specialists-scroll-list {
+  animation: specialists-scroll 35s linear infinite;
+}
+
+/* Pause the scroll when the user hovers the Specialists card.
+   Must be defined as a class (not inline style) so animation-play-state
+   from :hover isn't overridden by the shorthand. */
+.specialists-card:hover .specialists-scroll-list {
+  animation-play-state: paused;
+}
+
+/* Scheduling widget — pulse on the "proposed" time-slot block.
+   Scale + soft halo fade outward, giving the slot a "just matched"
+   heartbeat that reinforces the Auto-matching chip. */
+@keyframes schedule-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.55);
+  }
+  50% {
+    transform: scale(1.08);
+    box-shadow: 0 0 0 5px rgba(255, 255, 255, 0);
+  }
+}
+.schedule-pulse {
+  animation: schedule-pulse 2.2s ease-in-out infinite;
+}
+
+/* Auto-matching chip — three-dot loader (staggered fade) */
+@keyframes dot-pulse {
+  0%, 60%, 100% { opacity: 0.3; }
+  30% { opacity: 1; }
+}
+.dot-pulse-1 { animation: dot-pulse 1.2s ease-in-out infinite; }
+.dot-pulse-2 { animation: dot-pulse 1.2s ease-in-out 0.18s infinite; }
+.dot-pulse-3 { animation: dot-pulse 1.2s ease-in-out 0.36s infinite; }
+
 .widget-border-shimmer {
   background: linear-gradient(
     90deg,

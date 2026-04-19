@@ -61,9 +61,9 @@ export default function Page() {
       {/* <Incentives6 /> */}
       {/* <About28 /> — replaced by ConferenceMadeEasy + GetPaidMedicare + HowItWorksSteps */}
       <ConferenceMadeEasy />
+      <Stats12 />
       <GetPaidMedicare />
       <HowItWorksSteps />
-      <Stats12 />
       <Compare8 />
       <ClinicalSupportTeam
         audienceLabel="Health practitioners"

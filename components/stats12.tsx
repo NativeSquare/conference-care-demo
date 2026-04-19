@@ -23,7 +23,7 @@ const Stats12 = ({ className, stats: statsProp = DEFAULT_STATS }: Stats12Props) 
 
   return (
     <section className={cn("bg-white py-24", className)}>
-      <div className="container">
+      <div className="container mx-auto max-w-7xl">
         <div
           ref={ref}
           className="grid w-full grid-cols-1 gap-12 sm:grid-cols-3 sm:gap-6"

@@ -7,97 +7,96 @@ import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 /* ─────────────────────────────────────────────────────────
-   WIREFRAME — "Get paid for coordinating care"
-   Full-width CTA-style block, Australian Medicare card visual
-   on one side. Green accent breaks the blue-dominant palette
-   to make the revenue moment pop.
+   "Get paid for coordinating care"
+   Full-width CTA-style block, frosted-glass Medicare card
+   visual on one side. Palette matches the site (soft gray
+   SOFT_BG, inner glow) — same treatment as the "Specialist
+   network" bento card in ConferenceMadeEasy.
    ───────────────────────────────────────────────────────── */
 
 interface GetPaidMedicareProps {
   className?: string
 }
 
-/* Stylised Australian Medicare card — green body, yellow text,
-   reminiscent of the real physical card so AU GPs recognise it
-   instantly. Pure SVG, no external assets. */
+/* Background matching the "Specialist network" bento card in
+   conference-made-easy.tsx, for visual cohesion. */
+const SOFT_BG =
+  "radial-gradient(circle at 50% 99%, rgba(221,226,238,0.4) 59%, rgba(187,197,221,0.4) 100%)"
+
+/* Inner white glow overlay — same recipe as CardInnerGlow in
+   conference-made-easy.tsx to mirror the bento card aesthetic. */
+function CardInnerGlow() {
+  return (
+    <div
+      aria-hidden
+      className="pointer-events-none absolute inset-0 rounded-[inherit] mix-blend-plus-lighter"
+      style={{
+        boxShadow:
+          "inset 1.899px 1.77px 8.174px 0 rgba(255,255,255,0.13), inset 1.007px 0.939px 4.087px 0 rgba(255,255,255,0.13)",
+      }}
+    />
+  )
+}
+
+/* Stylised Australian Medicare card — frosted-glass body, dark
+   ink text. Keeps the iconic italic "medicare" wordmark and
+   card layout so AU GPs still recognise it, but drops the green
+   branding in favour of the site's cool neutral palette. */
 function MedicareCard({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 400 250" fill="none" className={className} aria-hidden>
-      <defs>
-        <linearGradient id="medicare-body" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#0B6A3A" />
-          <stop offset="100%" stopColor="#0F7E45" />
-        </linearGradient>
-        <filter id="medicare-shadow" x="-10%" y="-10%" width="120%" height="140%">
-          <feDropShadow dx="0" dy="12" stdDeviation="18" floodColor="#0B6A3A" floodOpacity="0.2" />
-          <feDropShadow dx="0" dy="4" stdDeviation="6" floodColor="#000" floodOpacity="0.08" />
-        </filter>
-      </defs>
+    <div
+      className={cn(
+        "relative overflow-hidden rounded-[24px] border border-[rgba(54,57,63,0.06)] shadow-[0_24px_60px_-20px_rgba(15,23,42,0.18),0_8px_20px_-8px_rgba(15,23,42,0.08)] backdrop-blur-xl",
+        "aspect-[400/250] w-full",
+        className,
+      )}
+      style={{ background: SOFT_BG }}
+      aria-hidden
+    >
+      <CardInnerGlow />
 
-      {/* Card body */}
-      <g filter="url(#medicare-shadow)">
-        <rect
-          x="10"
-          y="10"
-          width="380"
-          height="230"
-          rx="16"
-          fill="url(#medicare-body)"
-          stroke="rgba(255,255,255,0.08)"
-          strokeWidth="1"
-        />
-
-        {/* "medicare" wordmark, yellow, iconic lowercase italic */}
-        <text
-          x="28"
-          y="70"
-          fontFamily="Georgia, serif"
-          fontSize="40"
-          fontStyle="italic"
-          fontWeight="700"
-          fill="#F6C441"
+      <div className="relative flex h-full flex-col p-6 md:p-7">
+        {/* "medicare" wordmark */}
+        <div
+          className="text-[36px] font-bold italic leading-none text-[#263043] md:text-[40px]"
+          style={{ fontFamily: "Georgia, serif" }}
         >
           medicare
-        </text>
-
-        {/* Small "for all Australians" subscript feel */}
-        <text x="30" y="90" fontSize="9" fill="#F6C441" opacity="0.7">
+        </div>
+        <div className="mt-1 text-[9px] tracking-[0.2em] text-[#8C929D]">
           FOR ALL AUSTRALIANS
-        </text>
+        </div>
 
-        {/* Card number row */}
-        <text
-          x="28"
-          y="160"
-          fontFamily="ui-monospace, monospace"
-          fontSize="22"
-          letterSpacing="4"
-          fill="#ffffff"
-          opacity="0.95"
+        {/* Card number */}
+        <div
+          className="mt-auto text-[20px] tracking-[0.25em] text-[#131722] md:text-[22px]"
+          style={{ fontFamily: "ui-monospace, monospace" }}
         >
           2345 67890 1
-        </text>
+        </div>
 
-        {/* Name row */}
-        <text x="28" y="195" fontSize="12" fill="#ffffff" opacity="0.7">
-          REF
-        </text>
-        <text x="52" y="195" fontSize="14" fontWeight="500" fill="#ffffff">
-          1
-        </text>
-        <text x="28" y="218" fontSize="14" fontWeight="500" fill="#ffffff">
-          DR ANY GP
-        </text>
-
-        {/* Valid to */}
-        <text x="290" y="195" fontSize="10" fill="#ffffff" opacity="0.7">
-          VALID TO
-        </text>
-        <text x="290" y="218" fontSize="14" fontWeight="500" fill="#ffffff">
-          12/2030
-        </text>
-      </g>
-    </svg>
+        {/* Name + valid */}
+        <div className="mt-3 flex items-end justify-between">
+          <div>
+            <div className="flex items-baseline gap-2 text-[10px] text-[#8C929D]">
+              <span>REF</span>
+              <span className="text-[14px] font-medium text-[#263043]">1</span>
+            </div>
+            <div className="text-[14px] font-medium text-[#263043]">
+              DR ANY GP
+            </div>
+          </div>
+          <div className="text-right">
+            <div className="text-[10px] tracking-[0.1em] text-[#8C929D]">
+              VALID TO
+            </div>
+            <div className="text-[14px] font-medium text-[#263043]">
+              12/2030
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   )
 }
 
@@ -105,24 +104,10 @@ function GetPaidMedicare({ className }: GetPaidMedicareProps) {
   return (
     <section
       className={cn(
-        "relative overflow-hidden py-28 md:py-20 sm:py-14",
+        "relative overflow-hidden bg-white py-28 md:py-20 sm:py-14",
         className,
       )}
-      style={{
-        background:
-          "linear-gradient(180deg, #F5FBF7 0%, #ECF6F0 100%)",
-      }}
     >
-      {/* Soft green ambient glow behind the card */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute right-0 top-1/2 -z-0 h-[600px] w-[600px] -translate-y-1/2 rounded-full opacity-60 blur-3xl"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(15,126,69,0.18) 0%, transparent 70%)",
-        }}
-      />
-
       <div className="container relative z-10 mx-auto max-w-7xl px-4 md:px-6">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
           {/* Copy — left */}
