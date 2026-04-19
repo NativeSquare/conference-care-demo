@@ -1,3 +1,6 @@
+"use client"
+
+import { motion } from "motion/react"
 import Link from "next/link"
 
 import { cn } from "@/lib/utils"
@@ -61,19 +64,48 @@ const ResearchProjects = ({
     >
       <div className="container mx-auto grid max-w-7xl grid-cols-12 gap-x-8">
         <div className="col-span-6 col-start-4 text-center lg:col-span-8 lg:col-start-3 md:col-span-10 md:col-start-2 sm:col-span-full">
-          <span className="block text-[18px] font-medium leading-none tracking-tighter text-[#4B7CF6] md:text-[16px] sm:text-[14px]">
+          <motion.span
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.5 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="block text-[18px] font-medium leading-none tracking-tighter text-[#4B7CF6] md:text-[16px] sm:text-[14px]"
+          >
             {eyebrow}
-          </span>
-          <h2 className="mx-auto mt-2.5 max-w-[620px] text-[44px] font-medium leading-[1.08] tracking-tighter text-[#131722] lg:text-[40px] md:mt-3 md:text-[32px] sm:mt-1.5 sm:text-[28px]">
+          </motion.span>
+          <motion.h2
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.5 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.06 }}
+            className="mx-auto mt-2.5 max-w-[620px] text-[44px] font-medium leading-[1.08] tracking-tighter text-[#131722] lg:text-[40px] md:mt-3 md:text-[32px] sm:mt-1.5 sm:text-[28px]"
+          >
             {heading}
-          </h2>
-          <p className="mx-auto mt-4 max-w-[738px] text-[18px] leading-snug tracking-tighter text-[#303236] sm:mt-3.5 sm:text-[16px] lg:max-w-[592px]">
+          </motion.h2>
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.5 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.12 }}
+            className="mx-auto mt-4 max-w-[738px] text-[18px] leading-snug tracking-tighter text-[#303236] sm:mt-3.5 sm:text-[16px] lg:max-w-[592px]"
+          >
             {subheading}
-          </p>
+          </motion.p>
         </div>
         <ul className="col-span-10 col-start-2 mt-14 grid grid-cols-1 gap-x-8 gap-y-8 md:grid-cols-3 md:gap-x-[18px] lg:col-span-full lg:mt-10 lg:gap-x-6">
-          {projects.map((project) => (
-            <li key={project.title} className="mx-auto w-full max-w-[460px] md:max-w-none">
+          {projects.map((project, i) => (
+            <motion.li
+              key={project.title}
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{
+                duration: 0.65,
+                ease: [0.22, 1, 0.36, 1],
+                delay: 0.2 + i * 0.1,
+              }}
+              className="mx-auto w-full max-w-[460px] md:max-w-none"
+            >
               <article className="relative flex w-full flex-col items-start gap-3.5 text-start">
                 {project.href ? (
                   <Link
@@ -135,7 +167,7 @@ const ResearchProjects = ({
                   )}
                 </div>
               </article>
-            </li>
+            </motion.li>
           ))}
         </ul>
       </div>

@@ -38,10 +38,10 @@ const PMS_ITEMS: PmsEntry[] = [
   },
   {
     label: "MedicalDirector",
-    src: "/logos/md-icon-sym.svg",
-    wClass: "w-[54px]",
-    bg: "radial-gradient(circle at 50% 40%, #ffffff 0%, #fde4e4 100%)",
-    ringColor: "#f6c6c6",
+    src: "/logos/md-icon.svg",
+    wClass: "w-[48px]",
+    bg: "radial-gradient(circle at 50% 40%, #ffffff 0%, #dde9fb 100%)",
+    ringColor: "#c7d7f4",
   },
   {
     label: "Helix",
@@ -53,9 +53,9 @@ const PMS_ITEMS: PmsEntry[] = [
   {
     label: "Zedmed",
     src: "/logos/zedmed-icon.svg",
-    wClass: "w-[54px]",
-    bg: "radial-gradient(circle at 50% 40%, #ffffff 0%, #fff0db 100%)",
-    ringColor: "#f6dcb4",
+    wClass: "w-[56px]",
+    bg: "radial-gradient(circle at 50% 40%, #ffffff 0%, #fde4e4 100%)",
+    ringColor: "#f6c6c6",
   },
   {
     label: "Pracsoft",

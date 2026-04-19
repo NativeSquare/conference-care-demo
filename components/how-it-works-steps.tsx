@@ -1,5 +1,7 @@
 "use client"
 
+import { motion } from "motion/react"
+
 import { cn } from "@/lib/utils"
 
 /* ─────────────────────────────────────────────────────────
@@ -749,9 +751,19 @@ function JoinCollaborateMockup() {
   )
 }
 
-function StepCard({ step }: { step: Step }) {
+function StepCard({ step, index }: { step: Step; index: number }) {
   return (
-    <div className="flex flex-1 flex-col">
+    <motion.div
+      initial={{ opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{
+        duration: 0.65,
+        ease: [0.22, 1, 0.36, 1],
+        delay: 0.15 + index * 0.1,
+      }}
+      className="flex flex-1 flex-col"
+    >
       {step.n === 1 ? (
         <SelectTimeMockup />
       ) : step.n === 2 ? (
@@ -787,7 +799,7 @@ function StepCard({ step }: { step: Step }) {
       <p className="mt-3 max-w-[280px] text-[15px] leading-[1.5] tracking-tighter text-[#7D8390] md:text-[14px]">
         {step.description}
       </p>
-    </div>
+    </motion.div>
   )
 }
 
@@ -797,7 +809,11 @@ function HowItWorksSteps({ className }: HowItWorksStepsProps) {
       <div className="container mx-auto max-w-7xl px-4 md:px-6">
         {/* ── Centred header ── */}
         <div className="mb-16 flex flex-col items-center text-center md:mb-12">
-          <h2
+          <motion.h2
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.5 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className="text-[48px] font-medium leading-[1.25] tracking-tighter md:text-[36px] sm:text-[28px]"
             style={{
               background:
@@ -807,21 +823,37 @@ function HowItWorksSteps({ className }: HowItWorksStepsProps) {
             }}
           >
             How it works
-          </h2>
-          <p className="mt-4 max-w-[460px] text-[20px] leading-[1.5] tracking-tighter text-black/50 md:text-[18px] sm:text-[16px]">
+          </motion.h2>
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.5 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.08 }}
+            className="mt-4 max-w-[460px] text-[20px] leading-[1.5] tracking-tighter text-black/50 md:text-[18px] sm:text-[16px]"
+          >
             From scheduling to Medicare claim — four steps, start to finish.
-          </p>
+          </motion.p>
         </div>
 
         {/* ── Steps row — desktop: 4 cols with arrows ── */}
         <div className="hidden items-start gap-4 lg:flex">
           {STEPS.map((step, i) => (
             <div key={step.n} className="flex items-start gap-4">
-              <StepCard step={step} />
+              <StepCard step={step} index={i} />
               {i < STEPS.length - 1 && (
-                <div className="flex h-[260px] shrink-0 items-center">
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{
+                    duration: 0.5,
+                    ease: "easeOut",
+                    delay: 0.35 + i * 0.1,
+                  }}
+                  className="flex h-[260px] shrink-0 items-center"
+                >
                   <ArrowConnector />
-                </div>
+                </motion.div>
               )}
             </div>
           ))}
@@ -829,15 +861,15 @@ function HowItWorksSteps({ className }: HowItWorksStepsProps) {
 
         {/* ── Tablet: 2×2 grid (no arrows, would be messy) ── */}
         <div className="hidden grid-cols-2 gap-x-8 gap-y-12 md:grid lg:hidden">
-          {STEPS.map((step) => (
-            <StepCard key={step.n} step={step} />
+          {STEPS.map((step, i) => (
+            <StepCard key={step.n} step={step} index={i} />
           ))}
         </div>
 
         {/* ── Mobile: single column stack ── */}
         <div className="flex flex-col gap-10 md:hidden">
-          {STEPS.map((step) => (
-            <StepCard key={step.n} step={step} />
+          {STEPS.map((step, i) => (
+            <StepCard key={step.n} step={step} index={i} />
           ))}
         </div>
       </div>

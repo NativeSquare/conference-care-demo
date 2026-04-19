@@ -293,7 +293,13 @@ function JoinUsSection({ className }: JoinUsSectionProps) {
         className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[460px] w-[820px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(247,247,247,0.98)_0%,rgba(247,247,247,0.92)_32%,rgba(247,247,247,0.55)_55%,transparent_78%)]"
       />
 
-      <div className="container mx-auto flex max-w-7xl flex-col items-center text-center">
+      {/* Negative translate on the content compensates for the asymmetric
+          pt/pb on the section (large top to push the map down from the
+          FAQ above, small bottom to tighten the gap with the footer).
+          Without it, the content's flex-centered position sits well below
+          the absolutely-centered map. Values are tuned per breakpoint to
+          approximately equal (pt - pb) / 2. */}
+      <div className="container mx-auto flex max-w-7xl flex-col items-center text-center -translate-y-9 sm:-translate-y-10 md:-translate-y-14 lg:-translate-y-[88px] xl:-translate-y-[104px]">
         <motion.p
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}

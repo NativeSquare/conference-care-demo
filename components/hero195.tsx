@@ -100,7 +100,9 @@ export function Hero195() {
         transition={{ duration: 0.8, delay: 0.45 }}
         className="relative mx-auto mt-16 w-full max-w-[864px] px-5 sm:mt-10 md:px-8"
       >
-        {/* Waves video — Huly-style background behind device */}
+        {/* Waves video — Huly-style background behind device.
+            Temporarily disabled; keep the markup so we can restore it. */}
+        {/*
         <div
           className="pointer-events-none absolute left-1/2 top-1/2 z-0 aspect-[1.62025] w-[180%] max-w-none -translate-x-1/2 -translate-y-1/2"
           style={{
@@ -121,6 +123,7 @@ export function Hero195() {
             <source src="/videos/waves.webm" type="video/webm" />
           </video>
         </div>
+        */}
 
         <div className="relative z-[1] rounded-xl bg-white p-4 pt-9 shadow-[0_20px_40px_0_rgba(48,106,162,0.10),0_30px_80px_0_rgba(101,156,219,0.30)] sm:p-1.5 sm:pt-6">
           {/* 3 dots — window controls */}
