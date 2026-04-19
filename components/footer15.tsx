@@ -46,8 +46,8 @@ interface Footer15Props {
 
 const Footer15 = ({ className }: Footer15Props) => {
   return (
-    <section className={cn("relative border-t border-[#e5e7eb] py-24", className)}>
-      <footer className="container mx-auto max-w-7xl flex flex-col gap-16 px-4 sm:px-6 lg:px-8">
+    <section className={cn("relative pb-24 pt-12", className)}>
+      <footer className="container relative z-10 mx-auto flex max-w-7xl flex-col gap-16 px-4 sm:px-6 lg:px-8">
         <div className="flex w-full flex-col justify-between gap-y-16 lg:flex-row lg:gap-x-16">
           <div className="flex shrink-0 grow-0 basis-auto flex-col items-start justify-start gap-6">
             {/* Logo */}
@@ -60,7 +60,10 @@ const Footer15 = ({ className }: Footer15Props) => {
                 style={{ filter: "brightness(0)" }}
               />
               <span className="text-xl font-bold tracking-tighter text-[#131722]">
-                conference<span className="bg-[radial-gradient(84.32%_100%_at_49.77%_0%,#5B8AF7_46.14%,#3A62E0_100%)] bg-clip-text text-transparent">.care</span>
+                conference
+                <span className="bg-[radial-gradient(84.32%_100%_at_49.77%_0%,#5B8AF7_46.14%,#3A62E0_100%)] bg-clip-text text-transparent">
+                  .care
+                </span>
               </span>
             </Link>
             <p className="w-full max-w-54 text-base font-light leading-normal tracking-tighter text-[#5C6370] md:text-lg">

@@ -2,7 +2,6 @@ import type { Metadata } from "next"
 import { Geist_Mono, Inter, Playfair_Display } from "next/font/google"
 
 import "./globals.css"
-import { Footer15 } from "@/components/footer15"
 import { Navbar33 } from "@/components/navbar33"
 import { ThemeProvider } from "@/components/theme-provider"
 import { TopBar } from "@/components/top-bar"
@@ -56,7 +55,6 @@ export default function RootLayout({
             <Navbar33 />
             {children}
           </div>
-          <Footer15 />
         </ThemeProvider>
       </body>
     </html>

@@ -12,145 +12,102 @@ export interface IntegrationsGridProps {
   className?: string
 }
 
-const PMS_LABELS = [
-  "BP Premier",
-  "MedicalDirector",
-  "Helix",
-  "Zedmed",
-  "Pracsoft",
-] as const
-
-type PmsLabel = (typeof PMS_LABELS)[number]
-
-/* ── Typographic wordmarks per PMS vendor ──
-   Each mark is rendered as dark-ink typography so all 5 nodes sit in
-   the same visual key. Not intended as exact brand replicas — replace
-   with the vendor's official SVG from their media kit for production. */
-const INK = "#131722"
-
-function PmsMark({ label }: { label: PmsLabel }) {
-  switch (label) {
-    case "BP Premier":
-      return (
-        <div className="relative z-10 flex flex-col items-center leading-none">
-          <span
-            className="text-[22px] font-black tracking-[-0.06em]"
-            style={{ color: INK }}
-          >
-            bp
-          </span>
-          <span
-            className="mt-[3px] text-[6.5px] font-bold uppercase tracking-[0.22em]"
-            style={{ color: "#5C6370" }}
-          >
-            Premier
-          </span>
-        </div>
-      )
-    case "MedicalDirector":
-      return (
-        <div className="relative z-10 flex flex-col items-center leading-[1]">
-          <span
-            className="text-[10.5px] font-bold tracking-tight"
-            style={{ color: INK }}
-          >
-            Medical
-          </span>
-          <span
-            className="text-[10.5px] font-bold tracking-tight"
-            style={{ color: INK }}
-          >
-            Director
-          </span>
-        </div>
-      )
-    case "Helix":
-      return (
-        <div className="relative z-10 flex items-center gap-[3px] leading-none">
-          {/* Tiny helix-inspired glyph: 2 interwoven dots */}
-          <svg viewBox="0 0 14 14" className="size-[11px]" aria-hidden>
-            <path
-              d="M3 2c3 2 5 4 8 10"
-              stroke={INK}
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              fill="none"
-            />
-            <path
-              d="M11 2c-3 2-5 4-8 10"
-              stroke={INK}
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              fill="none"
-              opacity="0.55"
-            />
-          </svg>
-          <span
-            className="text-[14px] font-bold tracking-tight"
-            style={{ color: INK }}
-          >
-            helix
-          </span>
-        </div>
-      )
-    case "Zedmed":
-      return (
-        <span
-          className="relative z-10 text-[13px] font-extrabold lowercase tracking-tight"
-          style={{ color: INK }}
-        >
-          zedmed
-        </span>
-      )
-    case "Pracsoft":
-      return (
-        <span
-          className="relative z-10 text-[13px] font-bold tracking-tight"
-          style={{ color: INK }}
-        >
-          Pracsoft
-        </span>
-      )
-  }
+/* ── PMS integrations ──
+   Each entry uses the vendor's icon only (no wordmark), extracted or
+   cropped from their official logo files in /public/logos. Original
+   brand colours are kept; each node gets a subtly tinted background
+   that echoes the icon's colour to add visual variety between nodes. */
+interface PmsEntry {
+  label: string
+  src: string
+  /* Per-icon width nudge (different aspect ratios / crop areas) */
+  wClass: string
+  /* Soft coloured background (tinted by the brand) painted behind the
+     icon. Chosen light/pastel so the icon still pops. */
+  bg: string
+  ringColor: string
 }
+
+const PMS_ITEMS: PmsEntry[] = [
+  {
+    label: "BP Premier",
+    src: "/logos/bp-icon.svg",
+    wClass: "w-[52px]",
+    bg: "radial-gradient(circle at 50% 40%, #ffffff 0%, #dde9fb 100%)",
+    ringColor: "#c7d7f4",
+  },
+  {
+    label: "MedicalDirector",
+    src: "/logos/md-icon-sym.svg",
+    wClass: "w-[54px]",
+    bg: "radial-gradient(circle at 50% 40%, #ffffff 0%, #fde4e4 100%)",
+    ringColor: "#f6c6c6",
+  },
+  {
+    label: "Helix",
+    src: "/logos/helix-icon.svg",
+    wClass: "w-[48px]",
+    bg: "radial-gradient(circle at 50% 40%, #ffffff 0%, #e1f0ec 100%)",
+    ringColor: "#bddcd4",
+  },
+  {
+    label: "Zedmed",
+    src: "/logos/zedmed-icon.svg",
+    wClass: "w-[54px]",
+    bg: "radial-gradient(circle at 50% 40%, #ffffff 0%, #fff0db 100%)",
+    ringColor: "#f6dcb4",
+  },
+  {
+    label: "Pracsoft",
+    src: "/logos/pracsoft-icon.svg",
+    wClass: "w-[48px]",
+    bg: "radial-gradient(circle at 50% 40%, #ffffff 0%, #eae3f7 100%)",
+    ringColor: "#d4c9ef",
+  },
+]
 
 /* ── Neumorphic PMS circle ── */
 function PmsNode({
-  label,
+  item,
   nodeRef,
 }: {
-  label: PmsLabel
+  item: PmsEntry
   nodeRef: React.RefObject<HTMLDivElement | null>
 }) {
   return (
     <div ref={nodeRef} className="flex flex-col items-center gap-2">
       <div
-        className="relative flex h-[90px] w-[90px] items-center justify-center rounded-full"
+        className="relative flex h-[90px] w-[90px] items-center justify-center overflow-hidden rounded-full"
         style={{
-          background: "radial-gradient(circle at 50% 40%, #ffffff 0%, #f0f2f5 100%)",
+          background: item.bg,
           boxShadow:
             "0 2px 8px rgba(148,163,184,0.15), 0 8px 32px rgba(148,163,184,0.1), 0 20px 60px rgba(148,163,184,0.08), inset 0 1px 0 rgba(255,255,255,0.9)",
-          border: "1px solid #d8dbe0",
+          border: `1px solid ${item.ringColor}`,
         }}
       >
-        {/* Outer thin ring */}
+        {/* Outer thin ring (tinted by brand) */}
         <div
-          className="absolute inset-[-7px] rounded-full"
-          style={{ border: "0.8px solid #e0e0e0" }}
+          className="pointer-events-none absolute inset-[-7px] rounded-full"
+          style={{ border: `0.8px solid ${item.ringColor}` }}
         />
         {/* Inner highlight */}
         <div
-          className="absolute inset-[1px] rounded-full"
-          style={{ border: "0.5px solid rgba(255,255,255,0.4)" }}
+          className="pointer-events-none absolute inset-[1px] rounded-full"
+          style={{ border: "0.5px solid rgba(255,255,255,0.5)" }}
         />
         {/* Top highlight arc — simulated with a pseudo-gradient */}
         <div
-          className="absolute top-[3px] left-1/2 -translate-x-1/2 h-[20px] w-[50px] rounded-full"
+          className="pointer-events-none absolute top-[3px] left-1/2 -translate-x-1/2 h-[20px] w-[50px] rounded-full"
           style={{
-            background: "radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.7) 0%, transparent 70%)",
+            background: "radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.85) 0%, transparent 70%)",
           }}
         />
-        <PmsMark label={label} />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={item.src}
+          alt={item.label}
+          className={cn("relative z-10 h-auto object-contain", item.wClass)}
+        />
       </div>
     </div>
   )
@@ -202,8 +159,8 @@ export function IntegrationsGrid({
         >
           {/* PMS nodes row */}
           <div className="relative z-10 flex w-full items-start justify-between px-4">
-            {PMS_LABELS.map((label, i) => (
-              <PmsNode key={label} label={label} nodeRef={pmsRefs[i]} />
+            {PMS_ITEMS.map((item, i) => (
+              <PmsNode key={item.label} item={item} nodeRef={pmsRefs[i]} />
             ))}
           </div>
 

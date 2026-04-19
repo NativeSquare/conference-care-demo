@@ -7,6 +7,7 @@ import { ComplianceSection } from "@/components/compliance-section"
 import { ConferenceMadeEasy } from "@/components/conference-made-easy"
 import { Cta32 } from "@/components/cta32"
 import { Faq7 } from "@/components/faq7"
+import { Footer15 } from "@/components/footer15"
 import { GetPaidMedicare } from "@/components/get-paid-medicare"
 import { Hero195 } from "@/components/hero195"
 import { HowItWorksSteps } from "@/components/how-it-works-steps"
@@ -82,7 +83,31 @@ export default function Page() {
       <Testimonial28 />
       <ResearchProjects />
       <Faq7 />
-      <JoinUsSection />
+
+      {/* Shared bottom surface — CTA + Footer rendered inside a single
+          container that hosts the hero-bg image once, so the two
+          sections read as one continuous block (the image scrolls
+          with them instead of the parallax-style fixed attachment). */}
+      <div
+        className="relative isolate"
+        style={{
+          backgroundImage: "url('/images/hero-bg.jpg')",
+          backgroundSize: "185% auto",
+          backgroundPosition: "65% 40%",
+          backgroundRepeat: "no-repeat",
+        }}
+      >
+        {/* Tall top fade — holds the FAQ body colour (#f7f7f7) solid
+            well into the section before easing to transparent, so
+            the image emerges gradually and the seam with the section
+            above is erased. */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-0 -z-[15] h-[900px] bg-gradient-to-b from-[#f7f7f7] from-0% via-[#f7f7f7] via-35% to-transparent to-100%"
+        />
+        <JoinUsSection />
+        <Footer15 />
+      </div>
     </main>
   )
 }

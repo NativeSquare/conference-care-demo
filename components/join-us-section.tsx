@@ -106,7 +106,13 @@ function JoinUsSection({ className }: JoinUsSectionProps) {
   }, [])
 
   return (
-    <section className={cn("relative py-28 sm:py-32 md:py-44 lg:py-64 xl:py-72", className)}>
+    <section
+      className={cn(
+        "relative overflow-hidden pb-10 pt-28 sm:pb-12 sm:pt-32 md:pb-16 md:pt-44 lg:pb-20 lg:pt-64 xl:pt-72",
+        className,
+      )}
+    >
+
       {/* Map + arcs layer — Australia only, edge-faded.
           Mask-image only on the DOTS layer (so the dot pattern still
           fades at the edges); the ARCS svg sits in a sibling container
