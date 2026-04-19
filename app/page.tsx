@@ -1,13 +1,16 @@
 import type { Metadata } from "next"
 
-import { About28 } from "@/components/about28"
+// import { About28 } from "@/components/about28"
 import { ClinicalSupportTeam } from "@/components/clinical-support-team"
 import { Compare8 } from "@/components/compare8"
 import { ComplianceSection } from "@/components/compliance-section"
+import { ConferenceMadeEasy } from "@/components/conference-made-easy"
 import { Cta32 } from "@/components/cta32"
 import { Faq7 } from "@/components/faq7"
+import { GetPaidMedicare } from "@/components/get-paid-medicare"
 import { Hero195 } from "@/components/hero195"
-import { Incentives6 } from "@/components/incentives6"
+import { HowItWorksSteps } from "@/components/how-it-works-steps"
+// import { Incentives6 } from "@/components/incentives6"
 import { IntegrationsGrid } from "@/components/integrations-grid"
 
 import { JoinUsSection } from "@/components/join-us-section"
@@ -55,8 +58,11 @@ export default function Page() {
   return (
     <main>
       <Hero195 />
-      <Incentives6 />
-      <About28 />
+      {/* <Incentives6 /> */}
+      {/* <About28 /> — replaced by ConferenceMadeEasy + GetPaidMedicare + HowItWorksSteps */}
+      <ConferenceMadeEasy />
+      <GetPaidMedicare />
+      <HowItWorksSteps />
       <Stats12 />
       <Compare8 />
       <ClinicalSupportTeam
