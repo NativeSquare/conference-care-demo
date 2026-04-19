@@ -120,7 +120,7 @@ function JoinCollaborateMockup() {
         />
       </div>
 
-      {/* Title "Other AI Notetakers" */}
+      {/* Title */}
       <div
         className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-center font-medium text-black"
         style={{
@@ -130,26 +130,36 @@ function JoinCollaborateMockup() {
           letterSpacing: "-0.157cqw",
         }}
       >
-        Other AI Notetakers
+        Live case conference
       </div>
 
-      {/* Subtitle with X icon */}
+      {/* Subtitle with check icon (green — the positive counterpart
+          to the gray X used in the Cluely reference) */}
       <div
         className="absolute left-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center whitespace-nowrap"
         style={{ top: "24.15%", gap: "0.7cqw" }}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/how-it-works/step4/x-icon.svg"
-          alt=""
+        <svg
+          viewBox="0 0 20 20"
+          fill="none"
           className="shrink-0"
           style={{ width: "3.5cqw", height: "3.5cqw" }}
-        />
+          aria-hidden
+        >
+          <circle cx="10" cy="10" r="10" fill="#0F7E45" />
+          <path
+            d="M6 10.2l2.8 2.8L14.2 7.6"
+            stroke="#fff"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
         <span
           className="text-[#4e5667]"
           style={{ fontSize: "2.80cqw", lineHeight: "4.57cqw" }}
         >
-          Joins as an invasive participant
+          Your full care team in one secure room
         </span>
       </div>
 
@@ -196,7 +206,7 @@ function JoinCollaborateMockup() {
             className="whitespace-nowrap font-medium text-white"
             style={{ fontSize: "2.80cqw", lineHeight: "4.19cqw" }}
           >
-            David&apos;s AI Notetaker
+            Dr Any GP
           </span>
           <div
             className="flex items-center justify-center rounded-full bg-white/20"

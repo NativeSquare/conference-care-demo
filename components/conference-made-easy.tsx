@@ -467,6 +467,158 @@ function SchedulingWidget({ className }: { className?: string }) {
   )
 }
 
+/* ── Billing widget ──
+   Fanned stack of 3 Medicare claim cards. Visually tells the
+   "auto-generated after every conference" story by showing a
+   pile of recent rebates. Only animation is a subtle ping ring
+   around the front card's green check — cheap, performant. */
+interface Claim {
+  patient: string
+  mbs: string
+  kind: string
+  amount: string
+  when: string
+}
+
+const CLAIMS: Claim[] = [
+  {
+    patient: "Mrs. J. Parker",
+    mbs: "735",
+    kind: "Case conference",
+    amount: "$423.15",
+    when: "Today",
+  },
+  {
+    patient: "Mr. T. Nguyen",
+    mbs: "739",
+    kind: "Care plan review",
+    amount: "$211.58",
+    when: "Yesterday",
+  },
+  {
+    patient: "Mrs. L. Chen",
+    mbs: "737",
+    kind: "Case conference",
+    amount: "$158.30",
+    when: "2 days ago",
+  },
+]
+
+function ClaimCheckIcon({ ping = false }: { ping?: boolean }) {
+  return (
+    <div className="relative flex size-7 items-center justify-center">
+      {ping && (
+        <span className="claim-check-ping pointer-events-none absolute inset-0 rounded-full bg-[#0B6A3A]/35" />
+      )}
+      <div className="relative flex size-full items-center justify-center rounded-full bg-[#E7F4EC]">
+        <svg viewBox="0 0 24 24" className="size-4 text-[#0B6A3A]" fill="none">
+          <path
+            d="M5 13l4 4L19 7"
+            stroke="currentColor"
+            strokeWidth={2.5}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </div>
+    </div>
+  )
+}
+
+function ClaimCard({
+  claim,
+  ping = false,
+}: {
+  claim: Claim
+  ping?: boolean
+}) {
+  return (
+    <div
+      className="w-[260px] rounded-[18px] bg-white p-4"
+      style={{
+        boxShadow:
+          "0 14px 34px -14px rgba(15,23,42,0.22), 0 4px 12px -4px rgba(15,23,42,0.08), inset 0 0 0 1px rgba(54,57,63,0.05)",
+      }}
+    >
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <ClaimCheckIcon ping={ping} />
+          <div className="flex flex-col leading-tight">
+            <span className="text-[10px] font-medium uppercase tracking-[0.1em] text-[#8C929D]">
+              Medicare rebate
+            </span>
+            <span className="text-[10px] text-[#B4B8C2]">{claim.when}</span>
+          </div>
+        </div>
+        <div className="rounded-full bg-[#E7F4EC] px-2 py-0.5 text-[10px] font-semibold text-[#0B6A3A]">
+          Paid
+        </div>
+      </div>
+      <div className="mt-3 flex items-end justify-between gap-3">
+        <div className="min-w-0">
+          <p className="truncate text-[13px] font-medium leading-tight text-[#263043]">
+            {claim.patient}
+          </p>
+          <p className="truncate text-[11px] leading-tight text-[#8C929D]">
+            MBS {claim.mbs} · {claim.kind}
+          </p>
+        </div>
+        <p className="shrink-0 text-[20px] font-medium tracking-tight text-[#131722]">
+          {claim.amount}
+        </p>
+      </div>
+    </div>
+  )
+}
+
+function BillingWidget({ className }: { className?: string }) {
+  /* Stack positions: back → middle → front. All cards centered via
+     left-1/2 top-1/2, then transform handles the fan + offset. */
+  const stack = [
+    {
+      claim: CLAIMS[2],
+      transform:
+        "translate(-50%, -50%) translate(28px, 32px) rotate(7deg) scale(0.94)",
+      opacity: 0.75,
+      zIndex: 1,
+      ping: false,
+    },
+    {
+      claim: CLAIMS[1],
+      transform:
+        "translate(-50%, -50%) translate(12px, 14px) rotate(3deg) scale(0.97)",
+      opacity: 0.9,
+      zIndex: 2,
+      ping: false,
+    },
+    {
+      claim: CLAIMS[0],
+      transform: "translate(-50%, -50%) rotate(-2deg)",
+      opacity: 1,
+      zIndex: 3,
+      ping: true,
+    },
+  ]
+
+  return (
+    <div className={cn("relative size-full min-h-[200px]", className)}>
+      {stack.map((s, i) => (
+        <div
+          key={i}
+          className="absolute left-1/2 top-1/2"
+          style={{
+            transform: s.transform,
+            opacity: s.opacity,
+            zIndex: s.zIndex,
+          }}
+        >
+          <ClaimCard claim={s.claim} ping={s.ping} />
+        </div>
+      ))}
+    </div>
+  )
+}
+
 /* Card shells for the two tiers (hero blue / soft gray) */
 const HERO_BG =
   "radial-gradient(circle at 79% 0%, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0) 100%), radial-gradient(circle at 7% 100%, #3A62E0 0%, #5B8AF7 100%)"
@@ -543,8 +695,8 @@ function ConferenceMadeEasy({ className }: ConferenceMadeEasyProps) {
                 conference. You get paid without lifting a finger.
               </p>
             </div>
-            <div className="pointer-events-none relative z-10 mt-6 flex-1">
-              <MockupPlaceholder label="mockup — Medicare claim / invoice" />
+            <div className="relative z-10 mt-6 flex-1">
+              <BillingWidget />
             </div>
           </div>
 
