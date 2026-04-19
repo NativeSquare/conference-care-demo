@@ -108,19 +108,22 @@ function JoinUsSection({ className }: JoinUsSectionProps) {
   return (
     <section
       className={cn(
-        "relative overflow-hidden pb-10 pt-28 sm:pb-12 sm:pt-32 md:pb-16 md:pt-44 lg:pb-20 lg:pt-64 xl:pt-72",
+        "relative overflow-hidden pb-10 pt-16 sm:pb-12 sm:pt-20 md:pb-16 md:pt-44 lg:pb-20 lg:pt-64 xl:pt-72",
         className,
       )}
     >
 
-      {/* Map + arcs layer — Australia only, edge-faded.
+      {/* Map + arcs layer — Australia only, edge-faded. Hidden below md
+          on mobile: the dense dotted pattern + animated beams are a
+          performance cost and don't read well at small sizes, so the
+          CTA is cleaner without it on phones.
           Mask-image only on the DOTS layer (so the dot pattern still
           fades at the edges); the ARCS svg sits in a sibling container
           without mask and with overflow-visible so the beam blur can
           extend past the map's bounding box without being clipped. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[620px] w-[680px] -translate-x-1/2 -translate-y-1/2 md:h-[520px] md:w-[580px] sm:h-[400px] sm:w-[400px]"
+        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 hidden h-[520px] w-[580px] -translate-x-1/2 -translate-y-1/2 md:block lg:h-[620px] lg:w-[680px]"
       >
         {/* Dotted Australia map — masked to fade at the edges */}
         <div
@@ -287,10 +290,11 @@ function JoinUsSection({ className }: JoinUsSectionProps) {
         </svg>
       </div>
 
-      {/* Strong halo behind copy to keep text legible over the map */}
+      {/* Strong halo behind copy to keep text legible over the map.
+          Hidden on mobile since the map is hidden there too. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[460px] w-[820px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(247,247,247,0.98)_0%,rgba(247,247,247,0.92)_32%,rgba(247,247,247,0.55)_55%,transparent_78%)]"
+        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 hidden h-[460px] w-[820px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(247,247,247,0.98)_0%,rgba(247,247,247,0.92)_32%,rgba(247,247,247,0.55)_55%,transparent_78%)] md:block"
       />
 
       {/* Negative translate on the content compensates for the asymmetric
@@ -299,13 +303,17 @@ function JoinUsSection({ className }: JoinUsSectionProps) {
           Without it, the content's flex-centered position sits well below
           the absolutely-centered map. Values are tuned per breakpoint to
           approximately equal (pt - pb) / 2. */}
-      <div className="container mx-auto flex max-w-7xl flex-col items-center text-center -translate-y-9 sm:-translate-y-10 md:-translate-y-14 lg:-translate-y-[88px] xl:-translate-y-[104px]">
+      <div className="container mx-auto flex max-w-7xl flex-col items-center text-center md:-translate-y-14 lg:-translate-y-[88px] xl:-translate-y-[104px]">
         <motion.p
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.5 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
           className="text-[18px] font-medium leading-none tracking-tighter text-[#4B7CF6] md:text-[16px] sm:text-[14px]"
+          style={{
+            textShadow:
+              "0 0 14px rgba(247,247,247,0.95), 0 0 6px rgba(247,247,247,1)",
+          }}
         >
           Join the movement
         </motion.p>
@@ -336,7 +344,7 @@ function JoinUsSection({ className }: JoinUsSectionProps) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.5 }}
           transition={{ duration: 0.6, ease: "easeOut", delay: 0.15 }}
-          className="mt-8 flex flex-col items-center gap-2 sm:flex-row sm:gap-3"
+          className="mt-8 flex flex-row items-center justify-center gap-3"
         >
           <Button size="lg" asChild>
             <Link href="/signup">Sign Up</Link>

@@ -63,7 +63,7 @@ const ResearchProjects = ({
       )}
     >
       <div className="container mx-auto grid max-w-7xl grid-cols-12 gap-x-8">
-        <div className="col-span-6 col-start-4 text-center lg:col-span-8 lg:col-start-3 md:col-span-10 md:col-start-2 sm:col-span-full">
+        <div className="col-span-full text-center md:col-span-10 md:col-start-2 lg:col-span-8 lg:col-start-3 xl:col-span-6 xl:col-start-4">
           <motion.span
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}

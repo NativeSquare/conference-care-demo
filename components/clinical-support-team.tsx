@@ -67,17 +67,18 @@ export function ClinicalSupportTeam({
     >
       <div className="container relative mx-auto max-w-7xl">
         {/* Two-column layout: text left, illustration right */}
-        <div className="relative flex items-center gap-12 lg:gap-8 md:flex-col md:gap-10">
-          {/* Left column — text content, ~50% width */}
-          <div className="relative z-10 w-1/2 max-w-[540px] shrink-0 md:w-full md:max-w-none">
+        <div className="relative flex flex-col items-center gap-10 md:gap-12 lg:flex-row lg:items-center lg:gap-8">
+          {/* Left column — text content, ~50% width on lg+; full width
+              below so the illustration stacks cleanly underneath. */}
+          <div className="relative z-10 w-full max-w-none shrink-0 lg:w-1/2 lg:max-w-[540px]">
             {/* Section eyebrow */}
             <span className="block text-[18px] font-medium leading-none tracking-tighter text-[#4B7CF6] md:text-[16px] sm:text-[14px]">
               Support
             </span>
 
             {/* Heading */}
-            <h2 className="mt-2.5 text-[44px] font-medium leading-[1.08] tracking-tighter text-[#131722] lg:text-[36px] md:mt-3 md:text-[32px] sm:mt-1.5 sm:text-[28px]">
-              Clinically-Trained Support Team
+            <h2 className="mt-2.5 text-[44px] font-medium leading-[1.08] tracking-tighter text-[#131722] lg:text-[36px] md:mt-3 md:text-[32px] sm:mt-1.5 sm:text-[26px]">
+              Clinically-trained support team
             </h2>
 
             {/* Description */}
@@ -181,11 +182,12 @@ export function ClinicalSupportTeam({
             </ul>
           </div>
 
-          {/* Right column — illustration, absolute positioned on desktop.
-              Width stays constant across breakpoints so the image
-              doesn't grow vertically and clip the section borders; only
-              the horizontal offset pushes further right on wider viewports. */}
-          <div className="pointer-events-none static w-full max-w-[400px] self-center lg:absolute lg:-right-24 lg:top-1/2 lg:w-[680px] lg:max-w-none lg:-translate-y-1/2 xl:-right-44 2xl:-right-72">
+          {/* Right column — illustration. Flex item on lg+ (not
+              absolute) so the parent's `items-center` vertically
+              centers it against the text column. Negative right
+              margin lets the image bleed past the container edge at
+              larger viewports the way the old absolute offset did. */}
+          <div className="pointer-events-none relative w-full max-w-[360px] self-center sm:max-w-[420px] md:max-w-[460px] lg:w-[560px] lg:max-w-none lg:shrink-0 lg:self-center lg:mr-[-16px] xl:w-[680px] xl:mr-[-96px] 2xl:mr-[-176px]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               alt=""

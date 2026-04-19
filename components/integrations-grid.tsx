@@ -32,35 +32,35 @@ const PMS_ITEMS: PmsEntry[] = [
   {
     label: "BP Premier",
     src: "/logos/bp-icon.svg",
-    wClass: "w-[52px]",
+    wClass: "w-[58%]",
     bg: "radial-gradient(circle at 50% 40%, #ffffff 0%, #dde9fb 100%)",
     ringColor: "#c7d7f4",
   },
   {
     label: "MedicalDirector",
     src: "/logos/md-icon.svg",
-    wClass: "w-[48px]",
+    wClass: "w-[53%]",
     bg: "radial-gradient(circle at 50% 40%, #ffffff 0%, #dde9fb 100%)",
     ringColor: "#c7d7f4",
   },
   {
     label: "Helix",
     src: "/logos/helix-icon.svg",
-    wClass: "w-[48px]",
+    wClass: "w-[53%]",
     bg: "radial-gradient(circle at 50% 40%, #ffffff 0%, #e1f0ec 100%)",
     ringColor: "#bddcd4",
   },
   {
     label: "Zedmed",
     src: "/logos/zedmed-icon.svg",
-    wClass: "w-[56px]",
+    wClass: "w-[62%]",
     bg: "radial-gradient(circle at 50% 40%, #ffffff 0%, #fde4e4 100%)",
     ringColor: "#f6c6c6",
   },
   {
     label: "Pracsoft",
     src: "/logos/pracsoft-icon.svg",
-    wClass: "w-[48px]",
+    wClass: "w-[53%]",
     bg: "radial-gradient(circle at 50% 40%, #ffffff 0%, #eae3f7 100%)",
     ringColor: "#d4c9ef",
   },
@@ -77,7 +77,7 @@ function PmsNode({
   return (
     <div ref={nodeRef} className="flex flex-col items-center gap-2">
       <div
-        className="relative flex h-[90px] w-[90px] items-center justify-center overflow-hidden rounded-full"
+        className="relative flex h-[62px] w-[62px] items-center justify-center overflow-hidden rounded-full sm:h-[76px] sm:w-[76px] md:h-[90px] md:w-[90px]"
         style={{
           background: item.bg,
           boxShadow:
@@ -165,8 +165,8 @@ export function IntegrationsGrid({
           </div>
 
           {/* Center node with ripple */}
-          <div className="relative z-10 mt-16 flex items-center justify-center overflow-visible md:mt-24"
-            style={{ width: "400px", height: "280px" }}
+          <div
+            className="relative z-10 mt-16 flex h-[220px] w-full max-w-[400px] items-center justify-center overflow-visible sm:h-[260px] md:mt-24 md:h-[280px]"
           >
             <Ripple mainCircleSize={84} mainCircleOpacity={0.3} numCircles={5} sync />
             {/* Glowing logo */}

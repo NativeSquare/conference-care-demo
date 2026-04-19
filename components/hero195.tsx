@@ -35,7 +35,7 @@ export function Hero195() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="col-span-8 col-start-3 mt-6 text-center text-[64px] font-medium leading-[1.05] tracking-tighter text-gray-900 lg:text-[56px] md:col-span-12 md:col-start-1 md:text-[44px] sm:text-[36px]"
+          className="col-span-12 col-start-1 mt-6 text-center text-[32px] font-medium leading-[1.1] tracking-tighter text-gray-900 sm:text-[40px] md:text-[48px] lg:col-span-8 lg:col-start-3 lg:text-[56px] lg:leading-[1.05] xl:text-[64px]"
         >
           <span>Case Conferencing That</span>
           <br />
@@ -52,7 +52,7 @@ export function Hero195() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="col-span-8 col-start-3 mx-auto mt-5 max-w-[478px] text-center text-[18px] leading-snug tracking-tight text-[#5C6370] md:col-span-12 md:col-start-1 md:text-base"
+          className="col-span-12 col-start-1 mx-auto mt-4 max-w-[478px] text-center text-[15px] leading-snug tracking-tight text-[#5C6370] sm:mt-5 sm:text-base md:text-[17px] lg:col-span-8 lg:col-start-3 lg:text-[18px]"
         >
           Connect GPs, specialists, and allied health professionals through Medicare-funded case conferences — in real time.
         </motion.p>
@@ -62,7 +62,7 @@ export function Hero195() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="col-span-8 col-start-3 mt-8 flex flex-row items-center justify-center gap-x-4 md:col-span-12 md:col-start-1"
+          className="col-span-12 col-start-1 mt-8 flex flex-row items-center justify-center gap-x-4 lg:col-span-8 lg:col-start-3"
         >
           {/* Get Started — primary */}
           <button

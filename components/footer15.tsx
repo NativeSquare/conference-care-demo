@@ -48,7 +48,7 @@ const Footer15 = ({ className }: Footer15Props) => {
   return (
     <section className={cn("relative pb-24 pt-12", className)}>
       <footer className="container relative z-10 mx-auto flex max-w-7xl flex-col gap-16 px-4 sm:px-6 lg:px-8">
-        <div className="flex w-full flex-col justify-between gap-y-16 lg:flex-row lg:gap-x-16">
+        <div className="flex w-full flex-col gap-y-16 lg:flex-row lg:gap-x-16">
           <div className="flex shrink-0 grow-0 basis-auto flex-col items-start justify-start gap-6">
             {/* Logo */}
             <Link href="/" className="flex items-center gap-2">
@@ -89,29 +89,27 @@ const Footer15 = ({ className }: Footer15Props) => {
               ))}
             </div>
           </div>
-          <div className="flex flex-col gap-24">
-            <nav className="flex flex-wrap gap-12 md:gap-20 lg:gap-24">
-              {NAVIGATION.map((section) => (
-                <div
-                  key={section.title}
-                  className="flex flex-col items-start justify-start gap-4"
-                >
-                  <p className="mb-2 text-sm font-semibold tracking-tighter text-[#131722] md:text-base">
-                    {section.title}
-                  </p>
-                  {section.links.map((link) => (
-                    <Link
-                      key={link.name}
-                      href={link.href}
-                      className="text-sm font-medium leading-none tracking-tighter text-[#303236] transition-colors hover:text-[#5C6370]"
-                    >
-                      {link.name}
-                    </Link>
-                  ))}
-                </div>
-              ))}
-            </nav>
-          </div>
+          <nav className="grid flex-1 grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 md:gap-x-12 lg:gap-x-16">
+            {NAVIGATION.map((section) => (
+              <div
+                key={section.title}
+                className="flex flex-col items-start justify-start gap-4"
+              >
+                <p className="mb-2 text-sm font-semibold tracking-tighter text-[#131722] md:text-base">
+                  {section.title}
+                </p>
+                {section.links.map((link) => (
+                  <Link
+                    key={link.name}
+                    href={link.href}
+                    className="text-sm font-medium leading-none tracking-tighter text-[#303236] transition-colors hover:text-[#5C6370]"
+                  >
+                    {link.name}
+                  </Link>
+                ))}
+              </div>
+            ))}
+          </nav>
         </div>
         <div className="flex flex-col justify-between gap-y-4 md:flex-row">
           <div className="text-sm font-medium tracking-tighter text-[#5C6370]">

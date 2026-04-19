@@ -89,11 +89,11 @@ export default function Page() {
           sections read as one continuous block (the image scrolls
           with them instead of the parallax-style fixed attachment). */}
       <div
-        className="relative isolate"
+        className="relative isolate bg-[#f7f7f7]"
         style={{
           backgroundImage: "url('/images/hero-bg.jpg')",
-          backgroundSize: "185% auto",
-          backgroundPosition: "65% 40%",
+          backgroundSize: "cover",
+          backgroundPosition: "center 18%",
           backgroundRepeat: "no-repeat",
         }}
       >

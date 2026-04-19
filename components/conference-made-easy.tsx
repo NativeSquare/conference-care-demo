@@ -672,7 +672,7 @@ function ConferenceMadeEasy({ className }: ConferenceMadeEasyProps) {
           >
             {/* Widget — absolute on md+, stretched between top and
                 text so it fills the available vertical space. */}
-            <div className="relative z-[5] mb-6 md:absolute md:left-8 md:right-8 md:top-8 md:mb-0">
+            <div className="relative z-[5] mb-6 lg:absolute lg:left-8 lg:right-8 lg:top-8 lg:mb-0">
               <SchedulingWidget />
             </div>
 
@@ -732,7 +732,7 @@ function ConferenceMadeEasy({ className }: ConferenceMadeEasyProps) {
                 fully transparent so the widget never reads as a hard-edged
                 overlay. */}
             <div
-              className="relative z-[5] px-6 pt-6 md:absolute md:left-[38%] md:right-[6%] md:top-[-38px] md:px-0 md:pt-0"
+              className="relative z-[5] px-6 pt-6 lg:absolute lg:left-[38%] lg:right-[6%] lg:top-[-38px] lg:px-0 lg:pt-0"
               style={{
                 maskImage:
                   "linear-gradient(180deg, #000 0%, #000 35%, rgba(0,0,0,0.45) 60%, transparent 80%)",
@@ -745,7 +745,7 @@ function ConferenceMadeEasy({ className }: ConferenceMadeEasyProps) {
 
             {/* Copy — bottom-left on md+, below widget on mobile.
                 On md+ limited to 40% width so it never touches the widget. */}
-            <div className="relative z-10 flex flex-col p-6 md:absolute md:bottom-8 md:left-8 md:max-w-[35%] md:p-0">
+            <div className="relative z-10 flex flex-col p-6 lg:absolute lg:bottom-8 lg:left-8 lg:max-w-[35%] lg:p-0">
               <h3 className="mt-6 text-[26px] font-medium leading-[1.2] tracking-tighter text-[#263043] md:mt-0 md:text-[22px]">
                 Specialist network
                 <br />

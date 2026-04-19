@@ -184,10 +184,13 @@ function GetPaidMedicare({ className }: GetPaidMedicareProps) {
           </motion.div>
 
           {/* Medicare card — right. Rotation animates from +25° to
-              -4° (final tilt) as the card slides in from the right. */}
-          <div className="relative flex items-center justify-center">
+              -4° (final tilt) as the card slides in from the right.
+              Horizontal padding around the card on narrow viewports
+              leaves room for the rotated bounding box so the tilted
+              corners aren't clipped by the section's overflow-hidden. */}
+          <div className="relative flex items-center justify-center px-6 sm:px-4 lg:px-0">
             <motion.div
-              className="relative w-full max-w-[480px]"
+              className="relative w-full max-w-[320px] sm:max-w-[400px] md:max-w-[440px] lg:max-w-[480px]"
               variants={cardSlide}
             >
               <MedicareCard className="h-auto w-full" />

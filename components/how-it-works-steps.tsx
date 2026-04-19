@@ -1,5 +1,6 @@
 "use client"
 
+import { useId } from "react"
 import { motion } from "motion/react"
 
 import { cn } from "@/lib/utils"
@@ -105,21 +106,37 @@ function FrameInnerGlow() {
    brand blue, a floating time-slot chip, and a green confirmation
    badge in place of the red exclamation. */
 function SelectTimeMockup() {
+  /* useId gives a unique prefix per component instance — critical
+     because this mockup is rendered three times (desktop/tablet/mobile
+     layouts) and SVG url(#id) references are document-scoped. Without
+     unique IDs, browsers resolve filter/gradient refs to the first
+     matching element, which may sit inside a display:none subtree and
+     fail to paint the shadow/gradient on the visible instance. */
+  const uid = useId().replace(/:/g, "")
+  const shadowId = `s1-shadow-${uid}`
+  const glowId = `s1-glow-${uid}`
+  const glassId = `s1-glass-${uid}`
+  const selId = `s1-sel-${uid}`
   return (
     <div
       className="relative aspect-[572/522] w-full overflow-hidden rounded-[16px] border border-[rgba(54,57,63,0.05)]"
       style={{ containerType: "inline-size", background: STEP_FRAME_BG }}
       aria-hidden
     >
-      {/* Tilted calendar — centred, ~72% of frame width */}
+      {/* Tilted calendar — centred, sized in container-query units so
+          it scales with the step frame. Both width and height declared
+          explicitly (cqw-based) because percent-width on an absolutely
+          positioned SVG doesn't resolve a height, collapsing the SVG
+          on narrow containers (mobile + tablet step frames). */}
       <svg
         viewBox="-10 -10 220 230"
         fill="none"
+        overflow="visible"
         className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
-        style={{ width: "72%" }}
+        style={{ width: "72cqw", height: "75.27cqw" }}
       >
         <defs>
-          <filter id="s1-cal-shadow" x="-30%" y="-20%" width="160%" height="160%">
+          <filter id={shadowId} x="-30%" y="-20%" width="160%" height="160%">
             <feDropShadow
               dx="0"
               dy="6"
@@ -128,7 +145,7 @@ function SelectTimeMockup() {
               floodOpacity="0.22"
             />
           </filter>
-          <filter id="s1-cal-glow" x="-80%" y="-80%" width="260%" height="260%">
+          <filter id={glowId} x="-80%" y="-80%" width="260%" height="260%">
             <feDropShadow
               dx="0"
               dy="0"
@@ -137,23 +154,23 @@ function SelectTimeMockup() {
               floodOpacity="0.4"
             />
           </filter>
-          <linearGradient id="s1-cal-glass" x1="0" y1="0" x2="0" y2="1">
+          <linearGradient id={glassId} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="white" />
             <stop offset="100%" stopColor="#f1f5f9" />
           </linearGradient>
-          <radialGradient id="s1-sel" cx="50%" cy="50%" r="50%">
+          <radialGradient id={selId} cx="50%" cy="50%" r="50%">
             <stop offset="0%" stopColor="#5B8AF7" />
             <stop offset="100%" stopColor="#3A62E0" />
           </radialGradient>
         </defs>
-        <g filter="url(#s1-cal-shadow)" transform="rotate(-6, 100, 110)">
+        <g filter={`url(#${shadowId})`} transform="rotate(-6, 100, 110)">
           <rect
             x="10"
             y="10"
             width="160"
             height="170"
             rx="12"
-            fill="url(#s1-cal-glass)"
+            fill={`url(#${glassId})`}
             stroke="#e2e8f0"
             strokeWidth="1.2"
           />
@@ -195,7 +212,7 @@ function SelectTimeMockup() {
                       cx={28 + col * 20}
                       cy={62 + row * 18}
                       r="9"
-                      fill="url(#s1-sel)"
+                      fill={`url(#${selId})`}
                     />
                   )}
                   <text
@@ -233,7 +250,7 @@ function SelectTimeMockup() {
           fill="#0F7E45"
           opacity="0.4"
         />
-        <g className="hiw-check-pulse" filter="url(#s1-cal-glow)">
+        <g className="hiw-check-pulse" filter={`url(#${glowId})`}>
           <circle cx="32" cy="18" r="9" fill="#0F7E45" />
           <path
             d="M28 18.5 L31 21.5 L36.5 15"
@@ -795,8 +812,10 @@ function StepCard({ step, index }: { step: Step; index: number }) {
         </h3>
       </div>
 
-      {/* Description */}
-      <p className="mt-3 max-w-[280px] text-[15px] leading-[1.5] tracking-tighter text-[#7D8390] md:text-[14px]">
+      {/* Description — min-height reserves 3 lines on the lg 4-col
+          row so titles/cards under each step stay on the same baseline
+          even when descriptions wrap differently. */}
+      <p className="mt-3 max-w-[280px] text-[15px] leading-[1.5] tracking-tighter text-[#7D8390] md:text-[14px] lg:min-h-[66px]">
         {step.description}
       </p>
     </motion.div>

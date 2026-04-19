@@ -59,8 +59,8 @@ const Testimonial28 = ({
                 <div className="container mx-auto">
                   <figure
                     className={cn(
-                      "mx-auto flex h-[260px] max-w-[602px] flex-col items-center rounded-xl p-[30px] text-center",
-                      "sm:h-[260px] md:h-[300px] lg:max-w-[632px] xl:max-w-[800px] xl:h-[325px]",
+                      "mx-auto flex min-h-[240px] max-w-[602px] flex-col items-center rounded-xl p-5 text-center",
+                      "sm:min-h-[260px] sm:p-[30px] md:h-[300px] md:min-h-0 lg:max-w-[632px] xl:max-w-[800px] xl:h-[325px]",
                       "bg-card",
                       "shadow-[0_40px_80px_-20px_rgba(58,98,224,0.22),0_16px_32px_-12px_rgba(58,98,224,0.14),0_0_0_1px_rgba(58,98,224,0.06)]",
                     )}
@@ -70,9 +70,9 @@ const Testimonial28 = ({
                       alt=""
                       width={66}
                       height={66}
-                      className="inline-block w-[66px]"
+                      className="inline-block w-[44px] sm:w-[56px] md:w-[66px]"
                     />
-                    <blockquote className="mx-auto mt-[18px] max-w-[550px] text-[18px] leading-[1.34] tracking-tighter text-foreground sm:mt-4 sm:text-[18px] md:mt-[21px] md:max-w-[520px] md:text-[20px] md:leading-normal lg:mt-[35px] lg:max-w-[655px] lg:text-[24px]">
+                    <blockquote className="mx-auto mt-3 max-w-[550px] text-[15px] leading-snug tracking-tighter text-foreground sm:mt-4 sm:text-[17px] md:mt-[21px] md:max-w-[520px] md:text-[20px] md:leading-normal lg:mt-[35px] lg:max-w-[655px] lg:text-[24px]">
                       {currentTestimonial.content}
                     </blockquote>
                     {(currentTestimonial.name || currentTestimonial.role) && (
