@@ -504,13 +504,14 @@ const CLAIMS: Claim[] = [
   },
 ]
 
-function ClaimCheckIcon({ ping = false }: { ping?: boolean }) {
+function ClaimCheckIcon() {
   return (
-    <div className="relative flex size-7 items-center justify-center">
-      {ping && (
-        <span className="claim-check-ping pointer-events-none absolute inset-0 rounded-full bg-[#0B6A3A]/35" />
-      )}
-      <div className="relative flex size-full items-center justify-center rounded-full bg-[#E7F4EC]">
+    <div className="relative flex size-7 shrink-0 items-center justify-center">
+      {/* Ring ping — opacity drives visibility so it only pulses
+          when its parent card is at the front slot of the cycle */}
+      <span className="claim-front-ping pointer-events-none absolute inset-0 rounded-full bg-[#0B6A3A]/35" />
+      {/* Check badge — pops (scale) at the moment of arrival at front */}
+      <div className="claim-check-pop relative flex size-full items-center justify-center rounded-full bg-[#E7F4EC]">
         <svg viewBox="0 0 24 24" className="size-4 text-[#0B6A3A]" fill="none">
           <path
             d="M5 13l4 4L19 7"
@@ -525,13 +526,7 @@ function ClaimCheckIcon({ ping = false }: { ping?: boolean }) {
   )
 }
 
-function ClaimCard({
-  claim,
-  ping = false,
-}: {
-  claim: Claim
-  ping?: boolean
-}) {
+function ClaimCard({ claim }: { claim: Claim }) {
   return (
     <div
       className="w-[260px] rounded-[18px] bg-white p-4"
@@ -542,7 +537,7 @@ function ClaimCard({
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <ClaimCheckIcon ping={ping} />
+          <ClaimCheckIcon />
           <div className="flex flex-col leading-tight">
             <span className="text-[10px] font-medium uppercase tracking-[0.1em] text-[#8C929D]">
               Medicare rebate
@@ -572,47 +567,26 @@ function ClaimCard({
 }
 
 function BillingWidget({ className }: { className?: string }) {
-  /* Stack positions: back → middle → front. All cards centered via
-     left-1/2 top-1/2, then transform handles the fan + offset. */
-  const stack = [
-    {
-      claim: CLAIMS[2],
-      transform:
-        "translate(-50%, -50%) translate(28px, 32px) rotate(7deg) scale(0.94)",
-      opacity: 0.75,
-      zIndex: 1,
-      ping: false,
-    },
-    {
-      claim: CLAIMS[1],
-      transform:
-        "translate(-50%, -50%) translate(12px, 14px) rotate(3deg) scale(0.97)",
-      opacity: 0.9,
-      zIndex: 2,
-      ping: false,
-    },
-    {
-      claim: CLAIMS[0],
-      transform: "translate(-50%, -50%) rotate(-2deg)",
-      opacity: 1,
-      zIndex: 3,
-      ping: true,
-    },
-  ]
-
+  /* 3 claim cards cycling through 3 slots (back → middle → front).
+     Each card runs the same `claim-stack-cycle` keyframes with a
+     different delay so they occupy different slots at any moment.
+     An inner `.claim-spread` wrapper composes an extra transform
+     on card hover, creating the fan-out effect without conflicting
+     with the ongoing cycle animation. */
+  const variants = ["a", "b", "c"] as const
   return (
-    <div className={cn("relative size-full min-h-[200px]", className)}>
-      {stack.map((s, i) => (
+    <div className={cn("relative size-full min-h-[220px]", className)}>
+      {variants.map((v, i) => (
         <div
-          key={i}
-          className="absolute left-1/2 top-1/2"
-          style={{
-            transform: s.transform,
-            opacity: s.opacity,
-            zIndex: s.zIndex,
-          }}
+          key={v}
+          className={cn(
+            "claim-anim absolute left-1/2 top-1/2 will-change-transform",
+            `claim-anim-${v}`,
+          )}
         >
-          <ClaimCard claim={s.claim} ping={s.ping} />
+          <div className={cn("claim-spread", `claim-spread-${v}`)}>
+            <ClaimCard claim={CLAIMS[i]} />
+          </div>
         </div>
       ))}
     </div>
@@ -680,9 +654,10 @@ function ConferenceMadeEasy({ className }: ConferenceMadeEasyProps) {
             <CardInnerGlow className="z-20" />
           </div>
 
-          {/* [0,1] Billing */}
+          {/* [0,1] Billing — `group/billing` enables the claim-stack
+              hover spread. */}
           <div
-            className="relative flex flex-col overflow-hidden rounded-[32px] border border-[rgba(54,57,63,0.05)] p-10 md:p-8 sm:p-6"
+            className="group/billing relative flex flex-col overflow-hidden rounded-[32px] border border-[rgba(54,57,63,0.05)] p-10 md:p-8 sm:p-6"
             style={{ background: SOFT_BG }}
           >
             <CardInnerGlow />

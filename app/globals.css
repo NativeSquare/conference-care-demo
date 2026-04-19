@@ -279,23 +279,116 @@
   animation: schedule-pulse 2.2s ease-in-out infinite;
 }
 
-/* Billing widget — ping ring around the front claim's ✓ check.
-   Single transform+opacity animation: expands from 1→2x with
-   opacity fade, suggesting a "just-arrived rebate" without any
-   layout thrash. */
-@keyframes claim-check-ping {
+/* ── Billing widget — claim-stack cycle ──
+   3 cards, same @keyframes with staggered delays so they occupy
+   different slots at any time. Only transform + opacity animated;
+   z-index stepped via keyframes for stacking order. */
+@keyframes claim-stack-cycle {
+  /* Entering from off-screen bottom-right */
   0% {
-    transform: scale(1);
-    opacity: 0.7;
-  }
-  80%, 100% {
-    transform: scale(2);
+    transform: translate(-50%, -50%) translate(50px, 48px) rotate(12deg) scale(0.92);
     opacity: 0;
+    z-index: 1;
+  }
+  /* Slot 3 — back */
+  8% {
+    transform: translate(-50%, -50%) translate(28px, 32px) rotate(7deg) scale(0.94);
+    opacity: 0.75;
+    z-index: 1;
+  }
+  33% {
+    transform: translate(-50%, -50%) translate(28px, 32px) rotate(7deg) scale(0.94);
+    opacity: 0.75;
+    z-index: 1;
+  }
+  /* Slot 2 — middle */
+  41% {
+    transform: translate(-50%, -50%) translate(12px, 14px) rotate(3deg) scale(0.97);
+    opacity: 0.9;
+    z-index: 2;
+  }
+  66% {
+    transform: translate(-50%, -50%) translate(12px, 14px) rotate(3deg) scale(0.97);
+    opacity: 0.9;
+    z-index: 2;
+  }
+  /* Slot 1 — front (check pings during this window) */
+  74% {
+    transform: translate(-50%, -50%) rotate(-2deg);
+    opacity: 1;
+    z-index: 3;
+  }
+  92% {
+    transform: translate(-50%, -50%) rotate(-2deg);
+    opacity: 1;
+    z-index: 3;
+  }
+  /* Exit to top-left */
+  100% {
+    transform: translate(-50%, -50%) translate(-40px, -28px) rotate(-10deg) scale(0.96);
+    opacity: 0;
+    z-index: 3;
   }
 }
-.claim-check-ping {
-  animation: claim-check-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+
+/* Ring ping — stays invisible except during the 74-92% front-slot
+   window, where it expands + fades like a notification ping */
+@keyframes claim-front-ping {
+  0%, 73% { opacity: 0; transform: scale(0.8); }
+  74%     { opacity: 0.7; transform: scale(1); }
+  90%, 100% { opacity: 0; transform: scale(2.2); }
 }
+
+/* Check badge pop — small bounce on arrival at front slot */
+@keyframes claim-check-pop {
+  0%, 73%, 100% { transform: scale(1); }
+  74%           { transform: scale(0.82); }
+  78%           { transform: scale(1.18); }
+  82%           { transform: scale(1); }
+}
+
+/* Cycle + ping + pop share the same 12s duration and per-card
+   delay so they stay synchronised (card A at 0s, B at -4s = 33%
+   ahead, C at -8s = 66% ahead). Every 4s, a different card
+   arrives at the front and its check badge pulses. */
+.claim-anim {
+  animation-duration: 12s;
+  animation-iteration-count: infinite;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+.claim-anim-a { animation-name: claim-stack-cycle; animation-delay: 0s; }
+.claim-anim-b { animation-name: claim-stack-cycle; animation-delay: -4s; }
+.claim-anim-c { animation-name: claim-stack-cycle; animation-delay: -8s; }
+
+.claim-anim .claim-front-ping {
+  animation-duration: 12s;
+  animation-iteration-count: infinite;
+  animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+}
+.claim-anim-a .claim-front-ping { animation-name: claim-front-ping; animation-delay: 0s; }
+.claim-anim-b .claim-front-ping { animation-name: claim-front-ping; animation-delay: -4s; }
+.claim-anim-c .claim-front-ping { animation-name: claim-front-ping; animation-delay: -8s; }
+
+.claim-anim .claim-check-pop {
+  animation-duration: 12s;
+  animation-iteration-count: infinite;
+  animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.claim-anim-a .claim-check-pop { animation-name: claim-check-pop; animation-delay: 0s; }
+.claim-anim-b .claim-check-pop { animation-name: claim-check-pop; animation-delay: -4s; }
+.claim-anim-c .claim-check-pop { animation-name: claim-check-pop; animation-delay: -8s; }
+
+/* Hover spread — extra transform composed inside .claim-anim (which
+   runs the cycle). Each card nudges in a fixed direction, giving
+   the stack a subtle "fan out" feel on hover without fighting the
+   ongoing cycle animation. */
+.claim-spread {
+  transition: transform 450ms cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+.group\/billing:hover .claim-spread-a { transform: translate(-14px, -8px) rotate(-4deg); }
+.group\/billing:hover .claim-spread-b { transform: translate(0, 14px) rotate(0deg); }
+.group\/billing:hover .claim-spread-c { transform: translate(14px, -8px) rotate(4deg); }
 
 /* Auto-matching chip — three-dot loader (staggered fade) */
 @keyframes dot-pulse {
