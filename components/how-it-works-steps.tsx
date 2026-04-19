@@ -76,78 +76,143 @@ function ArrowConnector() {
   )
 }
 
-/* ── Step 4 mockup — adapted from Cluely Figma node 5:86106.
-   Blue video-call tile with a centered white badge containing the
-   conference.care logo, blurred participant portrait behind.
-   Wrapped in a SOFT_BG frame (matching the bento cards) so the step
-   mockup reads as part of the same design language. */
+/* ── Step 4 mockup — faithful reproduction of Cluely Figma node 5:86106.
+   Only the centre-badge logo is swapped (Cluely → conference.care);
+   all other assets (portrait, X icon, bot icon, mask) are downloaded
+   from the Figma file and served from /public/how-it-works/step4/.
+   Dimensions are expressed relative to the 572×522 Figma frame using
+   container-query units (cqw) so text/icons scale with the card. */
 function JoinCollaborateMockup() {
   return (
     <div
-      className="group relative aspect-[350/294] w-full overflow-hidden rounded-2xl border border-[rgba(54,57,63,0.05)]"
+      className="relative aspect-[572/522] w-full overflow-hidden rounded-[16px] border border-[rgba(54,57,63,0.05)]"
       style={{
+        containerType: "inline-size",
         background:
           "radial-gradient(circle at 50% 99%, rgba(221,226,238,0.4) 59%, rgba(187,197,221,0.4) 100%)",
       }}
       aria-hidden
     >
-      {/* Blurred participant portrait cropped at bottom-left, masked
-          to fade into the SOFT_BG — echoes the Figma mask-group.
-          On hover: subtle parallax — portrait drifts slightly further
-          out and scales up a touch more than the video tile, giving
-          the composition a shallow sense of depth. */}
+      {/* Participant portrait behind the tile, masked by the exact
+          Figma diagonal gradient (opaque top-right → transparent
+          bottom-left). Positioned at left:-96px bottom:-128px size
+          572×442 in the original; converted to % of the frame. */}
       <div
-        className="absolute -bottom-[18%] -left-[14%] h-[78%] w-[62%] overflow-hidden rounded-[20px] transition-transform duration-700 ease-out will-change-transform group-hover:-translate-x-1 group-hover:-translate-y-0.5 group-hover:scale-[1.06]"
+        className="absolute w-full"
         style={{
-          maskImage:
-            "radial-gradient(ellipse 70% 60% at 45% 45%, #000 0%, #000 45%, transparent 85%)",
-          WebkitMaskImage:
-            "radial-gradient(ellipse 70% 60% at 45% 45%, #000 0%, #000 45%, transparent 85%)",
+          left: "-16.78%",
+          bottom: "-24.52%",
+          height: "84.67%",
+          WebkitMaskImage: "url('/how-it-works/step4/mask.svg')",
+          maskImage: "url('/how-it-works/step4/mask.svg')",
+          WebkitMaskSize: "100% 100%",
+          maskSize: "100% 100%",
+          WebkitMaskRepeat: "no-repeat",
+          maskRepeat: "no-repeat",
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=400&h=400&fit=crop&q=80"
+          src="/how-it-works/step4/portrait.png"
           alt=""
-          loading="lazy"
-          className="h-full w-full object-cover"
+          className="absolute top-0 h-full max-w-none"
+          style={{ left: "-15.18%", width: "115.18%" }}
         />
       </div>
 
-      {/* Video-call tile — drifts right/up a hair on hover, slightly
-          less scale than the portrait so the two layers separate. */}
+      {/* Title "Other AI Notetakers" */}
       <div
-        className="absolute left-[10%] right-[10%] top-1/2 aspect-[457.59/302.88] -translate-y-1/2 rounded-[16px] border-2 border-white/20 shadow-[0px_36.108px_120.36px_0px_rgba(53,59,79,0.4)] transition-transform duration-700 ease-out will-change-transform group-hover:-translate-y-[54%] group-hover:translate-x-0.5 group-hover:scale-[1.03]"
+        className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-center font-medium text-black"
         style={{
-          background:
-            "radial-gradient(ellipse at 50% 50%, rgba(61,91,163,1) 0%, rgba(44,79,155,1) 100%)",
+          top: "15.42%",
+          fontSize: "6.29cqw",
+          lineHeight: "8.57cqw",
+          letterSpacing: "-0.157cqw",
         }}
       >
-        {/* Centered logo badge */}
-        <div className="absolute left-1/2 top-1/2 flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-md">
+        Other AI Notetakers
+      </div>
+
+      {/* Subtitle with X icon */}
+      <div
+        className="absolute left-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center whitespace-nowrap"
+        style={{ top: "24.15%", gap: "0.7cqw" }}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/how-it-works/step4/x-icon.svg"
+          alt=""
+          className="shrink-0"
+          style={{ width: "3.5cqw", height: "3.5cqw" }}
+        />
+        <span
+          className="text-[#4e5667]"
+          style={{ fontSize: "2.80cqw", lineHeight: "4.57cqw" }}
+        >
+          Joins as an invasive participant
+        </span>
+      </div>
+
+      {/* Video-call tile */}
+      <div
+        className="absolute overflow-hidden border-2 border-white/20"
+        style={{
+          left: "10%",
+          right: "10%",
+          top: "32.78%",
+          aspectRatio: "457.59 / 302.88",
+          borderRadius: "2.80cqw",
+          background:
+            "radial-gradient(ellipse at 50% 50%, rgba(61,91,163,1) 0%, rgba(44,79,155,1) 100%)",
+          boxShadow: "0 6.31cqw 21.04cqw 0 rgba(53,59,79,0.4)",
+        }}
+      >
+        {/* Centered white badge with conference.care logo */}
+        <div
+          className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white"
+          style={{ width: "11.19cqw", height: "11.19cqw" }}
+        >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo-icon.svg" alt="" className="size-10" />
+          <img
+            src="/logo-icon.svg"
+            alt=""
+            style={{ width: "6.99cqw", height: "6.99cqw" }}
+          />
         </div>
 
-        {/* Bottom-left label */}
-        <div className="absolute bottom-3 left-4 text-[12px] font-medium leading-none tracking-tight text-white">
-          Case conference — live
-        </div>
-
-        {/* Bottom-right participant badge */}
-        <div className="absolute bottom-[11px] right-3 flex size-6 items-center justify-center rounded-full bg-white/20">
-          <svg
-            viewBox="0 0 16 16"
-            fill="currentColor"
-            className="size-3 text-white"
-            aria-hidden
+        {/* Bottom-left label + bot-icon badge group.
+            In the Figma the two are sibling absolutes (label at
+            left≈18px, badge at left=176.16px). Flex with gap
+            reproduces the horizontal arrangement. */}
+        <div
+          className="absolute flex items-center"
+          style={{
+            left: "3.9%",
+            bottom: "3.96%",
+            gap: "1.05cqw",
+          }}
+        >
+          <span
+            className="whitespace-nowrap font-medium text-white"
+            style={{ fontSize: "2.80cqw", lineHeight: "4.19cqw" }}
           >
-            <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 1.5c-2.5 0-5 1.2-5 3.5V14h10v-1c0-2.3-2.5-3.5-5-3.5Z" />
-          </svg>
+            David&apos;s AI Notetaker
+          </span>
+          <div
+            className="flex items-center justify-center rounded-full bg-white/20"
+            style={{ width: "4.19cqw", height: "4.19cqw" }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/how-it-works/step4/bot-icon.svg"
+              alt=""
+              style={{ width: "2.80cqw", height: "2.80cqw" }}
+            />
+          </div>
         </div>
       </div>
 
-      {/* Inner highlight overlay — same recipe as CardInnerGlow */}
+      {/* Inner highlight overlay — matches the Figma shadow stack */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 rounded-[inherit] mix-blend-plus-lighter"
@@ -166,9 +231,10 @@ function StepCard({ step }: { step: Step }) {
       {step.n === 4 ? (
         <JoinCollaborateMockup />
       ) : (
-        /* Mockup placeholder — real SVG product screenshot comes later */
+        /* Mockup placeholder — real SVG product screenshot comes later.
+           Aspect matches the Cluely step-card frames (572×522). */
         <div
-          className="flex aspect-[350/294] w-full items-center justify-center overflow-hidden rounded-2xl border border-dashed border-[#cdd4e0] bg-[#f7f8fb]"
+          className="flex aspect-[572/522] w-full items-center justify-center overflow-hidden rounded-2xl border border-dashed border-[#cdd4e0] bg-[#f7f8fb]"
           aria-hidden
         >
           <span className="text-xs tracking-tight text-[#8C929D]">
